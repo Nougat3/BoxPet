@@ -1,0 +1,97 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --cream: #fff6e8;
+  --blush: #ffd6e0;
+  --mint: #b8f0d4;
+  --sky: #b8d9ff;
+  --lemon: #ffe566;
+  --coral: #ff8b6a;
+  --lilac: #d4c4ff;
+  --ink: #3d2c5c;
+  --soft: #6b5a80;
+  --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --font-body: "Nunito", "Trebuchet MS", sans-serif;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 10%, #ffd6e0 0%, transparent 50%),
+    radial-gradient(ellipse 70% 45% at 90% 20%, #b8d9ff 0%, transparent 45%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, #b8f0d4 0%, transparent 50%),
+    linear-gradient(165deg, #fff6e8 0%, #ffe8f0 40%, #e8f4ff 100%);
+  background-attachment: fixed;
+}
+
+@layer components {
+  .toy-card {
+    @apply rounded-[2rem] border-4 border-white/80 bg-white/70 shadow-toy backdrop-blur-sm;
+  }
+
+  .toy-btn {
+    @apply inline-flex min-h-14 items-center justify-center rounded-2xl border-4 border-white px-6 py-3 text-lg font-bold text-ink shadow-toy-sm transition active:translate-y-1 active:shadow-none disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .toy-btn-primary {
+    @apply toy-btn bg-coral text-white;
+  }
+
+  .toy-btn-soft {
+    @apply toy-btn bg-white/90 text-ink;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.animate-pop {
+  animation: pop-in 0.45s ease-out both;
+}
+
+.animate-bob {
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+.animate-sparkle {
+  animation: sparkle 1.8s ease-in-out infinite;
+}

@@ -1,0 +1,79 @@
+{
+  "worldId": "elaman-metsa",
+  "title": "Elämän metsä",
+  "locale": "fi",
+  "hubTheme": "craft_forest",
+  "robots": [
+    {
+      "id": "kipina-kettu",
+      "name": "Kipinä-kettu",
+      "material": "Metalli + LED",
+      "mood": "Utelias ja nopea",
+      "superMove": "Valo / jäänsulatus",
+      "color": "#FF8B6A",
+      "emoji": "🦊"
+    },
+    {
+      "id": "lehti-pollo",
+      "name": "Lehti-pöllö",
+      "material": "Kangas + lehdet",
+      "mood": "Rauhallinen ja viisas",
+      "superMove": "Tuuli / kevyt nosto",
+      "color": "#7BC67E",
+      "emoji": "🦉"
+    },
+    {
+      "id": "nappi-hiiri",
+      "name": "Nappi-hiiri",
+      "material": "Napit + lanka",
+      "mood": "Rohkea pieni sankari",
+      "superMove": "Korjaa / yhdistä",
+      "color": "#D4C4FF",
+      "emoji": "🐭"
+    }
+  ],
+  "areas": [
+    {
+      "areaId": "metsa-polku",
+      "title": "Pehmeä polku",
+      "nodes": [
+        {
+          "nodeId": "korjaa-silta",
+          "title": "Korjaa pahvisilta",
+          "story": "Silta on hajalla! Robotisi tarvitsee 12 energiaa korjatakseen sen.",
+          "superMove": "build_bridge",
+          "task": {
+            "type": "build_recipe",
+            "prompt": "Kerää tasan 12 energiaa palikoista",
+            "hint": "Kokeile yhdistää pienempiä palikoita yhteen",
+            "blocks": [5, 4, 3, 2, 6, 1],
+            "target": 12
+          },
+          "reward": { "part": "glow_core", "stamp": "bridge_1", "label": "Hehkuva ydin" }
+        },
+        {
+          "nodeId": "auta-karhua",
+          "title": "Auta Kide-karhua",
+          "story": "Kide-karhu eksyi! Vie jokainen olento oikeaan kotiin.",
+          "superMove": "guide_home",
+          "task": {
+            "type": "habitat_sort",
+            "prompt": "Raahaa jokainen olento oikeaan ympäristöön",
+            "hint": "Jääkarhu tykkää kylmästä, kaktushiiri kuivasta, metsäkauris vihreästä",
+            "items": [
+              { "id": "polar", "label": "Jääkarhu", "emoji": "🐻‍❄️", "habitat": "ice" },
+              { "id": "cactus", "label": "Kaktushiiri", "emoji": "🌵", "habitat": "desert" },
+              { "id": "deer", "label": "Metsäkauris", "emoji": "🦌", "habitat": "forest" }
+            ],
+            "habitats": [
+              { "id": "ice", "label": "Jäätikkö", "emoji": "🧊" },
+              { "id": "forest", "label": "Metsä", "emoji": "🌲" },
+              { "id": "desert", "label": "Aavikko", "emoji": "🏜️" }
+            ]
+          },
+          "reward": { "part": "leaf_wings", "stamp": "habitat_1", "label": "Lehtisiivet" }
+        }
+      ]
+    }
+  ]
+}
