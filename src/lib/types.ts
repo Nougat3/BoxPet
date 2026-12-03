@@ -37,7 +37,21 @@ export type HabitatSortTask = {
   habitats: Habitat[];
 };
 
-export type Task = BuildRecipeTask | HabitatSortTask;
+export type OrderItem = {
+  id: string;
+  label: string;
+  emoji: string;
+};
+
+export type OrderSequenceTask = {
+  type: "order_sequence";
+  prompt: string;
+  hint: string;
+  items: OrderItem[];
+  correctOrder: string[];
+};
+
+export type Task = BuildRecipeTask | HabitatSortTask | OrderSequenceTask;
 
 export type Reward = {
   part: string;
@@ -73,13 +87,21 @@ export type Screen =
   | "title"
   | "companion"
   | "hub"
+  | "care"
+  | "dress"
+  | "collection"
   | "forest"
   | "challenge"
   | "reward";
+
+export type OutfitId = "default" | "scarf" | "hat" | "cape";
 
 export type Progress = {
   robotId: string | null;
   completedNodes: string[];
   unlockedParts: string[];
   playerName: string;
+  careLevel: number;
+  outfit: OutfitId;
+  stamps: string[];
 };

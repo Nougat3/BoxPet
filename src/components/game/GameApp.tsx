@@ -1,37 +1,80 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BuildRecipeTask } from "@/components/tasks/BuildRecipeTask";
 import { HabitatSortTask } from "@/components/tasks/HabitatSortTask";
+import { OrderSequenceTask } from "@/components/tasks/OrderSequenceTask";
+import { RobotAvatar } from "@/components/game/RobotAvatar";
+import {
+  clearProgress,
+  initialProgress,
+  loadProgress,
+  saveProgress,
+} from "@/lib/progress";
 import { getNode, getRobot, world } from "@/lib/world";
-import type { Progress, Screen, WorldNode } from "@/lib/types";
+import type { OutfitId, Progress, Screen, WorldNode } from "@/lib/types";
 
-const initialProgress: Progress = {
-  robotId: null,
-  completedNodes: [],
-  unlockedParts: [],
-  playerName: "Seikkailija",
+const OUTFITS: { id: OutfitId; label: string; emoji: string; unlockAt: number }[] = [
+  { id: "default", label: "Perus", emoji: "✨", unlockAt: 0 },
+  { id: "scarf", label: "Huivi", emoji: "🧣", unlockAt: 1 },
+  { id: "hat", label: "Hattu", emoji: "🎩", unlockAt: 2 },
+  { id: "cape", label: "Viitta", emoji: "🦸", unlockAt: 3 },
+];
+
+const PART_LABELS: Record<string, string> = {
+  glow_core: "Hehkuva ydin",
+  leaf_wings: "Lehtisiivet",
+  season_badge: "Vuodenaika-merkki",
 };
 
 export function GameApp() {
+  const [hydrated, setHydrated] = useState(false);
   const [screen, setScreen] = useState<Screen>("title");
   const [progress, setProgress] = useState<Progress>(initialProgress);
   const [activeNodeId, setActiveNodeId] = useState<string | null>(null);
   const [lastReward, setLastReward] = useState<string | null>(null);
+  const [careMessage, setCareMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    const saved = loadProgress();
+    if (saved?.robotId) {
+      setProgress(saved);
+    }
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    if (progress.robotId) saveProgress(progress);
+  }, [progress, hydrated]);
 
   const robot = progress.robotId ? getRobot(progress.robotId) : undefined;
   const activeNode = activeNodeId ? getNode(activeNodeId) : undefined;
   const area = world.areas[0];
-
   const completedCount = progress.completedNodes.length;
   const totalNodes = area.nodes.length;
+  const hasSave = Boolean(progress.robotId);
 
-  const nextOpenNode = useMemo(() => {
-    return area.nodes.find((n) => !progress.completedNodes.includes(n.nodeId));
-  }, [area.nodes, progress.completedNodes]);
+  const nextOpenNode = useMemo(
+    () => area.nodes.find((n) => !progress.completedNodes.includes(n.nodeId)),
+    [area.nodes, progress.completedNodes],
+  );
+
+  function startFresh() {
+    clearProgress();
+    setProgress(initialProgress);
+    setActiveNodeId(null);
+    setLastReward(null);
+    setCareMessage(null);
+    setScreen("companion");
+  }
+
+  function continueGame() {
+    setScreen("hub");
+  }
 
   function selectRobot(id: string) {
-    setProgress((p) => ({ ...p, robotId: id }));
+    setProgress({ ...initialProgress, robotId: id });
     setScreen("hub");
   }
 
@@ -51,9 +94,34 @@ export function GameApp() {
       unlockedParts: p.unlockedParts.includes(activeNode.reward.part)
         ? p.unlockedParts
         : [...p.unlockedParts, activeNode.reward.part],
+      stamps: p.stamps.includes(activeNode.reward.stamp)
+        ? p.stamps
+        : [...p.stamps, activeNode.reward.stamp],
     }));
     setLastReward(activeNode.reward.label);
     setScreen("reward");
+  }
+
+  function careRobot() {
+    setProgress((p) => ({
+      ...p,
+      careLevel: Math.min(10, p.careLevel + 1),
+    }));
+    const lines = [
+      "Pehmeä harjaus! Robotti hehkuu.",
+      "Nappi kiiltää taas.",
+      "Ydin lämpenee iloisesti.",
+      "Hoito valmis — valmis seikkailuun!",
+    ];
+    setCareMessage(lines[Math.min(progress.careLevel, lines.length - 1)]);
+  }
+
+  if (!hydrated) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center text-lg font-bold text-soft">
+        Avataan MiniBoxia…
+      </div>
+    );
   }
 
   return (
@@ -67,17 +135,20 @@ export function GameApp() {
             {screen === "title" ? "Tervetuloa kotiin" : world.title}
           </h1>
         </div>
-        {robot && (
-          <div
+        {robot && screen !== "title" && screen !== "companion" && (
+          <button
+            type="button"
+            onClick={() => setScreen("hub")}
             className="flex items-center gap-2 rounded-full border-4 border-white bg-white/80 px-3 py-2 shadow-toy-sm"
-            style={{ boxShadow: `0 4px 0 ${robot.color}55` }}
           >
-            <span className="animate-bob text-3xl">{robot.emoji}</span>
-            <div className="hidden sm:block">
+            <RobotAvatar robot={robot} outfit={progress.outfit} size="md" />
+            <div className="hidden text-left sm:block">
               <p className="text-sm font-bold leading-tight">{robot.name}</p>
-              <p className="text-xs text-soft">{progress.unlockedParts.length} osaa</p>
+              <p className="text-xs text-soft">
+                {completedCount}/{totalNodes} · hoito {progress.careLevel}
+              </p>
             </div>
-          </div>
+          </button>
         )}
       </header>
 
@@ -99,9 +170,20 @@ export function GameApp() {
                   vain apua, tutkimista ja oppimista pelin sisällä.
                 </p>
               </div>
-              <button type="button" className="toy-btn-primary" onClick={() => setScreen("companion")}>
-                Aloita seikkailu
-              </button>
+              <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+                {hasSave && (
+                  <button type="button" className="toy-btn-primary" onClick={continueGame}>
+                    Jatka seikkailua
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className={hasSave ? "toy-btn-soft" : "toy-btn-primary"}
+                  onClick={startFresh}
+                >
+                  {hasSave ? "Uusi peli" : "Aloita seikkailu"}
+                </button>
+              </div>
             </div>
           </section>
         )}
@@ -127,6 +209,11 @@ export function GameApp() {
                 </button>
               ))}
             </div>
+            <div className="flex justify-center">
+              <button type="button" className="toy-btn-soft" onClick={() => setScreen("title")}>
+                Takaisin
+              </button>
+            </div>
           </section>
         )}
 
@@ -139,23 +226,53 @@ export function GameApp() {
                   background: `linear-gradient(135deg, ${robot.color}33, #fff6e8)`,
                 }}
               >
-                <div className="flex h-24 w-24 items-center justify-center rounded-[1.75rem] bg-white text-5xl shadow-toy-sm animate-bob">
-                  {robot.emoji}
-                </div>
+                <RobotAvatar
+                  robot={robot}
+                  outfit={progress.outfit}
+                  size="lg"
+                  glow={progress.careLevel >= 3}
+                />
                 <div>
-                  <p className="text-sm font-bold uppercase tracking-wide text-soft">MiniBox-koti</p>
+                  <p className="text-sm font-bold uppercase tracking-wide text-soft">
+                    MiniBox-koti
+                  </p>
                   <h2 className="text-2xl font-black">{robot.name} lepää täällä</h2>
-                  <p className="text-soft">Rauhallinen paikka — ei tehtäviä, ei painetta.</p>
+                  <p className="text-soft">Rauhallinen paikka — ei tehtäväpainetta.</p>
                 </div>
               </div>
               <div className="grid gap-3 p-4 sm:grid-cols-2">
-                <HubTile emoji="🛁" title="Hoito" subtitle="Harjaa ja hehkuta" />
-                <HubTile emoji="👗" title="Puku" subtitle="Värit ja hatut pian" />
-                <HubTile
-                  emoji="⭐"
-                  title="Kokoelma"
-                  subtitle={`${progress.unlockedParts.length} osaa avattu`}
-                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCareMessage(null);
+                    setScreen("care");
+                  }}
+                  className="rounded-[1.5rem] border-4 border-white bg-sky/70 p-4 text-left shadow-toy-sm transition hover:-translate-y-0.5"
+                >
+                  <div className="text-3xl">🛁</div>
+                  <div className="mt-2 text-lg font-black">Hoito</div>
+                  <div className="text-sm text-soft">Taso {progress.careLevel}/10</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScreen("dress")}
+                  className="rounded-[1.5rem] border-4 border-white bg-blush/80 p-4 text-left shadow-toy-sm transition hover:-translate-y-0.5"
+                >
+                  <div className="text-3xl">👗</div>
+                  <div className="mt-2 text-lg font-black">Puku</div>
+                  <div className="text-sm text-soft">Asusteet auki avaamalla osia</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setScreen("collection")}
+                  className="rounded-[1.5rem] border-4 border-white bg-lilac/70 p-4 text-left shadow-toy-sm transition hover:-translate-y-0.5"
+                >
+                  <div className="text-3xl">⭐</div>
+                  <div className="mt-2 text-lg font-black">Kokoelma</div>
+                  <div className="text-sm text-soft">
+                    {progress.unlockedParts.length} osaa · {progress.stamps.length} merkkiä
+                  </div>
+                </button>
                 <button
                   type="button"
                   onClick={() => setScreen("forest")}
@@ -169,21 +286,116 @@ export function GameApp() {
                 </button>
               </div>
             </div>
-            {progress.unlockedParts.length > 0 && (
-              <div className="toy-card p-5">
-                <p className="mb-3 font-bold">Robotin uudet osat</p>
+            <div className="flex justify-center">
+              <button type="button" className="toy-btn-soft text-sm" onClick={() => setScreen("title")}>
+                Alkuun
+              </button>
+            </div>
+          </section>
+        )}
+
+        {screen === "care" && robot && (
+          <section className="space-y-5 animate-pop">
+            <div className="toy-card space-y-5 p-6 text-center">
+              <RobotAvatar robot={robot} outfit={progress.outfit} size="xl" glow />
+              <h2 className="text-2xl font-black">Hoida {robot.name}</h2>
+              <p className="text-soft">Napauta hoitaaksesi — ei kiirettä, ei pisteitä.</p>
+              <div className="mx-auto h-4 max-w-xs overflow-hidden rounded-full bg-white">
+                <div
+                  className="h-full rounded-full bg-coral transition-all"
+                  style={{ width: `${progress.careLevel * 10}%` }}
+                />
+              </div>
+              <button type="button" className="toy-btn-primary" onClick={careRobot}>
+                Harjaa & hehkuta
+              </button>
+              {careMessage && <p className="font-bold text-ink">{careMessage}</p>}
+            </div>
+            <div className="flex justify-center">
+              <button type="button" className="toy-btn-soft" onClick={() => setScreen("hub")}>
+                Takaisin kotiin
+              </button>
+            </div>
+          </section>
+        )}
+
+        {screen === "dress" && robot && (
+          <section className="space-y-5 animate-pop">
+            <div className="toy-card space-y-5 p-6 text-center">
+              <RobotAvatar robot={robot} outfit={progress.outfit} size="xl" />
+              <h2 className="text-2xl font-black">Pukuhuone</h2>
+              <p className="text-soft">Uusia asusteita aukeaa, kun autat metsässä.</p>
+              <div className="grid gap-3 sm:grid-cols-2">
+                {OUTFITS.map((outfit) => {
+                  const unlocked = progress.unlockedParts.length >= outfit.unlockAt;
+                  const active = progress.outfit === outfit.id;
+                  return (
+                    <button
+                      key={outfit.id}
+                      type="button"
+                      disabled={!unlocked}
+                      onClick={() => setProgress((p) => ({ ...p, outfit: outfit.id }))}
+                      className={`rounded-2xl border-4 px-4 py-3 font-bold shadow-toy-sm disabled:opacity-45 ${
+                        active ? "border-coral bg-lemon" : "border-white bg-white/80"
+                      }`}
+                    >
+                      <span className="mr-2 text-2xl">{unlocked ? outfit.emoji : "🔒"}</span>
+                      {outfit.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div className="flex justify-center">
+              <button type="button" className="toy-btn-soft" onClick={() => setScreen("hub")}>
+                Takaisin kotiin
+              </button>
+            </div>
+          </section>
+        )}
+
+        {screen === "collection" && robot && (
+          <section className="space-y-5 animate-pop">
+            <div className="toy-card space-y-4 p-6">
+              <h2 className="text-2xl font-black">Kokoelma</h2>
+              <div>
+                <p className="mb-2 font-bold">Robotin osat</p>
                 <div className="flex flex-wrap gap-2">
+                  {progress.unlockedParts.length === 0 && (
+                    <span className="text-soft">Auta metsässä avataksesi osia.</span>
+                  )}
                   {progress.unlockedParts.map((part) => (
                     <span
                       key={part}
                       className="rounded-full bg-lilac/70 px-3 py-1 text-sm font-bold"
                     >
-                      {part}
+                      {PART_LABELS[part] ?? part}
                     </span>
                   ))}
                 </div>
               </div>
-            )}
+              <div>
+                <p className="mb-2 font-bold">Merkit</p>
+                <div className="flex flex-wrap gap-2">
+                  {progress.stamps.length === 0 && (
+                    <span className="text-soft">Ei merkkejä vielä.</span>
+                  )}
+                  {progress.stamps.map((stamp) => (
+                    <span
+                      key={stamp}
+                      className="rounded-full bg-mint px-3 py-1 text-sm font-bold"
+                    >
+                      🏅 {stamp}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <div className="flex justify-center">
+              <button type="button" className="toy-btn-soft" onClick={() => setScreen("hub")}>
+                Takaisin kotiin
+              </button>
+            </div>
           </section>
         )}
 
@@ -197,6 +409,12 @@ export function GameApp() {
               <button type="button" className="toy-btn-soft" onClick={() => setScreen("hub")}>
                 Kotiin
               </button>
+            </div>
+            <div className="h-3 overflow-hidden rounded-full bg-white/80">
+              <div
+                className="h-full rounded-full bg-coral transition-all"
+                style={{ width: `${(completedCount / totalNodes) * 100}%` }}
+              />
             </div>
             <div className="space-y-3">
               {area.nodes.map((node, index) => {
@@ -255,6 +473,8 @@ export function GameApp() {
                   return <BuildRecipeTask task={task} onComplete={completeChallenge} />;
                 case "habitat_sort":
                   return <HabitatSortTask task={task} onComplete={completeChallenge} />;
+                case "order_sequence":
+                  return <OrderSequenceTask task={task} onComplete={completeChallenge} />;
                 default: {
                   const _exhaustive: never = task;
                   return _exhaustive;
@@ -274,11 +494,17 @@ export function GameApp() {
             <div className="text-6xl animate-sparkle">🌟</div>
             <h2 className="text-3xl font-black">Superapu onnistui!</h2>
             <p className="text-lg text-soft">
-              {robot.name} sai uuden osan: <strong className="text-ink">{lastReward}</strong>
+              {robot.name} sai uuden osan:{" "}
+              <strong className="text-ink">{lastReward}</strong>
             </p>
+            <RobotAvatar robot={robot} outfit={progress.outfit} size="xl" glow />
             <div className="flex flex-wrap justify-center gap-3">
-              <button type="button" className="toy-btn-primary" onClick={() => setScreen("forest")}>
-                Jatka metsässä
+              <button
+                type="button"
+                className="toy-btn-primary"
+                onClick={() => setScreen(completedCount >= totalNodes ? "hub" : "forest")}
+              >
+                {completedCount >= totalNodes ? "Kotiin juhlimaan" : "Jatka metsässä"}
               </button>
               <button type="button" className="toy-btn-soft" onClick={() => setScreen("hub")}>
                 Näytä kotona
@@ -289,26 +515,8 @@ export function GameApp() {
       </main>
 
       <footer className="mt-8 text-center text-xs text-soft">
-        Proto v0.1 · Ei mainoksia · Ei kilpailua · Oppiminen on pelin osa
+        Proto v0.2 · Ei mainoksia · Ei kilpailua · Oppiminen on pelin osa
       </footer>
-    </div>
-  );
-}
-
-function HubTile({
-  emoji,
-  title,
-  subtitle,
-}: {
-  emoji: string;
-  title: string;
-  subtitle: string;
-}) {
-  return (
-    <div className="rounded-[1.5rem] border-4 border-white/80 bg-white/60 p-4">
-      <div className="text-3xl">{emoji}</div>
-      <div className="mt-2 text-lg font-black">{title}</div>
-      <div className="text-sm text-soft">{subtitle}</div>
     </div>
   );
 }

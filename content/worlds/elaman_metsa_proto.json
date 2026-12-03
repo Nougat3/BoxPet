@@ -72,6 +72,25 @@
             ]
           },
           "reward": { "part": "leaf_wings", "stamp": "habitat_1", "label": "Lehtisiivet" }
+        },
+        {
+          "nodeId": "vuodenajat",
+          "title": "Vuodenaikojen polku",
+          "story": "Polku on sekaisin! Laita vuodenajat oikeaan järjestykseen, jotta tuuli voi puhaltaa.",
+          "superMove": "wind_path",
+          "task": {
+            "type": "order_sequence",
+            "prompt": "Laita vuodenajat järjestykseen alusta loppuun",
+            "hint": "Alkaa keväästä, sitten kesä, syksy ja talvi",
+            "items": [
+              { "id": "summer", "label": "Kesä", "emoji": "☀️" },
+              { "id": "winter", "label": "Talvi", "emoji": "❄️" },
+              { "id": "spring", "label": "Kevät", "emoji": "🌸" },
+              { "id": "autumn", "label": "Syksy", "emoji": "🍂" }
+            ],
+            "correctOrder": ["spring", "summer", "autumn", "winter"]
+          },
+          "reward": { "part": "season_badge", "stamp": "seasons_1", "label": "Vuodenaika-merkki" }
         }
       ]
     }

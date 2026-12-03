@@ -7,11 +7,14 @@ Hauska oppimisseikkailu 6–9-vuotiaille: MiniBox-koti, robottieläinkaani ja Ga
 - Peli: https://boxpet.vercel.app
 - Repo: https://github.com/Nougat3/BoxPet
 
-## Proto (v0.1)
+## Proto (v0.2)
 
-- Valitse robottikaveri
-- MiniBox-hubi
-- **Elämän metsä**: korjaa silta (`build_recipe`) + auta olentoja (`habitat_sort`)
+- Jatka / uusi peli (localStorage)
+- Valitse robottikaveri + hoito, puku, kokoelma
+- **Elämän metsä** (3 haastetta):
+  - `build_recipe` — energiapalikat
+  - `habitat_sort` — elinympäristöt
+  - `order_sequence` — vuodenajat
 - Sisältö JSON-muodossa: `content/worlds/`
 
 ## Kehitys
