@@ -2,6 +2,11 @@
 
 Hauska oppimisseikkailu 6–9-vuotiaille: MiniBox-koti, robottieläinkaani ja Gabby-tyylinen askartelumetsä. Ei kilpailua — oppiminen on pelimekaniikkaa.
 
+## Live
+
+- Peli: https://boxpet.vercel.app
+- Repo: https://github.com/Nougat3/BoxPet
+
 ## Proto (v0.1)
 
 - Valitse robottikaveri
