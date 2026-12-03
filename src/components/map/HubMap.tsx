@@ -38,32 +38,32 @@ export function HubMap({
   onCollection,
   onForest,
 }: Props) {
+  const hubBg = `
+    radial-gradient(circle at 40% 35%, ${robot.color}66 0%, transparent 38%),
+    radial-gradient(circle at 75% 70%, #ffd6e0 0%, transparent 42%),
+    linear-gradient(145deg, #fff6e8 0%, #d7efff 55%, #f3e8ff 100%)
+  `;
+
   return (
-    <div className="relative h-[min(68dvh,560px)] w-full overflow-hidden rounded-[2rem] border-4 border-white shadow-toy">
+    <div className="relative h-[min(68dvh,560px)] w-full overflow-hidden rounded-[2rem] border-4 border-white bg-blush shadow-toy">
       <WorldMapView
         width={MAP_W}
         height={MAP_H}
-        initialX={-180}
-        initialY={-120}
-        initialScale={0.9}
-        className="h-full w-full"
+        focusX={HUB_START.x}
+        focusY={HUB_START.y}
+        initialScale={0.85}
+        background={hubBg}
+        className="absolute inset-0 h-full w-full"
         onTapWorld={onMovePlayer}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `
-              radial-gradient(circle at 40% 35%, ${robot.color}55 0%, transparent 35%),
-              radial-gradient(circle at 75% 70%, #ffd6e0 0%, transparent 40%),
-              linear-gradient(145deg, #fff6e8 0%, #e8f8ff 55%, #f3e8ff 100%)
-            `,
-          }}
-        />
-
-        {/* Yard path */}
-        <svg className="pointer-events-none absolute inset-0" aria-hidden>
-          <ellipse cx="700" cy="560" rx="420" ry="260" fill="#fff8e8" opacity="0.7" />
-          <ellipse cx="700" cy="560" rx="280" ry="160" fill="#ffe8c8" opacity="0.5" />
+        <svg
+          className="pointer-events-none absolute left-0 top-0"
+          width={MAP_W}
+          height={MAP_H}
+          aria-hidden
+        >
+          <ellipse cx="700" cy="560" rx="420" ry="260" fill="#fff8e8" opacity="0.85" />
+          <ellipse cx="700" cy="560" rx="280" ry="160" fill="#ffe8c8" opacity="0.55" />
         </svg>
 
         {[
@@ -81,17 +81,12 @@ export function HubMap({
           </div>
         ))}
 
-        <MapHotspot
-          x={700}
-          y={520}
-          label="Robotti"
-          onActivate={() => onMovePlayer(700, 480)}
-        >
+        <MapHotspot x={700} y={520} label="Robotti" onActivate={() => onMovePlayer(700, 480)}>
           <div className="flex flex-col items-center">
-            <div className="rounded-[2rem] border-4 border-white bg-white/80 p-3 shadow-toy">
+            <div className="rounded-[2rem] border-4 border-white bg-white p-3 shadow-toy">
               <RobotAvatar robot={robot} outfit={outfit} size="lg" glow={careLevel >= 3} />
             </div>
-            <span className="mt-2 rounded-full bg-white px-3 py-1 text-sm font-black">
+            <span className="mt-2 rounded-full bg-white px-3 py-1 text-sm font-black shadow-toy-sm">
               {robot.name}
             </span>
           </div>
@@ -163,11 +158,11 @@ export function HubMap({
           <div className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-white bg-coral text-2xl shadow-toy-sm">
             👧
           </div>
-          <div className="mx-auto mt-1 h-2 w-8 rounded-full bg-ink/20" />
+          <div className="mx-auto mt-1 h-2 w-8 rounded-full bg-ink/25" />
         </div>
       </WorldMapView>
 
-      <div className="pointer-events-none absolute left-3 top-3 rounded-2xl bg-white/90 px-3 py-2 text-xs font-bold shadow-toy-sm sm:text-sm">
+      <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-2xl bg-white/95 px-3 py-2 text-xs font-bold shadow-toy-sm sm:text-sm">
         Raahaa · napauta maata / rakennusta
       </div>
     </div>
@@ -197,7 +192,7 @@ function Building({
       >
         {emoji}
       </div>
-      <span className="mt-1 rounded-full bg-white/95 px-3 py-1 text-center text-sm font-black shadow-toy-sm">
+      <span className="mt-1 rounded-full bg-white px-3 py-1 text-center text-sm font-black shadow-toy-sm">
         {title}
       </span>
       <span className="mt-0.5 text-xs font-bold text-soft">{subtitle}</span>

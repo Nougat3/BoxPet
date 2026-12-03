@@ -28,6 +28,13 @@ const DECOR = [
   { x: 1900, y: 1100, emoji: "🌲", size: 68 },
 ];
 
+const FOREST_BG = `
+  radial-gradient(circle at 30% 40%, #c8f7d8 0%, transparent 42%),
+  radial-gradient(circle at 70% 60%, #ffe8a8 0%, transparent 38%),
+  radial-gradient(circle at 55% 25%, #ffd6e8 0%, transparent 32%),
+  linear-gradient(160deg, #7ed9a0 0%, #b8f0d4 38%, #fff1c9 100%)
+`;
+
 type Props = {
   area: WorldArea;
   completedNodes: string[];
@@ -51,44 +58,37 @@ export function ForestMap({
   onOpenNode,
   onGoHome,
 }: Props) {
-  function isLocked(node: WorldNode, index: number) {
-    const done = completedNodes.includes(node.nodeId);
-    if (done) return false;
+  function isLocked(_node: WorldNode, index: number) {
+    if (completedNodes.includes(area.nodes[index].nodeId)) return false;
     if (index === 0) return false;
     return !completedNodes.includes(area.nodes[index - 1].nodeId);
   }
 
   return (
-    <div className="relative h-[min(72dvh,640px)] w-full overflow-hidden rounded-[2rem] border-4 border-white shadow-toy">
+    <div className="relative h-[min(72dvh,640px)] w-full overflow-hidden rounded-[2rem] border-4 border-white bg-mint shadow-toy">
       <WorldMapView
         width={MAP_W}
         height={MAP_H}
-        initialX={-420}
-        initialY={-520}
-        initialScale={0.75}
-        className="h-full w-full"
+        focusX={FOREST_START.x}
+        focusY={FOREST_START.y}
+        initialScale={0.7}
+        background={FOREST_BG}
+        className="absolute inset-0 h-full w-full"
         onTapWorld={onMovePlayer}
       >
-        <div
-          className="absolute inset-0"
-          style={{
-            background: `
-              radial-gradient(circle at 30% 40%, #c8f7d8 0%, transparent 40%),
-              radial-gradient(circle at 70% 60%, #ffe8a8 0%, transparent 35%),
-              radial-gradient(circle at 55% 25%, #ffd6e8 0%, transparent 30%),
-              linear-gradient(160deg, #9fe3b4 0%, #b8f0d4 40%, #fff1c9 100%)
-            `,
-          }}
-        />
-
-        <svg className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden>
+        <svg
+          className="pointer-events-none absolute left-0 top-0"
+          width={MAP_W}
+          height={MAP_H}
+          aria-hidden
+        >
           <path
             d="M 360 980 C 520 900, 620 820, 720 780 S 980 680, 1180 620 S 1400 760, 1580 900"
             fill="none"
             stroke="#f5e6c8"
             strokeWidth="48"
             strokeLinecap="round"
-            opacity="0.9"
+            opacity="0.95"
           />
           <path
             d="M 360 980 C 520 900, 620 820, 720 780 S 980 680, 1180 620 S 1400 760, 1580 900"
@@ -97,7 +97,7 @@ export function ForestMap({
             strokeWidth="18"
             strokeLinecap="round"
             strokeDasharray="16 22"
-            opacity="0.8"
+            opacity="0.85"
           />
         </svg>
 
@@ -116,7 +116,7 @@ export function ForestMap({
             <div className="flex h-24 w-24 items-center justify-center rounded-[1.75rem] border-4 border-white bg-coral text-5xl shadow-toy">
               📦
             </div>
-            <span className="mt-1 rounded-full bg-white/90 px-3 py-1 text-sm font-black shadow-toy-sm">
+            <span className="mt-1 rounded-full bg-white px-3 py-1 text-sm font-black shadow-toy-sm">
               Koti
             </span>
           </div>
@@ -144,17 +144,17 @@ export function ForestMap({
             >
               <div className="flex flex-col items-center">
                 <div
-                  className={`flex h-28 w-28 items-center justify-center rounded-[2rem] border-4 border-white text-5xl shadow-toy transition ${
+                  className={`flex h-28 w-28 items-center justify-center rounded-[2rem] border-4 border-white text-5xl shadow-toy ${
                     done
                       ? "bg-mint"
                       : locked
-                        ? "bg-white/50 grayscale"
-                        : "bg-lemon animate-bob"
+                        ? "bg-white/70 grayscale"
+                        : "animate-bob bg-lemon"
                   }`}
                 >
                   {done ? "✅" : locked ? "🌫️" : pos.emoji}
                 </div>
-                <span className="mt-1 max-w-[140px] rounded-full bg-white/95 px-3 py-1 text-center text-sm font-black shadow-toy-sm">
+                <span className="mt-1 max-w-[140px] rounded-full bg-white px-3 py-1 text-center text-sm font-black shadow-toy-sm">
                   {node.title}
                 </span>
               </div>
@@ -167,12 +167,12 @@ export function ForestMap({
           style={{ left: playerX, top: playerY }}
         >
           <RobotAvatar robot={robot} outfit={outfit} size="md" glow />
-          <div className="mx-auto mt-1 h-3 w-10 rounded-full bg-ink/20 blur-[1px]" />
+          <div className="mx-auto mt-1 h-3 w-10 rounded-full bg-ink/25" />
         </div>
       </WorldMapView>
 
-      <div className="pointer-events-none absolute left-3 top-3 max-w-[220px] rounded-2xl bg-white/90 px-3 py-2 text-xs font-bold shadow-toy-sm sm:max-w-none sm:text-sm">
-        Raahaa karttaa · napauta maata liikkuaksesi · zoom +/−
+      <div className="pointer-events-none absolute left-3 top-3 z-20 max-w-[240px] rounded-2xl bg-white/95 px-3 py-2 text-xs font-bold shadow-toy-sm sm:text-sm">
+        Raahaa karttaa · napauta maata liikkuaksesi
       </div>
     </div>
   );
