@@ -1,0 +1,45 @@
+{
+  "grid": [20, 20],
+  "robotStart": [10, 13],
+  "paths": [
+    { "from": [10, 10], "to": [10, 16] },
+    { "from": [4, 7], "to": [4, 10] },
+    { "from": [4, 10], "to": [15, 10] },
+    { "from": [15, 7], "to": [15, 10] },
+    { "from": [4, 16], "to": [15, 16] }
+  ],
+  "entities": [
+    { "id": "house", "type": "minibox_house", "x": 8, "y": 6, "level": 1 },
+    { "id": "stable", "type": "robot_stable", "x": 3, "y": 4, "level": 1 },
+    { "id": "dress", "type": "dress_shop", "x": 14, "y": 4, "level": 1 },
+    { "id": "museum", "type": "museum", "x": 3, "y": 13, "level": 1 },
+    { "id": "portal", "type": "portal", "x": 14, "y": 13, "level": 1 },
+    { "id": "well", "type": "energy_well", "x": 9, "y": 17, "level": 1 },
+
+    { "id": "t1", "type": "tree_round", "x": 1, "y": 1 },
+    { "id": "t2", "type": "pine", "x": 2, "y": 1 },
+    { "id": "t3", "type": "pine", "x": 18, "y": 1 },
+    { "id": "t4", "type": "tree_round", "x": 17, "y": 2 },
+    { "id": "t5", "type": "pine", "x": 1, "y": 18 },
+    { "id": "t6", "type": "tree_round", "x": 18, "y": 18 },
+    { "id": "t7", "type": "pine", "x": 0, "y": 9 },
+    { "id": "t8", "type": "tree_round", "x": 19, "y": 10 },
+    { "id": "t9", "type": "pine", "x": 12, "y": 1 },
+    { "id": "t10", "type": "tree_round", "x": 7, "y": 2 },
+    { "id": "f1", "type": "flowerbed", "x": 7, "y": 11 },
+    { "id": "f2", "type": "flowerbed", "x": 12, "y": 11 },
+    { "id": "f3", "type": "flowerbed", "x": 11, "y": 15 },
+    { "id": "l1", "type": "lamp", "x": 9, "y": 11 },
+    { "id": "l2", "type": "lamp", "x": 11, "y": 11 },
+    { "id": "fe1", "type": "fence", "x": 2, "y": 8 },
+    { "id": "fe2", "type": "fence", "x": 1, "y": 8 },
+    { "id": "fe3", "type": "fence", "x": 17, "y": 8 },
+    { "id": "fe4", "type": "fence", "x": 18, "y": 8 },
+
+    { "id": "s1", "type": "rock", "x": 6, "y": 18, "surprise": true },
+    { "id": "s2", "type": "bush", "x": 13, "y": 18, "surprise": true },
+    { "id": "s3", "type": "mushroom", "x": 17, "y": 15, "surprise": true },
+    { "id": "s4", "type": "rock", "x": 1, "y": 15, "surprise": true },
+    { "id": "s5", "type": "bush", "x": 12, "y": 3, "surprise": true }
+  ]
+}

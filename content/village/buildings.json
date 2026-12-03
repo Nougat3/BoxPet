@@ -1,0 +1,66 @@
+{
+  "minibox_house": {
+    "name": "MiniBox-talo",
+    "emoji": "📦",
+    "description": "Kylän sydän. Talon taso avaa uusia rakennuksia, koristeita ja maailmoja.",
+    "footprint": [4, 4],
+    "action": "none",
+    "levels": [
+      { "cost": 0, "unlocks": "Kylä perustettu" },
+      { "cost": 20, "unlocks": "Rakennukset tasolle 2 ja uusia koristeita" },
+      { "cost": 40, "unlocks": "Uusi maailma: Lukujen laakso (tulossa)" }
+    ]
+  },
+  "robot_stable": {
+    "name": "Robottitalli",
+    "emoji": "🛁",
+    "description": "Robottisi koti. Hoida, harjaa ja hehkuta.",
+    "footprint": [3, 3],
+    "action": "care",
+    "levels": [
+      { "cost": 0, "unlocks": "Hoito tasolle 5" },
+      { "cost": 15, "unlocks": "Hoito tasolle 10" }
+    ]
+  },
+  "dress_shop": {
+    "name": "Pukimo",
+    "emoji": "👗",
+    "description": "Asusteita robotille. Uusia aukeaa, kun autat metsässä.",
+    "footprint": [3, 3],
+    "action": "dress",
+    "levels": [
+      { "cost": 0, "unlocks": "Huivi, hattu ja viitta" },
+      { "cost": 15, "unlocks": "Kruunu" }
+    ]
+  },
+  "museum": {
+    "name": "Kokoelmamuseo",
+    "emoji": "⭐",
+    "description": "Robotin osat, merkit ja löydetyt aarteet.",
+    "footprint": [3, 3],
+    "action": "collection",
+    "levels": [
+      { "cost": 0, "unlocks": "Kokoelma" },
+      { "cost": 15, "unlocks": "Juhlaliput ja aarrelaskuri" }
+    ]
+  },
+  "portal": {
+    "name": "Seikkailuportti",
+    "emoji": "🌀",
+    "description": "Portti Elämän metsään. Auta olentoja ja ansaitse energiaa.",
+    "footprint": [3, 3],
+    "action": "travel",
+    "levels": [{ "cost": 0, "unlocks": "Elämän metsä" }]
+  },
+  "energy_well": {
+    "name": "Energiakaivo",
+    "emoji": "💎",
+    "description": "Oppimisesta saatu energia kertyy tänne. Napauta kerätäksesi.",
+    "footprint": [2, 2],
+    "action": "collect",
+    "levels": [
+      { "cost": 0, "unlocks": "Energian keräys" },
+      { "cost": 20, "unlocks": "Isompi kristalli" }
+    ]
+  }
+}

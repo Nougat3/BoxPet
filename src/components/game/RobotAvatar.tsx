@@ -5,6 +5,7 @@ const OUTFIT_EMOJI: Record<OutfitId, string> = {
   scarf: "🧣",
   hat: "🎩",
   cape: "🦸",
+  crown: "👑",
 };
 
 type Props = {

@@ -5,6 +5,8 @@ const config: Config = {
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/game/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/hud/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {
@@ -12,6 +14,7 @@ const config: Config = {
         cream: "#FFF6E8",
         blush: "#FFD6E0",
         mint: "#B8F0D4",
+        mintDark: "#3FB98A",
         sky: "#B8D9FF",
         lemon: "#FFE566",
         coral: "#FF8B6A",

@@ -83,25 +83,4 @@ export type World = {
   areas: WorldArea[];
 };
 
-export type Screen =
-  | "title"
-  | "companion"
-  | "hub"
-  | "care"
-  | "dress"
-  | "collection"
-  | "forest"
-  | "challenge"
-  | "reward";
-
-export type OutfitId = "default" | "scarf" | "hat" | "cape";
-
-export type Progress = {
-  robotId: string | null;
-  completedNodes: string[];
-  unlockedParts: string[];
-  playerName: string;
-  careLevel: number;
-  outfit: OutfitId;
-  stamps: string[];
-};
+export type OutfitId = "default" | "scarf" | "hat" | "cape" | "crown";

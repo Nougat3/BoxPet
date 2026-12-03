@@ -1,0 +1,12 @@
+{
+  "tree_round": { "name": "Pyöreä puu", "emoji": "🌳", "cost": 3, "minHouseLevel": 1, "walkable": false },
+  "pine": { "name": "Kuusi", "emoji": "🌲", "cost": 3, "minHouseLevel": 1, "walkable": false },
+  "flowerbed": { "name": "Kukkapenkki", "emoji": "🌸", "cost": 2, "minHouseLevel": 1, "walkable": true },
+  "fence": { "name": "Aita", "emoji": "🪵", "cost": 1, "minHouseLevel": 1, "walkable": false },
+  "lamp": { "name": "Lyhty", "emoji": "🏮", "cost": 4, "minHouseLevel": 1, "walkable": false },
+  "bench": { "name": "Penkki", "emoji": "🪑", "cost": 4, "minHouseLevel": 2, "walkable": false },
+  "mushroom": { "name": "Sieni", "emoji": "🍄", "cost": 2, "minHouseLevel": 2, "walkable": false },
+  "rock": { "name": "Kivi", "emoji": "🪨", "cost": 1, "minHouseLevel": 1, "walkable": false },
+  "bush": { "name": "Pensas", "emoji": "🌿", "cost": 2, "minHouseLevel": 1, "walkable": false },
+  "balloon": { "name": "Ilmapallot", "emoji": "🎈", "cost": 6, "minHouseLevel": 3, "walkable": false }
+}

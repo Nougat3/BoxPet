@@ -1,0 +1,45 @@
+{
+  "grid": [20, 20],
+  "robotStart": [4, 15],
+  "paths": [
+    { "from": [4, 13], "to": [4, 15] },
+    { "from": [4, 13], "to": [8, 13] },
+    { "from": [8, 9], "to": [8, 13] },
+    { "from": [8, 9], "to": [13, 9] },
+    { "from": [13, 6], "to": [13, 9] },
+    { "from": [13, 6], "to": [16, 6] },
+    { "from": [16, 6], "to": [16, 12] }
+  ],
+  "portal": { "id": "home_portal", "x": 1, "y": 14 },
+  "stations": [
+    { "nodeId": "korjaa-silta", "model": "bridge", "x": 7, "y": 10, "front": [8, 13] },
+    { "nodeId": "auta-karhua", "model": "icecave", "x": 12, "y": 3, "front": [13, 6] },
+    { "nodeId": "vuodenajat", "model": "seasontree", "x": 17, "y": 12, "front": [16, 12] }
+  ],
+  "decor": [
+    { "id": "p1", "type": "pine", "x": 1, "y": 1 },
+    { "id": "p2", "type": "pine", "x": 3, "y": 2 },
+    { "id": "p3", "type": "pine", "x": 5, "y": 1 },
+    { "id": "p4", "type": "tree_round", "x": 7, "y": 3 },
+    { "id": "p5", "type": "pine", "x": 9, "y": 1 },
+    { "id": "p6", "type": "pine", "x": 17, "y": 1 },
+    { "id": "p7", "type": "tree_round", "x": 18, "y": 3 },
+    { "id": "p8", "type": "pine", "x": 1, "y": 6 },
+    { "id": "p9", "type": "pine", "x": 2, "y": 9 },
+    { "id": "p10", "type": "tree_round", "x": 5, "y": 7 },
+    { "id": "p11", "type": "pine", "x": 10, "y": 6 },
+    { "id": "p12", "type": "pine", "x": 11, "y": 12 },
+    { "id": "p13", "type": "tree_round", "x": 13, "y": 14 },
+    { "id": "p14", "type": "pine", "x": 6, "y": 17 },
+    { "id": "p15", "type": "pine", "x": 9, "y": 18 },
+    { "id": "p16", "type": "tree_round", "x": 13, "y": 18 },
+    { "id": "p17", "type": "pine", "x": 18, "y": 16 },
+    { "id": "p18", "type": "pine", "x": 19, "y": 8 },
+    { "id": "p19", "type": "flowerbed", "x": 6, "y": 14 },
+    { "id": "p20", "type": "flowerbed", "x": 10, "y": 10 },
+    { "id": "s1", "type": "mushroom", "x": 3, "y": 11, "surprise": true },
+    { "id": "s2", "type": "rock", "x": 10, "y": 15, "surprise": true },
+    { "id": "s3", "type": "mushroom", "x": 15, "y": 3, "surprise": true },
+    { "id": "s4", "type": "bush", "x": 18, "y": 10, "surprise": true }
+  ]
+}

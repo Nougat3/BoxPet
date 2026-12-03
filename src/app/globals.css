@@ -49,6 +49,41 @@ body {
   .toy-btn-soft {
     @apply toy-btn bg-white/90 text-ink;
   }
+
+  .hud-btn {
+    @apply flex h-20 w-20 flex-col items-center justify-center rounded-3xl border-4 border-white font-display text-sm font-black text-ink shadow-toy transition active:translate-y-1 active:shadow-none;
+  }
+
+  .hud-round {
+    @apply flex h-11 w-11 items-center justify-center rounded-full border-4 border-white bg-white/85 text-xl shadow-toy-sm transition active:translate-y-0.5;
+  }
+}
+
+@keyframes fx-float {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-60px) scale(1);
+  }
+}
+
+.fx-float {
+  animation: fx-float 1.4s ease-out forwards;
+}
+
+.game-root {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
 }
 
 @keyframes pop-in {
