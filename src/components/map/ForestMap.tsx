@@ -1,39 +1,28 @@
 "use client";
 
 import type { OutfitId, Robot, WorldArea, WorldNode } from "@/lib/types";
+import { IsoBuilding, IsoTree } from "@/components/map/IsoBuilding";
+import { IsoGrid } from "@/components/map/IsoGrid";
+import { isoToScreen, TILE_H, TILE_W } from "@/components/map/iso";
 import { MapHotspot, WorldMapView } from "@/components/map/WorldMapView";
 import { RobotAvatar } from "@/components/game/RobotAvatar";
 
 const MAP_W = 2200;
-const MAP_H = 1600;
+const MAP_H = 1700;
+const ORIGIN = { x: 1100, y: 160 };
+const COLS = 16;
+const ROWS = 16;
 
-const NODE_POS: Record<string, { x: number; y: number; emoji: string }> = {
-  "korjaa-silta": { x: 720, y: 780, emoji: "🌉" },
-  "auta-karhua": { x: 1180, y: 620, emoji: "🐻‍❄️" },
-  vuodenajat: { x: 1580, y: 900, emoji: "🍂" },
+function at(gx: number, gy: number, lift = 0) {
+  const p = isoToScreen(gx, gy, ORIGIN.x, ORIGIN.y);
+  return { x: p.x, y: p.y - lift };
+}
+
+const NODE_GRID: Record<string, { gx: number; gy: number; emoji: string }> = {
+  "korjaa-silta": { gx: 5, gy: 7, emoji: "🌉" },
+  "auta-karhua": { gx: 9, gy: 5, emoji: "🐻‍❄️" },
+  vuodenajat: { gx: 12, gy: 9, emoji: "🍂" },
 };
-
-const DECOR = [
-  { x: 280, y: 320, emoji: "🌲", size: 64 },
-  { x: 420, y: 480, emoji: "🌳", size: 72 },
-  { x: 560, y: 260, emoji: "🌲", size: 58 },
-  { x: 900, y: 340, emoji: "🍄", size: 40 },
-  { x: 1040, y: 980, emoji: "🌲", size: 70 },
-  { x: 1320, y: 1100, emoji: "🌳", size: 66 },
-  { x: 1700, y: 420, emoji: "🌲", size: 60 },
-  { x: 1880, y: 700, emoji: "🌸", size: 44 },
-  { x: 480, y: 1100, emoji: "🪨", size: 42 },
-  { x: 1450, y: 480, emoji: "✨", size: 36 },
-  { x: 800, y: 1200, emoji: "🌼", size: 34 },
-  { x: 1900, y: 1100, emoji: "🌲", size: 68 },
-];
-
-const FOREST_BG = `
-  radial-gradient(circle at 30% 40%, #c8f7d8 0%, transparent 42%),
-  radial-gradient(circle at 70% 60%, #ffe8a8 0%, transparent 38%),
-  radial-gradient(circle at 55% 25%, #ffd6e8 0%, transparent 32%),
-  linear-gradient(160deg, #7ed9a0 0%, #b8f0d4 38%, #fff1c9 100%)
-`;
 
 type Props = {
   area: WorldArea;
@@ -58,6 +47,19 @@ export function ForestMap({
   onOpenNode,
   onGoHome,
 }: Props) {
+  const home = at(2, 10, 40);
+  const trees = [
+    at(1, 1),
+    at(3, 2),
+    at(14, 2),
+    at(15, 4),
+    at(2, 14),
+    at(14, 13),
+    at(7, 1),
+    at(11, 14),
+    at(15, 10),
+  ];
+
   function isLocked(_node: WorldNode, index: number) {
     if (completedNodes.includes(area.nodes[index].nodeId)) return false;
     if (index === 0) return false;
@@ -65,69 +67,80 @@ export function ForestMap({
   }
 
   return (
-    <div className="relative h-[min(72dvh,640px)] w-full overflow-hidden rounded-[2rem] border-4 border-white bg-mint shadow-toy">
+    <div className="relative h-[min(78dvh,720px)] w-full overflow-hidden rounded-[1.5rem] border-4 border-[#2f6f3f] bg-[#2f7a45] shadow-toy">
       <WorldMapView
         width={MAP_W}
         height={MAP_H}
         focusX={FOREST_START.x}
         focusY={FOREST_START.y}
-        initialScale={0.7}
-        background={FOREST_BG}
+        initialScale={0.68}
+        background="#2f7a45"
         className="absolute inset-0 h-full w-full"
         onTapWorld={onMovePlayer}
       >
-        <svg
-          className="pointer-events-none absolute left-0 top-0"
-          width={MAP_W}
-          height={MAP_H}
-          aria-hidden
-        >
-          <path
-            d="M 360 980 C 520 900, 620 820, 720 780 S 980 680, 1180 620 S 1400 760, 1580 900"
-            fill="none"
-            stroke="#f5e6c8"
-            strokeWidth="48"
-            strokeLinecap="round"
-            opacity="0.95"
-          />
-          <path
-            d="M 360 980 C 520 900, 620 820, 720 780 S 980 680, 1180 620 S 1400 760, 1580 900"
-            fill="none"
-            stroke="#fff8e8"
-            strokeWidth="18"
-            strokeLinecap="round"
-            strokeDasharray="16 22"
-            opacity="0.85"
-          />
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 70% 35% at 50% 0%, #8ecfff 0%, transparent 50%)",
+          }}
+        />
+
+        <IsoGrid
+          cols={COLS}
+          rows={ROWS}
+          originX={ORIGIN.x}
+          originY={ORIGIN.y}
+          theme="forest"
+        />
+
+        {/* dirt path diamonds */}
+        <svg className="pointer-events-none absolute left-0 top-0" width={MAP_W} height={MAP_H}>
+          {[
+            [2, 10],
+            [3, 9],
+            [4, 8],
+            [5, 7],
+            [6, 6],
+            [7, 6],
+            [8, 5],
+            [9, 5],
+            [10, 6],
+            [11, 7],
+            [12, 8],
+            [12, 9],
+          ].map(([gx, gy]) => {
+            const p = isoToScreen(gx, gy, ORIGIN.x, ORIGIN.y);
+            return (
+              <polygon
+                key={`${gx}-${gy}`}
+                points={`${p.x},${p.y + TILE_H / 2} ${p.x + TILE_W / 2},${p.y} ${p.x + TILE_W},${p.y + TILE_H / 2} ${p.x + TILE_W / 2},${p.y + TILE_H}`}
+                fill="#cbb07a"
+                stroke="#a88955"
+                strokeWidth="1"
+                opacity="0.95"
+              />
+            );
+          })}
         </svg>
 
-        {DECOR.map((d, i) => (
+        {trees.map((t, i) => (
           <div
             key={i}
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 select-none"
-            style={{ left: d.x, top: d.y, fontSize: d.size }}
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-full"
+            style={{ left: t.x, top: t.y, zIndex: Math.round(t.y) }}
           >
-            {d.emoji}
+            <IsoTree big={i % 3 !== 0} />
           </div>
         ))}
 
-        <MapHotspot x={360} y={980} label="MiniBox-koti" onActivate={onGoHome}>
-          <div className="flex flex-col items-center">
-            <div className="flex h-24 w-24 items-center justify-center rounded-[1.75rem] border-4 border-white bg-coral text-5xl shadow-toy">
-              📦
-            </div>
-            <span className="mt-1 rounded-full bg-white px-3 py-1 text-sm font-black shadow-toy-sm">
-              Koti
-            </span>
-          </div>
+        <MapHotspot x={home.x} y={home.y} label="MiniBox-koti" onActivate={onGoHome}>
+          <IsoBuilding variant="home" title="Koti" subtitle="MiniBox" />
         </MapHotspot>
 
         {area.nodes.map((node, index) => {
-          const pos = NODE_POS[node.nodeId] ?? {
-            x: 900 + index * 200,
-            y: 700,
-            emoji: "✨",
-          };
+          const conf = NODE_GRID[node.nodeId] ?? { gx: 6 + index * 2, gy: 8, emoji: "✨" };
+          const pos = at(conf.gx, conf.gy, 40);
           const done = completedNodes.includes(node.nodeId);
           const locked = isLocked(node, index);
           return (
@@ -138,44 +151,39 @@ export function ForestMap({
               disabled={locked}
               label={node.title}
               onActivate={() => {
-                onMovePlayer(pos.x, pos.y - 70);
+                onMovePlayer(pos.x, pos.y + 36);
                 if (!locked && !done) onOpenNode(node);
               }}
             >
-              <div className="flex flex-col items-center">
-                <div
-                  className={`flex h-28 w-28 items-center justify-center rounded-[2rem] border-4 border-white text-5xl shadow-toy ${
-                    done
-                      ? "bg-mint"
-                      : locked
-                        ? "bg-white/70 grayscale"
-                        : "animate-bob bg-lemon"
-                  }`}
-                >
-                  {done ? "✅" : locked ? "🌫️" : pos.emoji}
-                </div>
-                <span className="mt-1 max-w-[140px] rounded-full bg-white px-3 py-1 text-center text-sm font-black shadow-toy-sm">
-                  {node.title}
-                </span>
+              <div className={locked ? "grayscale opacity-70" : undefined}>
+                <IsoBuilding
+                  variant="forest"
+                  title={done ? "Valmis!" : node.title}
+                  subtitle={locked ? "Lukossa" : conf.emoji}
+                  badge={done ? "✅" : locked ? "🌫️" : conf.emoji}
+                  pulse={!done && !locked}
+                />
               </div>
             </MapHotspot>
           );
         })}
 
         <div
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full transition-all duration-500 ease-out"
+          className="pointer-events-none absolute z-[60] -translate-x-1/2 -translate-y-full transition-all duration-500 ease-out"
           style={{ left: playerX, top: playerY }}
         >
-          <RobotAvatar robot={robot} outfit={outfit} size="md" glow />
-          <div className="mx-auto mt-1 h-3 w-10 rounded-full bg-ink/25" />
+          <div className="relative">
+            <div className="absolute left-1/2 top-[48px] h-3 w-12 -translate-x-1/2 rounded-full bg-black/30 blur-[1px]" />
+            <RobotAvatar robot={robot} outfit={outfit} size="md" glow />
+          </div>
         </div>
       </WorldMapView>
 
-      <div className="pointer-events-none absolute left-3 top-3 z-20 max-w-[240px] rounded-2xl bg-white/95 px-3 py-2 text-xs font-bold shadow-toy-sm sm:text-sm">
-        Raahaa karttaa · napauta maata liikkuaksesi
+      <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-2xl border-2 border-white/70 bg-[#1f4d2c]/80 px-3 py-2 text-xs font-bold text-white shadow-toy-sm sm:text-sm">
+        Raahaa metsää · napauta polkua / haastetta
       </div>
     </div>
   );
 }
 
-export const FOREST_START = { x: 420, y: 920 };
+export const FOREST_START = at(3, 11, 0);

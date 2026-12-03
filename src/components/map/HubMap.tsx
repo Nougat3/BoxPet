@@ -1,11 +1,22 @@
 "use client";
 
 import type { OutfitId, Robot } from "@/lib/types";
+import { IsoBuilding, IsoFence, IsoTree } from "@/components/map/IsoBuilding";
+import { IsoGrid } from "@/components/map/IsoGrid";
+import { isoToScreen } from "@/components/map/iso";
 import { MapHotspot, WorldMapView } from "@/components/map/WorldMapView";
 import { RobotAvatar } from "@/components/game/RobotAvatar";
 
-const MAP_W = 1400;
-const MAP_H = 1100;
+const MAP_W = 1800;
+const MAP_H = 1400;
+const ORIGIN = { x: 900, y: 180 };
+const COLS = 14;
+const ROWS = 14;
+
+function at(gx: number, gy: number, lift = 0) {
+  const p = isoToScreen(gx, gy, ORIGIN.x, ORIGIN.y);
+  return { x: p.x, y: p.y - lift };
+}
 
 type Props = {
   robot: Robot;
@@ -38,166 +49,150 @@ export function HubMap({
   onCollection,
   onForest,
 }: Props) {
-  const hubBg = `
-    radial-gradient(circle at 40% 35%, ${robot.color}66 0%, transparent 38%),
-    radial-gradient(circle at 75% 70%, #ffd6e0 0%, transparent 42%),
-    linear-gradient(145deg, #fff6e8 0%, #d7efff 55%, #f3e8ff 100%)
-  `;
+  const care = at(3, 4, 40);
+  const dress = at(10, 4, 40);
+  const collection = at(3, 10, 40);
+  const forest = at(10, 10, 40);
+  const robotPad = at(6.5, 6.5, 20);
+  const trees = [
+    at(1, 2, 10),
+    at(12, 1, 10),
+    at(1, 12, 10),
+    at(12, 12, 10),
+    at(7, 1, 8),
+    at(13, 7, 8),
+  ];
 
   return (
-    <div className="relative h-[min(68dvh,560px)] w-full overflow-hidden rounded-[2rem] border-4 border-white bg-blush shadow-toy">
+    <div className="relative h-[min(78dvh,720px)] w-full overflow-hidden rounded-[1.5rem] border-4 border-[#3d8f4e] bg-[#4aa05a] shadow-toy">
       <WorldMapView
         width={MAP_W}
         height={MAP_H}
         focusX={HUB_START.x}
         focusY={HUB_START.y}
-        initialScale={0.85}
-        background={hubBg}
+        initialScale={0.78}
+        background="#3f9a55"
         className="absolute inset-0 h-full w-full"
         onTapWorld={onMovePlayer}
       >
-        <svg
-          className="pointer-events-none absolute left-0 top-0"
-          width={MAP_W}
-          height={MAP_H}
-          aria-hidden
-        >
-          <ellipse cx="700" cy="560" rx="420" ry="260" fill="#fff8e8" opacity="0.85" />
-          <ellipse cx="700" cy="560" rx="280" ry="160" fill="#ffe8c8" opacity="0.55" />
-        </svg>
+        {/* soft sky wash above grid */}
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 40% at 50% 0%, #9fd9ff 0%, transparent 55%)",
+          }}
+        />
 
-        {[
-          { x: 220, y: 240, emoji: "🪴", s: 48 },
-          { x: 1180, y: 260, emoji: "🌈", s: 52 },
-          { x: 240, y: 860, emoji: "🧸", s: 44 },
-          { x: 1160, y: 820, emoji: "⭐", s: 40 },
-        ].map((d, i) => (
+        <IsoGrid cols={COLS} rows={ROWS} originX={ORIGIN.x} originY={ORIGIN.y} theme="yard" />
+
+        {/* decorative fences */}
+        <div className="absolute" style={{ left: at(5, 3).x - 40, top: at(5, 3).y }}>
+          <IsoFence length={4} />
+        </div>
+        <div className="absolute" style={{ left: at(8, 11).x - 40, top: at(8, 11).y }}>
+          <IsoFence length={4} />
+        </div>
+
+        {trees.map((t, i) => (
           <div
             key={i}
-            className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
-            style={{ left: d.x, top: d.y, fontSize: d.s }}
+            className="pointer-events-none absolute -translate-x-1/2 -translate-y-full"
+            style={{ left: t.x, top: t.y, zIndex: Math.round(t.y) }}
           >
-            {d.emoji}
+            <IsoTree big={i % 2 === 0} />
           </div>
         ))}
 
-        <MapHotspot x={700} y={520} label="Robotti" onActivate={() => onMovePlayer(700, 480)}>
-          <div className="flex flex-col items-center">
-            <div className="rounded-[2rem] border-4 border-white bg-white p-3 shadow-toy">
-              <RobotAvatar robot={robot} outfit={outfit} size="lg" glow={careLevel >= 3} />
+        <MapHotspot
+          x={robotPad.x}
+          y={robotPad.y}
+          label="Robotti"
+          onActivate={() => onMovePlayer(robotPad.x, robotPad.y + 30)}
+        >
+          <div className="flex flex-col items-center" style={{ zIndex: Math.round(robotPad.y) }}>
+            <div className="mb-1 rounded-[1.25rem] border-4 border-white bg-white/90 p-2 shadow-toy">
+              <RobotAvatar robot={robot} outfit={outfit} size="md" glow={careLevel >= 3} />
             </div>
-            <span className="mt-2 rounded-full bg-white px-3 py-1 text-sm font-black shadow-toy-sm">
-              {robot.name}
-            </span>
+            <IsoBuilding variant="robot" title={robot.name} subtitle="Kotialusta" badge={robot.emoji} />
           </div>
         </MapHotspot>
 
         <MapHotspot
-          x={420}
-          y={360}
+          x={care.x}
+          y={care.y}
           label="Hoito"
           onActivate={() => {
-            onMovePlayer(420, 320);
+            onMovePlayer(care.x, care.y + 40);
             onCare();
           }}
         >
-          <Building emoji="🛁" title="Hoito" subtitle={`Taso ${careLevel}/10`} color="#B8D9FF" />
+          <IsoBuilding variant="care" title="Hoito" subtitle={`Taso ${careLevel}/10`} />
         </MapHotspot>
 
         <MapHotspot
-          x={980}
-          y={360}
+          x={dress.x}
+          y={dress.y}
           label="Puku"
           onActivate={() => {
-            onMovePlayer(980, 320);
+            onMovePlayer(dress.x, dress.y + 40);
             onDress();
           }}
         >
-          <Building emoji="👗" title="Puku" subtitle="Asusteet" color="#FFD6E0" />
+          <IsoBuilding variant="dress" title="Puku" subtitle="Asusteet" />
         </MapHotspot>
 
         <MapHotspot
-          x={420}
-          y={760}
+          x={collection.x}
+          y={collection.y}
           label="Kokoelma"
           onActivate={() => {
-            onMovePlayer(420, 720);
+            onMovePlayer(collection.x, collection.y + 40);
             onCollection();
           }}
         >
-          <Building
-            emoji="⭐"
+          <IsoBuilding
+            variant="collection"
             title="Kokoelma"
             subtitle={`${partsCount} osaa · ${stampsCount} merkkiä`}
-            color="#D4C4FF"
           />
         </MapHotspot>
 
         <MapHotspot
-          x={980}
-          y={760}
+          x={forest.x}
+          y={forest.y}
           label="Elämän metsä"
           onActivate={() => {
-            onMovePlayer(980, 720);
+            onMovePlayer(forest.x, forest.y + 40);
             onForest();
           }}
         >
-          <Building
-            emoji="🌲"
+          <IsoBuilding
+            variant="forest"
             title="Elämän metsä"
             subtitle={forestProgress}
-            color="#B8F0D4"
             pulse
           />
         </MapHotspot>
 
         <div
-          className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full transition-all duration-500 ease-out"
+          className="pointer-events-none absolute z-[50] -translate-x-1/2 -translate-y-full transition-all duration-500 ease-out"
           style={{ left: playerX, top: playerY }}
         >
-          <div className="flex h-12 w-12 items-center justify-center rounded-full border-4 border-white bg-coral text-2xl shadow-toy-sm">
-            👧
+          <div className="relative">
+            <div className="absolute left-1/2 top-[42px] h-3 w-10 -translate-x-1/2 rounded-full bg-black/30 blur-[1px]" />
+            <div className="flex h-14 w-14 items-center justify-center rounded-2xl border-4 border-white bg-coral text-3xl shadow-toy">
+              👧
+            </div>
           </div>
-          <div className="mx-auto mt-1 h-2 w-8 rounded-full bg-ink/25" />
         </div>
       </WorldMapView>
 
-      <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-2xl bg-white/95 px-3 py-2 text-xs font-bold shadow-toy-sm sm:text-sm">
-        Raahaa · napauta maata / rakennusta
+      <div className="pointer-events-none absolute left-3 top-3 z-20 rounded-2xl border-2 border-white/80 bg-[#2d6b3a]/80 px-3 py-2 text-xs font-bold text-white shadow-toy-sm sm:text-sm">
+        Raahaa kylää · napauta ruutua / rakennusta
       </div>
     </div>
   );
 }
 
-function Building({
-  emoji,
-  title,
-  subtitle,
-  color,
-  pulse,
-}: {
-  emoji: string;
-  title: string;
-  subtitle: string;
-  color: string;
-  pulse?: boolean;
-}) {
-  return (
-    <div className="flex flex-col items-center">
-      <div
-        className={`flex h-24 w-24 items-center justify-center rounded-[1.75rem] border-4 border-white text-4xl shadow-toy ${
-          pulse ? "animate-bob" : ""
-        }`}
-        style={{ backgroundColor: color }}
-      >
-        {emoji}
-      </div>
-      <span className="mt-1 rounded-full bg-white px-3 py-1 text-center text-sm font-black shadow-toy-sm">
-        {title}
-      </span>
-      <span className="mt-0.5 text-xs font-bold text-soft">{subtitle}</span>
-    </div>
-  );
-}
-
-export const HUB_START = { x: 700, y: 640 };
+export const HUB_START = at(6.5, 8, 0);

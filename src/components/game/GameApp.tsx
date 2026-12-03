@@ -136,7 +136,11 @@ export function GameApp() {
             MiniBox World
           </p>
           <h1 className="font-display text-2xl font-black text-ink sm:text-3xl">
-            {screen === "title" ? "Tervetuloa kotiin" : world.title}
+            {screen === "title"
+              ? "Tervetuloa kotiin"
+              : screen === "hub" || screen === "care" || screen === "dress" || screen === "collection"
+                ? "MiniBox-kylä"
+                : world.title}
           </h1>
         </div>
         {robot && screen !== "title" && screen !== "companion" && (
