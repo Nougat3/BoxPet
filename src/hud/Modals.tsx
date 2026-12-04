@@ -156,7 +156,7 @@ function TeamModal() {
           return (
             <div key={p.uid} className={`flex items-center gap-3 rounded-2xl border-4 p-2 ${inTeam ? "border-mint bg-white" : "border-white bg-white/60"}`}>
               <button type="button" onClick={() => s.openModal({ kind: "pet", uid: p.uid })} className="flex min-w-0 flex-1 items-center gap-3 text-left">
-                <PetPortrait species={p.species} tired={p.hp <= 0} />
+                <PetPortrait species={p.species} cosmetics={p.cosmetics} tired={p.hp <= 0} />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-display text-lg font-black leading-tight">
                     {team[0] === p.uid && "⭐ "}
@@ -215,7 +215,7 @@ function PetModal({ uid }: { uid: string }) {
   return (
     <Sheet title={pet.nickname} wide>
       <div className="flex items-center gap-3 rounded-2xl bg-white p-3">
-        <PetPortrait species={pet.species} size="lg" tired={pet.hp <= 0} />
+        <PetPortrait species={pet.species} cosmetics={pet.cosmetics} size="lg" tired={pet.hp <= 0} />
         <div className="min-w-0 flex-1 space-y-1">
           <p className="text-sm font-bold text-soft">
             {species.name} · <TypeBadge type={species.type} small />

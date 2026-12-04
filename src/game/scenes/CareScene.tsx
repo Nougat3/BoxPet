@@ -2,12 +2,12 @@
 
 import { RoundedBox } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { CONTENT } from "@/core/content";
+import { moodOf } from "@/core/needs";
 import { CAMERA_OFFSET } from "../CameraRig";
 import { PALETTE, Toy } from "../models/materials";
-import { PetModel } from "../models/pet";
+import { PetModel, type PetExpression } from "../models/pet";
 import { useGameStore } from "../store";
 
 const CENTER = new THREE.Vector3(0.5, 0, 0.5);
@@ -105,6 +105,17 @@ function CarePet({ uid }: { uid: string }) {
   const inner = useRef<THREE.Group>(null);
   const reaction = useRef<{ kind: string; start: number } | null>(null);
   const lastNonce = useRef(0);
+  const careReaction = useGameStore((s) => s.careReaction);
+  const [reacting, setReacting] = useState<PetExpression | null>(null);
+
+  useEffect(() => {
+    if (!careReaction) return;
+    setReacting(careReaction.kind === "sleep" ? "sleepy" : "happy");
+    const timer = setTimeout(() => setReacting(null), 1600);
+    return () => clearTimeout(timer);
+  }, [careReaction]);
+
+  const expression: PetExpression = reacting ?? (moodOf(pet.needs) === "sleepy" ? "sleepy" : moodOf(pet.needs) === "happy" ? "happy" : "open");
 
   useFrame(({ clock }) => {
     const r = useGameStore.getState().careReaction;
@@ -191,7 +202,7 @@ function CarePet({ uid }: { uid: string }) {
     >
       <group ref={inner}>
         <group scale={1.6}>
-          <PetModel look={CONTENT.species[pet.species].look} cosmetics={pet.cosmetics} glow={pet.friendship / 100} />
+          <PetModel species={pet.species} cosmetics={pet.cosmetics} glow={pet.friendship / 100} expression={expression} />
         </group>
       </group>
       <mesh position={[0, 0.04, 0]} rotation={[-Math.PI / 2, 0, 0]}>

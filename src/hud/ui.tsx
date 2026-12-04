@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { CONTENT } from "@/core/content";
 import { TYPE_LABEL } from "@/core/stats";
-import type { ElementType, TrainerLook } from "@/core/types";
+import type { ElementType, PetCosmetics, TrainerLook } from "@/core/types";
+import { usePetPortrait } from "@/game/portraits";
 import { useGameStore } from "@/game/store";
 
 export function Sheet({
@@ -40,29 +41,45 @@ export function Sheet({
   );
 }
 
-const PORTRAIT_SIZE = { sm: "h-10 w-10 text-xl", md: "h-14 w-14 text-3xl", lg: "h-24 w-24 text-5xl" } as const;
+const PORTRAIT_SIZE = {
+  sm: "h-10 w-10 text-xl",
+  md: "h-14 w-14 text-3xl",
+  lg: "h-24 w-24 text-5xl",
+  xl: "h-36 w-36 text-7xl",
+} as const;
 
 export function PetPortrait({
   species,
+  cosmetics,
   size = "md",
   tired,
   silhouette,
 }: {
   species: string;
+  cosmetics?: PetCosmetics;
   size?: keyof typeof PORTRAIT_SIZE;
   tired?: boolean;
   silhouette?: boolean;
 }) {
   const def = CONTENT.species[species];
   const color = TYPE_LABEL[def.type].color;
+  const url = usePetPortrait(species, cosmetics);
+  const hidden = silhouette ? "opacity-30 brightness-0" : "";
   return (
     <span
-      className={`relative flex shrink-0 items-center justify-center rounded-full border-4 border-white shadow-toy-sm ${PORTRAIT_SIZE[size]} ${
+      className={`relative flex shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-white shadow-toy-sm ${PORTRAIT_SIZE[size]} ${
         tired ? "grayscale" : ""
       }`}
-      style={{ background: silhouette ? "#CFC6DA" : `${color}55` }}
+      style={{
+        background: silhouette ? "#CFC6DA" : `radial-gradient(circle at 50% 38%, #ffffff 0%, ${color}66 70%, ${color}99 100%)`,
+      }}
     >
-      <span className={silhouette ? "opacity-30 brightness-0" : ""}>{def.emoji}</span>
+      {url ? (
+        // eslint-disable-next-line @next/next/no-img-element -- runtime-rendered data URL
+        <img src={url} alt={def.name} draggable={false} className={`h-full w-full max-w-none object-contain ${hidden}`} />
+      ) : (
+        <span className={hidden}>{def.emoji}</span>
+      )}
     </span>
   );
 }

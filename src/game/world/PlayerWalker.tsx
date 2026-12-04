@@ -3,7 +3,6 @@
 import { useFrame } from "@react-three/fiber";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import type { Group } from "three";
-import { CONTENT } from "@/core/content";
 import { playSfx } from "../audio";
 import { besideTile, findPath, inBounds, nearestFree, tileToWorld, worldToTile, type GridSize } from "../grid";
 import { PetModel } from "../models/pet";
@@ -26,6 +25,8 @@ export const PlayerWalker = forwardRef<Group | null, Props>(function PlayerWalke
   const action = useRef<ArriveAction | undefined>(undefined);
   const idle = useRef(0);
   const hop = useRef(0);
+  const petHop = useRef(0);
+  const [petHappy, setPetHappy] = useState(false);
   const trail = useRef<[number, number][]>([]);
   const [legPhase, setLegPhase] = useState(0);
   useImperativeHandle(ref, () => group.current as Group, []);
@@ -80,7 +81,13 @@ export const PlayerWalker = forwardRef<Group | null, Props>(function PlayerWalke
         p.position.z += dz * Math.min(1, delta * 6);
         p.rotation.y = dampAngle(p.rotation.y, Math.atan2(dx, dz), 10, delta);
       }
-      p.position.y = dist > 0.1 ? Math.abs(Math.sin(clock.elapsedTime * 12)) * 0.1 : Math.sin(clock.elapsedTime * 3) * 0.02;
+      if (petHop.current > 0) {
+        petHop.current = Math.max(0, petHop.current - delta * 1.8);
+        p.position.y = Math.sin(petHop.current * Math.PI) * 0.7;
+        p.rotation.y += delta * Math.PI * 3.6;
+      } else {
+        p.position.y = dist > 0.1 ? Math.abs(Math.sin(clock.elapsedTime * 12)) * 0.1 : Math.sin(clock.elapsedTime * 3) * 0.02;
+      }
     }
 
     if (next) {
@@ -150,8 +157,18 @@ export const PlayerWalker = forwardRef<Group | null, Props>(function PlayerWalke
         hop.current = 1;
         playSfx("pop");
       }
+      if (s.bounce && s.bounce !== prev.bounce && leader && s.bounce.id === `pet:${leader.uid}`) {
+        petHop.current = 1;
+        setPetHappy(true);
+      }
     });
-  }, []);
+  }, [leader]);
+
+  useEffect(() => {
+    if (!petHappy) return;
+    const timer = setTimeout(() => setPetHappy(false), 1600);
+    return () => clearTimeout(timer);
+  }, [petHappy]);
 
   if (!trainer) return null;
 
@@ -165,8 +182,8 @@ export const PlayerWalker = forwardRef<Group | null, Props>(function PlayerWalke
       </group>
       {leader && (
         <group ref={pet} position={[start[0] - 0.8, 0, start[1]]} userData={{ entityId: `pet:${leader.uid}`, kind: "pet" }}>
-          <group scale={0.62}>
-            <PetModel look={CONTENT.species[leader.species].look} cosmetics={leader.cosmetics} legPhase={legPhase} />
+          <group scale={0.8}>
+            <PetModel species={leader.species} cosmetics={leader.cosmetics} legPhase={legPhase} expression={petHappy ? "happy" : "open"} />
           </group>
           <Shadow r={0.3} />
         </group>

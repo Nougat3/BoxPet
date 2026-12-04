@@ -4,7 +4,6 @@ import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useCallback, useMemo, useRef } from "react";
 import type { Group } from "three";
-import { CONTENT } from "@/core/content";
 import { CameraRig, type TapHit } from "../CameraRig";
 import { BUILDINGS, VILLAGE_PATHS, footprintOf, isBuildingType } from "../content";
 import { canPlace, footprintCenter, inBounds, occupancyOwners, tileToWorld, VILLAGE_GRID } from "../grid";
@@ -201,7 +200,7 @@ function WanderingPet({
   return (
     <group ref={ref} position={[start[0], 0, start[1]]} userData={{ entityId: `pet:${uid}`, kind: "pet" }}>
       <group scale={0.6}>
-        <PetModel look={CONTENT.species[species].look} cosmetics={cosmetics} />
+        <PetModel species={species} cosmetics={cosmetics} />
       </group>
       <Shadow r={0.3} />
     </group>

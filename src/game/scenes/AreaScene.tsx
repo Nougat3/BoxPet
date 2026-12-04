@@ -58,6 +58,11 @@ export function AreaScene() {
         useGameStore.setState({ bounce: { id: "player", nonce: Date.now() } });
         return;
       }
+      if (hit.kind === "pet" && id) {
+        useGameStore.setState({ bounce: { id, nonce: Date.now() } });
+        s.petPet(id.replace("pet:", ""));
+        return;
+      }
       if (hit.kind === "wild" && id) {
         const w = s.wilds.find((x) => x.id === id);
         if (w) s.walkTo(w.tile, { kind: "wild", wildId: w.id });
@@ -295,7 +300,7 @@ function Legend({ at: pos, species, awake }: { at: [number, number]; species: st
   return (
     <group position={at(pos[0], pos[1])} userData={{ entityId: "legend", kind: "legend" }}>
       <group ref={ref} scale={awake ? 0.6 : 0.45}>
-        <PetModel look={CONTENT.species[species].look} glow={awake ? 1 : 0} />
+        <PetModel species={species} glow={awake ? 1 : 0} />
       </group>
       <mesh position={[0, 0.06, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <ringGeometry args={[0.5, 0.65, 24]} />
@@ -458,7 +463,7 @@ function WildPet({ wild, map, blocked }: { wild: WildOnMap; map: AreaMap; blocke
 
   return (
     <group ref={ref} position={startPos} scale={0.22} userData={{ entityId: wild.id, kind: "wild" }}>
-      <PetModel look={species.look} glow={rare ? 0.8 : 0} />
+      <PetModel species={species.id} glow={rare ? 0.8 : 0} />
       <mesh position={[0, 0.03, 0]} rotation={[-Math.PI / 2, 0, 0]}>
         <circleGeometry args={[0.55, 20]} />
         <meshBasicMaterial color={rare ? PALETTE.gold : "#000000"} transparent opacity={rare ? 0.45 : 0.18} depthWrite={false} />

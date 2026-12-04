@@ -104,7 +104,7 @@ function TeamBar() {
         const max = maxHp(CONTENT, p);
         return (
           <button key={p.uid} type="button" onClick={() => open(p.uid)} className="flex w-12 flex-col items-center gap-0.5">
-            <PetPortrait species={p.species} size="sm" tired={p.hp <= 0} />
+            <PetPortrait species={p.species} cosmetics={p.cosmetics} size="sm" tired={p.hp <= 0} />
             <Bar value={p.hp} max={max} height="h-1.5" />
             <span className="text-[10px] font-black leading-none text-ink">T{p.level}</span>
           </button>

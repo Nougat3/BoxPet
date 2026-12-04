@@ -247,13 +247,16 @@ function Actor({ side }: { side: Side }) {
   });
 
   if (!pet) return null;
-  const look = CONTENT.species[pet.species].look;
   const color = TYPE_LABEL[pet.type].color;
+  const hp = battle!.view.hp[side][index] ?? pet.hp;
+  const outcome = battle!.state.outcome;
+  const won = side === "player" ? outcome === "won" || outcome === "caught" : outcome === "tired";
+  const expression = hp <= 0 ? "dizzy" : !battle!.busy && won ? "happy" : "open";
   return (
     <group ref={root} position={POS[side]}>
       <group ref={inner}>
         <group scale={side === "player" ? 1.45 : 1.35}>
-          <PetModel look={look} cosmetics={owned?.cosmetics} glow={0.4} />
+          <PetModel species={pet.species} cosmetics={owned?.cosmetics} glow={0.4} expression={expression} />
         </group>
       </group>
       <mesh ref={aura} position={[0, 0.9, 0]}>

@@ -14,6 +14,10 @@ const GameCanvas = dynamic(() => import("@/game/GameCanvas"), {
   loading: () => <LoadingScreen />,
 });
 
+const Showcase = dynamic(() => import("@/game/Showcase"), { ssr: false });
+
+const PARADE = ["pahvipupu", "lehtipollo", "kipinakettu", "nappihiiri", "purosammakko"] as const;
+
 type Screen = "title" | "create" | "starter" | "play";
 
 export function GameApp() {
@@ -21,6 +25,7 @@ export function GameApp() {
   const [screen, setScreen] = useState<Screen>("title");
   const [name, setName] = useState("");
   const [look, setLook] = useState(0);
+  const [starter, setStarter] = useState<string | null>(null);
   const hasSave = useGameStore((s) => Boolean(s.trainer));
 
   useEffect(() => {
@@ -92,36 +97,44 @@ export function GameApp() {
       )}
 
       {screen === "starter" && (
-        <section className="animate-pop space-y-5">
+        <section className="animate-pop space-y-4">
           <h1 className="text-center font-display text-3xl font-black">Valitse ensimmäinen BoxPet-kaverisi</h1>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {STARTERS.map((id) => {
-              const sp = CONTENT.species[id];
-              return (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => {
-                    unlockAudio();
-                    useGameStore.getState().newGame({ name: name.trim(), look: TRAINER_PRESETS[look] }, id);
-                    setScreen("play");
-                  }}
-                  className="toy-card flex flex-col items-center gap-3 p-5 text-center transition hover:-translate-y-1"
-                >
-                  <PetPortrait species={id} size="lg" />
-                  <span className="font-display text-xl font-black">{sp.name}</span>
-                  <TypeBadge type={sp.type} />
-                  <span className="text-sm text-soft">{sp.dex}</span>
-                </button>
-              );
-            })}
+          <p className="text-center font-bold text-soft">Napauta kaveria, niin se herää!</p>
+          <div className="h-64 w-full sm:h-80">
+            <Showcase species={STARTERS} selected={starter} onSelect={setStarter} />
           </div>
-          <p className="text-center text-sm font-bold text-soft">
-            Kipinä 🔥 voittaa Lehden 🍃, Lehti voittaa Kiteen 💧 ja Kide voittaa Kipinän.
-          </p>
-          <div className="flex justify-center">
+          {starter ? (
+            <div key={starter} className="toy-card animate-pop flex items-center gap-4 p-4">
+              <PetPortrait species={starter} size="lg" />
+              <div className="min-w-0 flex-1 space-y-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-display text-2xl font-black">{CONTENT.species[starter].name}</span>
+                  <TypeBadge type={CONTENT.species[starter].type} />
+                </div>
+                <p className="text-sm text-soft">{CONTENT.species[starter].dex}</p>
+              </div>
+            </div>
+          ) : (
+            <p className="text-center text-sm font-bold text-soft">
+              Kipinä 🔥 voittaa Lehden 🍃, Lehti voittaa Kiteen 💧 ja Kide voittaa Kipinän.
+            </p>
+          )}
+          <div className="flex justify-center gap-2">
             <button type="button" className="toy-btn-soft" onClick={() => setScreen("create")}>
               Takaisin
+            </button>
+            <button
+              type="button"
+              className="toy-btn-primary"
+              disabled={!starter}
+              onClick={() => {
+                if (!starter) return;
+                unlockAudio();
+                useGameStore.getState().newGame({ name: name.trim(), look: TRAINER_PRESETS[look] }, starter);
+                setScreen("play");
+              }}
+            >
+              {starter ? `Valitse ${CONTENT.species[starter].name}!` : "Valitse kaveri"}
             </button>
           </div>
         </section>
@@ -132,8 +145,8 @@ export function GameApp() {
           <div className="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-lemon/50 blur-2xl" />
           <div className="absolute -bottom-8 -left-4 h-36 w-36 rounded-full bg-mint/60 blur-2xl" />
           <div className="relative space-y-6 text-center">
-            <div className="animate-bob mx-auto flex h-28 w-28 items-center justify-center rounded-[2rem] bg-coral text-6xl shadow-toy">
-              📦
+            <div className="-mx-6 -mt-6 h-56 sm:-mx-8 sm:h-72">
+              <Showcase species={PARADE} lively />
             </div>
             <div className="space-y-2">
               <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-coral">MiniBox World</p>
