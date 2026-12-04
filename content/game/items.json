@@ -1,0 +1,17 @@
+{
+  "capsule": { "id": "capsule", "name": "Kapseli", "emoji": "🔵", "kind": "capsule", "price": 15, "capsuleMult": 1, "description": "Heitä villiä BoxPetiä kohti. Ajoita hyvin!" },
+  "gold_capsule": { "id": "gold_capsule", "name": "Kultakapseli", "emoji": "🟡", "kind": "capsule", "price": 60, "capsuleMult": 1.5, "badges": 1, "description": "Puolitoista kertaa parempi nappaamaan." },
+  "repair_kit": { "id": "repair_kit", "name": "Korjaussarja", "emoji": "🩹", "kind": "heal", "price": 25, "healPct": 0.5, "description": "Palauttaa puolet puhdista." },
+  "super_kit": { "id": "super_kit", "name": "Superkorjaus", "emoji": "💖", "kind": "heal", "price": 70, "healPct": 1, "badges": 2, "description": "Palauttaa kaiken puhdin." },
+  "apple": { "id": "apple", "name": "Omena", "emoji": "🍎", "kind": "food", "price": 5, "food": { "hunger": 20, "joy": 2 }, "description": "Rapea välipala." },
+  "cookie": { "id": "cookie", "name": "Nappikeksi", "emoji": "🍪", "kind": "food", "price": 10, "food": { "hunger": 15, "joy": 14 }, "description": "Herkku, joka ilahduttaa." },
+  "smoothie": { "id": "smoothie", "name": "Marjasmoothie", "emoji": "🥤", "kind": "food", "price": 20, "food": { "hunger": 40, "joy": 8 }, "description": "Täyttää vatsan kunnolla." },
+  "cake": { "id": "cake", "name": "Juhlakakku", "emoji": "🎂", "kind": "food", "price": 45, "food": { "hunger": 50, "joy": 30 }, "badges": 1, "description": "Iso ilo ja täysi vatsa." },
+  "kipinakivi": { "id": "kipinakivi", "name": "Kipinäkivi", "emoji": "🔥", "kind": "gear", "price": 150, "gear": { "typeBoost": "kipina", "pct": 0.2 }, "description": "Kipinä-iskut +20 %." },
+  "lehtikivi": { "id": "lehtikivi", "name": "Lehtikivi", "emoji": "🍃", "kind": "gear", "price": 150, "gear": { "typeBoost": "lehti", "pct": 0.2 }, "description": "Lehti-iskut +20 %." },
+  "kidekivi": { "id": "kidekivi", "name": "Kidekivi", "emoji": "💧", "kind": "gear", "price": 150, "gear": { "typeBoost": "kide", "pct": 0.2 }, "description": "Kide-iskut +20 %." },
+  "nappikivi": { "id": "nappikivi", "name": "Nappikivi", "emoji": "⚙️", "kind": "gear", "price": 150, "gear": { "typeBoost": "nappi", "pct": 0.2 }, "description": "Nappi-iskut +20 %." },
+  "suojakuori": { "id": "suojakuori", "name": "Suojakuori", "emoji": "🛡️", "kind": "gear", "price": 200, "gear": { "stat": "def", "pct": 0.15 }, "badges": 1, "description": "Suoja +15 %." },
+  "vauhtijousi": { "id": "vauhtijousi", "name": "Vauhtijousi", "emoji": "🌀", "kind": "gear", "price": 200, "gear": { "stat": "spd", "pct": 0.15 }, "badges": 1, "description": "Vauhti +15 %." },
+  "voimahanska": { "id": "voimahanska", "name": "Voimahanska", "emoji": "🥊", "kind": "gear", "price": 260, "gear": { "stat": "atk", "pct": 0.12 }, "badges": 2, "description": "Voima +12 %." }
+}

@@ -2,33 +2,37 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { CONTENT, STARTERS } from "@/core/content";
+import { TRAINER_PRESETS } from "@/core/save";
 import { unlockAudio } from "@/game/audio";
 import { useGameStore } from "@/game/store";
 import { Hud } from "@/hud/Hud";
-import { world } from "@/lib/world";
+import { PetPortrait, TrainerFace, TypeBadge } from "@/hud/ui";
 
 const GameCanvas = dynamic(() => import("@/game/GameCanvas"), {
   ssr: false,
   loading: () => <LoadingScreen />,
 });
 
-type Screen = "title" | "companion" | "play";
+type Screen = "title" | "create" | "starter" | "play";
 
 export function GameApp() {
   const [hydrated, setHydrated] = useState(false);
   const [screen, setScreen] = useState<Screen>("title");
-  const robotId = useGameStore((s) => s.robotId);
+  const [name, setName] = useState("");
+  const [look, setLook] = useState(0);
+  const hasSave = useGameStore((s) => Boolean(s.trainer));
 
   useEffect(() => {
     void Promise.resolve(useGameStore.persist.rehydrate()).then(() => {
-      useGameStore.getState().migrateLegacy();
+      useGameStore.getState().afterLoad();
       setHydrated(true);
     });
   }, []);
 
   if (!hydrated) return <LoadingScreen />;
 
-  if (screen === "play" && robotId) {
+  if (screen === "play" && hasSave) {
     return (
       <div className="game-root" onPointerDown={unlockAudio}>
         <GameCanvas />
@@ -44,36 +48,86 @@ export function GameApp() {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col justify-center px-4 py-8">
-      {screen === "companion" ? (
-        <section className="animate-pop space-y-5">
-          <h1 className="text-center font-display text-3xl font-black">Valitse robottikaverisi</h1>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {world.robots.map((r) => (
+      {screen === "create" && (
+        <section className="toy-card animate-pop space-y-5 p-6">
+          <h1 className="text-center font-display text-3xl font-black">Kuka sinä olet?</h1>
+          <div className="flex justify-center">
+            <TrainerFace look={TRAINER_PRESETS[look]} size={96} />
+          </div>
+          <input
+            value={name}
+            maxLength={12}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Nimesi"
+            aria-label="Nimesi"
+            className="w-full rounded-2xl border-4 border-white bg-white px-4 py-3 text-center font-display text-2xl font-black"
+          />
+          <div className="flex flex-wrap justify-center gap-3">
+            {TRAINER_PRESETS.map((p, i) => (
               <button
-                key={r.id}
+                key={i}
                 type="button"
-                onClick={() => {
-                  unlockAudio();
-                  useGameStore.getState().startNew(r.id);
-                  setScreen("play");
-                }}
-                className="toy-card flex flex-col items-center gap-3 p-5 text-center transition hover:-translate-y-1"
-                style={{ borderColor: `${r.color}99` }}
+                aria-label={`Ulkonäkö ${i + 1}`}
+                onClick={() => setLook(i)}
+                className={`rounded-full ${look === i ? "ring-4 ring-coral" : ""}`}
               >
-                <span className="text-5xl">{r.emoji}</span>
-                <span className="text-lg font-black">{r.name}</span>
-                <span className="text-sm text-soft">{r.mood}</span>
-                <span className="rounded-full bg-white px-3 py-1 text-xs font-bold">{r.superMove}</span>
+                <TrainerFace look={p} size={56} />
               </button>
             ))}
           </div>
-          <div className="flex justify-center">
+          <div className="flex justify-center gap-2">
             <button type="button" className="toy-btn-soft" onClick={() => setScreen("title")}>
+              Takaisin
+            </button>
+            <button
+              type="button"
+              className="toy-btn-primary"
+              disabled={!name.trim()}
+              onClick={() => setScreen("starter")}
+            >
+              Seuraava
+            </button>
+          </div>
+        </section>
+      )}
+
+      {screen === "starter" && (
+        <section className="animate-pop space-y-5">
+          <h1 className="text-center font-display text-3xl font-black">Valitse ensimmäinen BoxPet-kaverisi</h1>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {STARTERS.map((id) => {
+              const sp = CONTENT.species[id];
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => {
+                    unlockAudio();
+                    useGameStore.getState().newGame({ name: name.trim(), look: TRAINER_PRESETS[look] }, id);
+                    setScreen("play");
+                  }}
+                  className="toy-card flex flex-col items-center gap-3 p-5 text-center transition hover:-translate-y-1"
+                >
+                  <PetPortrait species={id} size="lg" />
+                  <span className="font-display text-xl font-black">{sp.name}</span>
+                  <TypeBadge type={sp.type} />
+                  <span className="text-sm text-soft">{sp.dex}</span>
+                </button>
+              );
+            })}
+          </div>
+          <p className="text-center text-sm font-bold text-soft">
+            Kipinä 🔥 voittaa Lehden 🍃, Lehti voittaa Kiteen 💧 ja Kide voittaa Kipinän.
+          </p>
+          <div className="flex justify-center">
+            <button type="button" className="toy-btn-soft" onClick={() => setScreen("create")}>
               Takaisin
             </button>
           </div>
         </section>
-      ) : (
+      )}
+
+      {screen === "title" && (
         <section className="toy-card animate-pop relative overflow-hidden p-8 sm:p-10">
           <div className="absolute -right-6 -top-6 h-32 w-32 rounded-full bg-lemon/50 blur-2xl" />
           <div className="absolute -bottom-8 -left-4 h-36 w-36 rounded-full bg-mint/60 blur-2xl" />
@@ -83,14 +137,14 @@ export function GameApp() {
             </div>
             <div className="space-y-2">
               <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-coral">MiniBox World</p>
-              <h1 className="font-display text-3xl font-black sm:text-4xl">Rakenna oma robottikylä</h1>
+              <h1 className="font-display text-3xl font-black sm:text-4xl">BoxPets-seikkailu</h1>
               <p className="mx-auto max-w-md text-lg text-soft">
-                Liiku kylässä, auta metsän olentoja ja kerää oppimalla energiakiteitä. Ei ajastimia, ei
-                hyökkäyksiä — omaan tahtiin.
+                Seikkaile metsissä, kohtaa villejä BoxPetejä, ottele ja nappaa kavereita. Voita mestarit, hoida
+                kavereitasi ja osta kolikoilla vaatteita ja uusia iskuja!
               </p>
             </div>
             <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-              {robotId && (
+              {hasSave && (
                 <button
                   type="button"
                   className="toy-btn-primary"
@@ -99,21 +153,24 @@ export function GameApp() {
                     setScreen("play");
                   }}
                 >
-                  Jatka kylään
+                  Jatka seikkailua
                 </button>
               )}
               <button
                 type="button"
-                className={robotId ? "toy-btn-soft" : "toy-btn-primary"}
-                onClick={() => setScreen("companion")}
+                className={hasSave ? "toy-btn-soft" : "toy-btn-primary"}
+                onClick={() => {
+                  if (hasSave && !window.confirm("Aloitetaanko uusi peli? Nykyinen tallennus korvataan.")) return;
+                  setScreen("create");
+                }}
               >
-                {robotId ? "Uusi peli" : "Aloita"}
+                {hasSave ? "Uusi peli" : "Aloita"}
               </button>
             </div>
           </div>
         </section>
       )}
-      <p className="mt-8 text-center text-xs text-soft">v0.4 · 3D-kylä · Ei kilpailua · Oppiminen on pelin osa</p>
+      <p className="mt-8 text-center text-xs text-soft">v0.5 · BoxPets · Tallentuu tälle laitteelle</p>
     </div>
   );
 }

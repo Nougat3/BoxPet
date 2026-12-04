@@ -1,0 +1,209 @@
+{
+  "kipinakettu": {
+    "id": "kipinakettu", "name": "Kipinäkettu", "emoji": "🦊", "type": "kipina", "rarity": "uncommon",
+    "base": { "hp": 42, "atk": 52, "def": 40, "spd": 58 },
+    "learnset": [[1, "kipinapomppu"], [1, "nappinapsu"], [4, "lampohali"], [7, "aurinkosade"], [9, "hehkuisku"], [14, "liekkipyorre"], [18, "vauhtivieteri"]],
+    "evolvesTo": { "species": "liekkikettu", "level": 10 },
+    "look": { "body": "bean", "ears": "fox", "tail": "fluffy", "back": "none", "eyes": "big", "colors": ["#FF8A4C", "#FFE0B8", "#3B2F4A"], "scale": 1 },
+    "dex": "Vilkas kettu, jonka hännänpäästä lentää pieniä kipinöitä, kun se innostuu."
+  },
+  "liekkikettu": {
+    "id": "liekkikettu", "name": "Liekkikettu", "emoji": "🦊", "type": "kipina", "rarity": "uncommon",
+    "base": { "hp": 52, "atk": 64, "def": 48, "spd": 70 },
+    "learnset": [],
+    "evolvesTo": { "species": "aurinkokettu", "level": 22 },
+    "look": { "body": "bean", "ears": "fox", "tail": "fluffy", "back": "spikes", "eyes": "big", "colors": ["#FF6A3D", "#FFD27A", "#3B2F4A"], "scale": 1.2 },
+    "dex": "Sen selkään on kasvanut liekinmuotoiset pahvisuikaleet. Lämmin halata."
+  },
+  "aurinkokettu": {
+    "id": "aurinkokettu", "name": "Aurinkokettu", "emoji": "🦊", "type": "kipina", "rarity": "rare",
+    "base": { "hp": 62, "atk": 78, "def": 56, "spd": 82 },
+    "learnset": [],
+    "look": { "body": "bean", "ears": "fox", "tail": "fluffy", "back": "glow", "eyes": "big", "colors": ["#FF5A36", "#FFE07A", "#3B2F4A"], "scale": 1.4 },
+    "dex": "Hehkuu kuin pieni aurinko. Lämmittää koko metsän kylmänä yönä."
+  },
+  "lehtipollo": {
+    "id": "lehtipollo", "name": "Lehtipöllö", "emoji": "🦉", "type": "lehti", "rarity": "uncommon",
+    "base": { "hp": 52, "atk": 42, "def": 50, "spd": 38 },
+    "learnset": [[1, "lehtiviuhka"], [1, "nappinapsu"], [4, "lehtisuoja"], [7, "metsamyrsky"], [9, "siemenpommi"], [12, "lehtiparannus"], [16, "koynnospiiska"]],
+    "evolvesTo": { "species": "lehvapollo", "level": 10 },
+    "look": { "body": "bird", "ears": "tuft", "tail": "stub", "back": "wings", "eyes": "big", "colors": ["#6CCB5F", "#F3E6B8", "#3B2F4A"], "scale": 1 },
+    "dex": "Viisas pikkupöllö, joka nukkuu päivät lehtikasassa ja tietää metsän kaikki polut."
+  },
+  "lehvapollo": {
+    "id": "lehvapollo", "name": "Lehväpöllö", "emoji": "🦉", "type": "lehti", "rarity": "uncommon",
+    "base": { "hp": 64, "atk": 52, "def": 62, "spd": 46 },
+    "learnset": [],
+    "evolvesTo": { "species": "metsapollo", "level": 22 },
+    "look": { "body": "bird", "ears": "tuft", "tail": "stub", "back": "leaf", "eyes": "big", "colors": ["#4FB85A", "#F3E6B8", "#3B2F4A"], "scale": 1.2 },
+    "dex": "Sen siivet kahisevat kuin syksyn lehdet. Suojelee pienempiään."
+  },
+  "metsapollo": {
+    "id": "metsapollo", "name": "Metsäpöllö", "emoji": "🦉", "type": "lehti", "rarity": "rare",
+    "base": { "hp": 78, "atk": 62, "def": 76, "spd": 54 },
+    "learnset": [],
+    "look": { "body": "bird", "ears": "tuft", "tail": "stub", "back": "wings", "eyes": "big", "colors": ["#3FA34D", "#FFE9A8", "#3B2F4A"], "scale": 1.4 },
+    "dex": "Metsän vartija. Sanotaan, että se muistaa jokaisen puun nimen."
+  },
+  "nappihiiri": {
+    "id": "nappihiiri", "name": "Nappihiiri", "emoji": "🐭", "type": "kide", "rarity": "uncommon",
+    "base": { "hp": 46, "atk": 46, "def": 48, "spd": 48 },
+    "learnset": [[1, "kuplasuihku"], [1, "nappinapsu"], [4, "huurrekuori"], [7, "revontulivyory"], [9, "jaapuikko"], [12, "kidekaste"], [16, "aaltoloiskis"]],
+    "evolvesTo": { "species": "kuplahiiri", "level": 10 },
+    "look": { "body": "round", "ears": "round", "tail": "thin", "back": "none", "eyes": "dot", "colors": ["#8FD3FF", "#FFFFFF", "#3B2F4A"], "scale": 1 },
+    "dex": "Utelias hiiri, jonka korvat ovat kuin kaksi isoa nappia. Rakastaa kuplia."
+  },
+  "kuplahiiri": {
+    "id": "kuplahiiri", "name": "Kuplahiiri", "emoji": "🐭", "type": "kide", "rarity": "uncommon",
+    "base": { "hp": 58, "atk": 58, "def": 60, "spd": 58 },
+    "learnset": [],
+    "evolvesTo": { "species": "aaltohiiri", "level": 22 },
+    "look": { "body": "round", "ears": "round", "tail": "thin", "back": "shell", "eyes": "dot", "colors": ["#5EC1F5", "#FFFFFF", "#3B2F4A"], "scale": 1.2 },
+    "dex": "Kantaa selässään kristallikuorta, joka helisee kävellessä."
+  },
+  "aaltohiiri": {
+    "id": "aaltohiiri", "name": "Aaltohiiri", "emoji": "🐭", "type": "kide", "rarity": "rare",
+    "base": { "hp": 70, "atk": 70, "def": 72, "spd": 68 },
+    "learnset": [],
+    "look": { "body": "round", "ears": "round", "tail": "thin", "back": "spikes", "eyes": "dot", "colors": ["#3E9BE0", "#E0F7FF", "#3B2F4A"], "scale": 1.4 },
+    "dex": "Ratsastaa omilla aalloillaan. Sen kristallit loistavat revontulten väreissä."
+  },
+  "sammalsiili": {
+    "id": "sammalsiili", "name": "Sammalsiili", "emoji": "🦔", "type": "lehti", "rarity": "common",
+    "base": { "hp": 44, "atk": 38, "def": 52, "spd": 30 },
+    "learnset": [[1, "lehtiviuhka"], [1, "nappinapsu"], [6, "lehtisuoja"], [10, "siemenpommi"], [12, "lehtiparannus"], [14, "metsamyrsky"], [17, "koynnospiiska"]],
+    "evolvesTo": { "species": "kuusisiili", "level": 12 },
+    "look": { "body": "round", "ears": "none", "tail": "stub", "back": "spikes", "eyes": "dot", "colors": ["#8BC34A", "#D7B98E", "#3B2F4A"], "scale": 0.9 },
+    "dex": "Sen piikit ovat pehmeää sammalta. Käpertyy palloksi, kun sitä jännittää."
+  },
+  "kuusisiili": {
+    "id": "kuusisiili", "name": "Kuusisiili", "emoji": "🦔", "type": "lehti", "rarity": "uncommon",
+    "base": { "hp": 54, "atk": 46, "def": 64, "spd": 34 },
+    "learnset": [],
+    "look": { "body": "round", "ears": "none", "tail": "stub", "back": "spikes", "eyes": "dot", "colors": ["#3F8F3A", "#D7B98E", "#3B2F4A"], "scale": 1.2 },
+    "dex": "Selkä on kuin pieni kuusimetsä. Linnut tykkäävät istua sen piikeillä."
+  },
+  "pahvipupu": {
+    "id": "pahvipupu", "name": "Pahvipupu", "emoji": "🐰", "type": "nappi", "rarity": "common",
+    "base": { "hp": 40, "atk": 40, "def": 38, "spd": 56 },
+    "learnset": [[1, "nappinapsu"], [1, "hymyily"], [6, "vauhtivieteri"], [9, "pomppuhyppy"], [12, "korjaushali"], [14, "nappimyrsky"], [17, "vieteripotku"]],
+    "evolvesTo": { "species": "laatikkopupu", "level": 11 },
+    "look": { "body": "bean", "ears": "long", "tail": "stub", "back": "none", "eyes": "visor", "colors": ["#E9B97E", "#C98F55", "#3B2F4A"], "scale": 0.9 },
+    "dex": "Taiteltu vanhasta muuttolaatikosta. Pomppii niin, että korvat läpsyvät."
+  },
+  "laatikkopupu": {
+    "id": "laatikkopupu", "name": "Laatikkopupu", "emoji": "🐰", "type": "nappi", "rarity": "uncommon",
+    "base": { "hp": 52, "atk": 50, "def": 48, "spd": 66 },
+    "learnset": [],
+    "look": { "body": "bean", "ears": "long", "tail": "stub", "back": "shell", "eyes": "visor", "colors": ["#D9A066", "#8C5A33", "#3B2F4A"], "scale": 1.2 },
+    "dex": "Kantaa selässään laatikkoa, jossa säilyttää löytämiään aarteita."
+  },
+  "hehkumato": {
+    "id": "hehkumato", "name": "Hehkumato", "emoji": "🐛", "type": "kipina", "rarity": "common",
+    "base": { "hp": 38, "atk": 48, "def": 36, "spd": 42 },
+    "learnset": [[1, "kipinapomppu"], [1, "nappinapsu"], [6, "lampohali"], [10, "hehkuisku"], [14, "aurinkosade"], [17, "liekkipyorre"]],
+    "evolvesTo": { "species": "lyhtymato", "level": 12 },
+    "look": { "body": "long", "ears": "antenna", "tail": "none", "back": "glow", "eyes": "dot", "colors": ["#FFB347", "#FFF3B0", "#3B2F4A"], "scale": 0.85 },
+    "dex": "Valaisee iltaisin metsäpolkuja. Hehku voimistuu, kun se on iloinen."
+  },
+  "lyhtymato": {
+    "id": "lyhtymato", "name": "Lyhtymato", "emoji": "🐛", "type": "kipina", "rarity": "uncommon",
+    "base": { "hp": 48, "atk": 60, "def": 44, "spd": 50 },
+    "learnset": [],
+    "look": { "body": "long", "ears": "antenna", "tail": "none", "back": "glow", "eyes": "big", "colors": ["#FF8F3A", "#FFE07A", "#3B2F4A"], "scale": 1.15 },
+    "dex": "Sen pää loistaa kuin lyhty. Sienilaakson väki seuraa sitä kotiin."
+  },
+  "porriainen": {
+    "id": "porriainen", "name": "Pörriäinen", "emoji": "🐝", "type": "lehti", "rarity": "rare",
+    "base": { "hp": 40, "atk": 50, "def": 40, "spd": 62 },
+    "learnset": [[1, "lehtiviuhka"], [1, "pomppuhyppy"], [5, "vauhtivieteri"], [8, "siemenpommi"], [12, "lehtiparannus"], [14, "metsamyrsky"], [17, "koynnospiiska"]],
+    "look": { "body": "round", "ears": "antenna", "tail": "stub", "back": "wings", "eyes": "big", "colors": ["#FFD23F", "#3B2F4A", "#3B2F4A"], "scale": 0.8 },
+    "dex": "Harvinainen ja nopea. Pörisee kukasta kukkaan hyräillen."
+  },
+  "purosammakko": {
+    "id": "purosammakko", "name": "Purosammakko", "emoji": "🐸", "type": "kide", "rarity": "common",
+    "base": { "hp": 46, "atk": 44, "def": 42, "spd": 46 },
+    "learnset": [[1, "kuplasuihku"], [1, "nappinapsu"], [6, "huurrekuori"], [10, "jaapuikko"], [12, "kidekaste"], [14, "revontulivyory"], [17, "aaltoloiskis"]],
+    "evolvesTo": { "species": "lammikkosammakko", "level": 14 },
+    "look": { "body": "blob", "ears": "none", "tail": "none", "back": "none", "eyes": "big", "colors": ["#4BA9E8", "#BDE6FF", "#3B2F4A"], "scale": 0.9 },
+    "dex": "Kurnuttaa kuplia. Hyppää veteen heti, kun joku tulee liian lähelle."
+  },
+  "lammikkosammakko": {
+    "id": "lammikkosammakko", "name": "Lammikkosammakko", "emoji": "🐸", "type": "kide", "rarity": "uncommon",
+    "base": { "hp": 58, "atk": 56, "def": 52, "spd": 52 },
+    "learnset": [],
+    "look": { "body": "blob", "ears": "none", "tail": "none", "back": "leaf", "eyes": "big", "colors": ["#2F8FD8", "#BDE6FF", "#3B2F4A"], "scale": 1.25 },
+    "dex": "Kantaa selässään lumpeenlehteä sateenvarjona."
+  },
+  "kidekala": {
+    "id": "kidekala", "name": "Kidekala", "emoji": "🐟", "type": "kide", "rarity": "uncommon",
+    "base": { "hp": 40, "atk": 52, "def": 40, "spd": 60 },
+    "learnset": [[1, "kuplasuihku"], [1, "pomppuhyppy"], [6, "vauhtivieteri"], [10, "jaapuikko"], [12, "kidekaste"], [14, "revontulivyory"], [17, "aaltoloiskis"]],
+    "look": { "body": "fish", "ears": "none", "tail": "fin", "back": "spikes", "eyes": "big", "colors": ["#7FDBFF", "#E0F7FF", "#3B2F4A"], "scale": 0.9 },
+    "dex": "Läpikuultava kala, joka hyppii kivien yli kuin kristallikuula."
+  },
+  "karhunpentu": {
+    "id": "karhunpentu", "name": "Kide-karhunpentu", "emoji": "🐻", "type": "kide", "rarity": "rare",
+    "base": { "hp": 56, "atk": 52, "def": 50, "spd": 32 },
+    "learnset": [[1, "kuplasuihku"], [1, "nappinapsu"], [6, "huurrekuori"], [10, "jaapuikko"], [12, "kidekaste"], [14, "revontulivyory"], [17, "aaltoloiskis"]],
+    "evolvesTo": { "species": "kidekarhu", "level": 18 },
+    "look": { "body": "round", "ears": "round", "tail": "stub", "back": "none", "eyes": "dot", "colors": ["#A8D8F0", "#FFFFFF", "#3B2F4A"], "scale": 1.05 },
+    "dex": "Pehmeä kuin lumipallo. Nukkuu talviunta jääkristallin sisällä."
+  },
+  "kidekarhu": {
+    "id": "kidekarhu", "name": "Kidekarhu", "emoji": "🐻‍❄️", "type": "kide", "rarity": "rare",
+    "base": { "hp": 72, "atk": 66, "def": 64, "spd": 36 },
+    "learnset": [],
+    "look": { "body": "round", "ears": "round", "tail": "stub", "back": "spikes", "eyes": "dot", "colors": ["#7EC8EE", "#FFFFFF", "#3B2F4A"], "scale": 1.45 },
+    "dex": "Iso ja lempeä. Selän kristallit kasvavat joka talvi vähän pidemmiksi."
+  },
+  "sumusieni": {
+    "id": "sumusieni", "name": "Sumusieni", "emoji": "🍄", "type": "lehti", "rarity": "common",
+    "base": { "hp": 50, "atk": 40, "def": 50, "spd": 32 },
+    "learnset": [[1, "lehtiviuhka"], [1, "hymyily"], [6, "lehtisuoja"], [10, "siemenpommi"], [12, "lehtiparannus"], [14, "metsamyrsky"], [17, "koynnospiiska"]],
+    "look": { "body": "blob", "ears": "cap", "tail": "none", "back": "none", "eyes": "dot", "colors": ["#C9B6FF", "#FFF6E6", "#3B2F4A"], "scale": 0.95 },
+    "dex": "Puhaltaa unista sumua. Sen hattu vaihtaa väriä vuodenaikojen mukaan."
+  },
+  "vieteriorava": {
+    "id": "vieteriorava", "name": "Vieteriorava", "emoji": "🐿️", "type": "nappi", "rarity": "uncommon",
+    "base": { "hp": 40, "atk": 48, "def": 40, "spd": 60 },
+    "learnset": [[1, "nappinapsu"], [1, "pomppuhyppy"], [6, "vauhtivieteri"], [10, "hymyily"], [12, "korjaushali"], [14, "nappimyrsky"], [17, "vieteripotku"]],
+    "look": { "body": "bean", "ears": "tuft", "tail": "fluffy", "back": "none", "eyes": "visor", "colors": ["#B9814E", "#FFE0B8", "#3B2F4A"], "scale": 0.85 },
+    "dex": "Sen jaloissa on pienet vieterit. Hyppää puusta puuhun yhdellä loikalla."
+  },
+  "kipinakarpanen": {
+    "id": "kipinakarpanen", "name": "Kipinäkärpänen", "emoji": "✨", "type": "kipina", "rarity": "uncommon",
+    "base": { "hp": 36, "atk": 54, "def": 36, "spd": 64 },
+    "learnset": [[1, "kipinapomppu"], [1, "pomppuhyppy"], [6, "vauhtivieteri"], [10, "hehkuisku"], [14, "aurinkosade"], [17, "liekkipyorre"]],
+    "look": { "body": "round", "ears": "antenna", "tail": "stub", "back": "wings", "eyes": "big", "colors": ["#FF7F50", "#FFE07A", "#3B2F4A"], "scale": 0.75 },
+    "dex": "Lentää kesäöisin parvissa. Jokainen kipinä on pieni toivomus."
+  },
+  "paperilokki": {
+    "id": "paperilokki", "name": "Paperilokki", "emoji": "🕊️", "type": "nappi", "rarity": "common",
+    "base": { "hp": 44, "atk": 48, "def": 42, "spd": 58 },
+    "learnset": [[1, "nappinapsu"], [1, "hymyily"], [6, "vauhtivieteri"], [9, "pomppuhyppy"], [12, "korjaushali"], [14, "nappimyrsky"], [17, "vieteripotku"]],
+    "look": { "body": "bird", "ears": "none", "tail": "stub", "back": "wings", "eyes": "dot", "colors": ["#FFFFFF", "#BFC3CF", "#3B2F4A"], "scale": 0.95 },
+    "dex": "Taiteltu lentokone, joka oppi lentämään itse. Liitää tuulen mukana."
+  },
+  "siemenpallero": {
+    "id": "siemenpallero", "name": "Siemenpallero", "emoji": "🌱", "type": "lehti", "rarity": "common",
+    "base": { "hp": 48, "atk": 46, "def": 46, "spd": 40 },
+    "learnset": [[1, "lehtiviuhka"], [1, "nappinapsu"], [6, "lehtisuoja"], [10, "siemenpommi"], [12, "lehtiparannus"], [14, "metsamyrsky"], [17, "koynnospiiska"]],
+    "look": { "body": "round", "ears": "tuft", "tail": "none", "back": "leaf", "eyes": "dot", "colors": ["#A5D86E", "#7A5230", "#3B2F4A"], "scale": 0.85 },
+    "dex": "Pyörii mäkiä alas ja kylvää siemeniä kulkiessaan."
+  },
+  "huurrehiiri": {
+    "id": "huurrehiiri", "name": "Huurrehiiri", "emoji": "🐁", "type": "kide", "rarity": "uncommon",
+    "base": { "hp": 42, "atk": 52, "def": 42, "spd": 58 },
+    "learnset": [[1, "kuplasuihku"], [1, "hymyily"], [6, "huurrekuori"], [10, "jaapuikko"], [12, "kidekaste"], [14, "revontulivyory"], [17, "aaltoloiskis"]],
+    "look": { "body": "round", "ears": "round", "tail": "thin", "back": "spikes", "eyes": "big", "colors": ["#E0F7FF", "#7FDBFF", "#3B2F4A"], "scale": 0.85 },
+    "dex": "Jättää jälkeensä pieniä huurrekukkia. Tuulisella kukkulalla sillä on kylmä nenä."
+  },
+  "metsan_ydin": {
+    "id": "metsan_ydin", "name": "Metsän Ydin", "emoji": "💠", "type": "nappi", "rarity": "legend",
+    "base": { "hp": 70, "atk": 70, "def": 70, "spd": 60 },
+    "learnset": [[1, "nappinapsu"], [1, "siemenpommi"], [1, "jaapuikko"], [1, "hehkuisku"], [20, "nappimyrsky"]],
+    "look": { "body": "blob", "ears": "antenna", "tail": "none", "back": "glow", "eyes": "visor", "colors": ["#3EE6D2", "#FFE07A", "#3B2F4A"], "scale": 1.7 },
+    "dex": "Legenda kertoo, että Ydin herää vain, kun joku on voittanut kaikki metsän mestarit."
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "lippis": { "id": "lippis", "name": "Lippis", "emoji": "🧢", "target": "trainer", "slot": "head", "shape": "cap", "color": "#FF7F66", "price": 40 },
+  "pipo": { "id": "pipo", "name": "Tupsupipo", "emoji": "🧶", "target": "trainer", "slot": "head", "shape": "beanie", "color": "#8FD3FF", "price": 60 },
+  "olkihattu": { "id": "olkihattu", "name": "Olkihattu", "emoji": "👒", "target": "trainer", "slot": "head", "shape": "strawhat", "color": "#F3D27A", "price": 80 },
+  "mestarihattu": { "id": "mestarihattu", "name": "Mestarihattu", "emoji": "🎩", "target": "trainer", "slot": "head", "shape": "tophat", "color": "#3B2F4A", "price": 300, "badges": 2 },
+  "kruunu": { "id": "kruunu", "name": "Kruunu", "emoji": "👑", "target": "trainer", "slot": "head", "shape": "crown", "color": "#FFC93C", "price": 400, "badges": 4 },
+
+  "tpaita": { "id": "tpaita", "name": "T-paita", "emoji": "👕", "target": "trainer", "slot": "body", "shape": "shirt", "color": "#FFFFFF", "price": 0 },
+  "raitapaita": { "id": "raitapaita", "name": "Raitapaita", "emoji": "🎽", "target": "trainer", "slot": "body", "shape": "stripes", "color": "#FF9EC7", "price": 60 },
+  "huppari": { "id": "huppari", "name": "Huppari", "emoji": "🧥", "target": "trainer", "slot": "body", "shape": "hoodie", "color": "#C9B6FF", "price": 80 },
+  "sadetakki": { "id": "sadetakki", "name": "Sadetakki", "emoji": "🌂", "target": "trainer", "slot": "body", "shape": "raincoat", "color": "#FFE07A", "price": 120 },
+  "mestaritakki": { "id": "mestaritakki", "name": "Mestaritakki", "emoji": "🥋", "target": "trainer", "slot": "body", "shape": "coat", "color": "#4FBF95", "price": 300, "badges": 3 },
+
+  "farkut": { "id": "farkut", "name": "Farkut", "emoji": "👖", "target": "trainer", "slot": "legs", "shape": "pants", "color": "#4B6FA8", "price": 0 },
+  "shortsit": { "id": "shortsit", "name": "Shortsit", "emoji": "🩳", "target": "trainer", "slot": "legs", "shape": "shorts", "color": "#6CCB5F", "price": 40 },
+  "hame": { "id": "hame", "name": "Hame", "emoji": "👗", "target": "trainer", "slot": "legs", "shape": "skirt", "color": "#FF7F66", "price": 50 },
+
+  "tennarit": { "id": "tennarit", "name": "Tennarit", "emoji": "👟", "target": "trainer", "slot": "feet", "shape": "sneakers", "color": "#FFFFFF", "price": 0 },
+  "kumpparit": { "id": "kumpparit", "name": "Kumpparit", "emoji": "🥾", "target": "trainer", "slot": "feet", "shape": "boots", "color": "#FFC93C", "price": 60 },
+  "tahtikengat": { "id": "tahtikengat", "name": "Tähtikengät", "emoji": "⭐", "target": "trainer", "slot": "feet", "shape": "stars", "color": "#C9B6FF", "price": 150, "badges": 1 },
+
+  "reppu": { "id": "reppu", "name": "Reppu", "emoji": "🎒", "target": "trainer", "slot": "acc", "shape": "backpack", "color": "#FF7F66", "price": 70 },
+  "viitta": { "id": "viitta", "name": "Seikkailijan viitta", "emoji": "🦸", "target": "trainer", "slot": "acc", "shape": "cape", "color": "#9D84F0", "price": 200, "badges": 1 },
+  "siivet": { "id": "siivet", "name": "Pahvisiivet", "emoji": "🪽", "target": "trainer", "slot": "acc", "shape": "wings", "color": "#FFFFFF", "price": 300, "badges": 3 },
+
+  "rusetti": { "id": "rusetti", "name": "Rusetti", "emoji": "🎀", "target": "pet", "slot": "head", "shape": "bow", "color": "#FF9EC7", "price": 30 },
+  "pikkuhattu": { "id": "pikkuhattu", "name": "Pikkuhattu", "emoji": "🎩", "target": "pet", "slot": "head", "shape": "tophat", "color": "#3B2F4A", "price": 60 },
+  "kukkaseppele": { "id": "kukkaseppele", "name": "Kukkaseppele", "emoji": "🌸", "target": "pet", "slot": "head", "shape": "wreath", "color": "#FF9EC7", "price": 80 },
+  "petkruunu": { "id": "petkruunu", "name": "Pikkukruunu", "emoji": "👑", "target": "pet", "slot": "head", "shape": "crown", "color": "#FFC93C", "price": 300, "badges": 3 },
+  "huivi": { "id": "huivi", "name": "Huivi", "emoji": "🧣", "target": "pet", "slot": "neck", "shape": "scarf", "color": "#FF7F66", "price": 40 },
+  "kello": { "id": "kello", "name": "Kilkattava kello", "emoji": "🔔", "target": "pet", "slot": "neck", "shape": "bell", "color": "#FFC93C", "price": 50 },
+  "solmuke": { "id": "solmuke", "name": "Solmuke", "emoji": "🎗️", "target": "pet", "slot": "neck", "shape": "bowtie", "color": "#4BA9E8", "price": 60 },
+  "petreppu": { "id": "petreppu", "name": "Minireppu", "emoji": "🎒", "target": "pet", "slot": "back", "shape": "backpack", "color": "#FFE07A", "price": 90 },
+  "petviitta": { "id": "petviitta", "name": "Minikaapu", "emoji": "🦸", "target": "pet", "slot": "back", "shape": "cape", "color": "#9D84F0", "price": 120, "badges": 1 },
+  "petsiivet": { "id": "petsiivet", "name": "Keijusiivet", "emoji": "🧚", "target": "pet", "slot": "back", "shape": "wings", "color": "#BDE6FF", "price": 250, "badges": 2 },
+
+  "lehtihattu": { "id": "lehtihattu", "name": "Lehtihattu", "emoji": "🍂", "target": "trainer", "slot": "head", "shape": "leafhat", "color": "#6CCB5F", "price": 0 },
+  "kidehuivi": { "id": "kidehuivi", "name": "Kidehuivi", "emoji": "❄️", "target": "pet", "slot": "neck", "shape": "scarf", "color": "#BDE6FF", "price": 0 },
+  "sienihattu": { "id": "sienihattu", "name": "Sienihattu", "emoji": "🍄", "target": "pet", "slot": "head", "shape": "mushroom", "color": "#FF7F66", "price": 0 },
+  "tuuliviitta": { "id": "tuuliviitta", "name": "Tuuliviitta", "emoji": "🌬️", "target": "trainer", "slot": "acc", "shape": "cape", "color": "#8FD3FF", "price": 0 },
+  "sydanmerkki": { "id": "sydanmerkki", "name": "Sydänmerkki", "emoji": "💚", "target": "pet", "slot": "neck", "shape": "bell", "color": "#3EE6D2", "price": 0 }
+}

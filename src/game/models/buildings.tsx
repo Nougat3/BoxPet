@@ -343,14 +343,19 @@ function Well({ level, active }: Props) {
         <Toy color={PALETTE.lilacDark} />
       </mesh>
       <group ref={crystal}>
-        <mesh castShadow>
-          <octahedronGeometry args={[size]} />
+        <mesh castShadow rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[size, size, 0.1, 24]} />
           <meshStandardMaterial
-            color={PALETTE.teal}
-            emissive={PALETTE.teal}
-            emissiveIntensity={active ? 1.2 : 0.35}
-            roughness={0.2}
+            color={PALETTE.gold}
+            emissive={PALETTE.gold}
+            emissiveIntensity={active ? 0.8 : 0.2}
+            metalness={0.5}
+            roughness={0.25}
           />
+        </mesh>
+        <mesh position={[0, 0, 0.055]}>
+          <torusGeometry args={[size * 0.6, 0.025, 6, 20]} />
+          <meshStandardMaterial color={PALETTE.lemon} metalness={0.4} roughness={0.3} />
         </mesh>
       </group>
     </group>

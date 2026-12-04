@@ -1,0 +1,58 @@
+{
+  "areaId": "a3",
+  "name": "Sienilaakso",
+  "theme": "mushroom",
+  "description": "Hämärä laakso, jossa sienet hohtavat ja kipinäkärpäset tanssivat.",
+  "size": [24, 24],
+  "spawn": [3, 20],
+  "home": [2, 21],
+  "paths": [
+    { "from": [3, 21], "to": [3, 17] },
+    { "from": [3, 17], "to": [20, 17] },
+    { "from": [20, 17], "to": [20, 10] },
+    { "from": [4, 10], "to": [20, 10] },
+    { "from": [4, 10], "to": [4, 4] },
+    { "from": [4, 4], "to": [19, 4] }
+  ],
+  "grass": [
+    { "x": 6, "y": 12, "w": 5, "h": 4 },
+    { "x": 13, "y": 12, "w": 5, "h": 4 },
+    { "x": 6, "y": 6, "w": 5, "h": 3 },
+    { "x": 14, "y": 6, "w": 5, "h": 3 }
+  ],
+  "water": [{ "x": 8, "y": 19, "w": 4, "h": 3 }],
+  "rocks": [[2, 8], [16, 20], [22, 7]],
+  "decor": [
+    { "type": "mushroom", "at": [5, 13] },
+    { "type": "mushroom", "at": [11, 7] },
+    { "type": "mushroom", "at": [18, 13] },
+    { "type": "mushroom", "at": [13, 20] },
+    { "type": "lamp", "at": [11, 16] },
+    { "type": "pine", "at": [2, 2] },
+    { "type": "pine", "at": [21, 2] },
+    { "type": "tree_round", "at": [6, 21] },
+    { "type": "mushroom", "at": [14, 2] }
+  ],
+  "wild": {
+    "maxOnMap": 7,
+    "table": [
+      { "species": "sumusieni", "levels": [10, 12], "weight": 35 },
+      { "species": "lyhtymato", "levels": [12, 13], "weight": 15 },
+      { "species": "vieteriorava", "levels": [10, 12], "weight": 28 },
+      { "species": "kipinakarpanen", "levels": [10, 13], "weight": 22 }
+    ]
+  },
+  "trainers": [
+    { "id": "eemil", "at": [10, 18], "facing": "up", "sight": 2 },
+    { "id": "mira", "at": [21, 13], "facing": "left", "sight": 2 }
+  ],
+  "master": { "id": "lyhty", "at": [12, 3] },
+  "chests": [
+    { "id": "a3c1", "at": [21, 17], "coins": 110 },
+    { "id": "a3c2", "at": [5, 7], "item": "smoothie" },
+    { "id": "a3c3", "at": [12, 13], "coins": 120, "cosmetic": "kello" }
+  ],
+  "secret": { "id": "a3s", "corner": "se", "clearedBy": "kide", "coins": 150, "cosmetic": "sienihattu" },
+  "shop": { "at": [5, 18] },
+  "next": { "areaId": "a4", "at": [20, 4], "requires": "badge_a3" }
+}

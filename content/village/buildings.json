@@ -1,66 +1,61 @@
 {
   "minibox_house": {
-    "name": "MiniBox-talo",
+    "name": "MiniBox-koti",
     "emoji": "📦",
-    "description": "Kylän sydän. Talon taso avaa uusia rakennuksia, koristeita ja maailmoja.",
+    "description": "Kotisi ja vaatekaappisi. Talon taso avaa päivityksiä muille rakennuksille.",
     "footprint": [4, 4],
-    "action": "none",
+    "action": "wardrobe",
     "levels": [
-      { "cost": 0, "unlocks": "Kylä perustettu" },
-      { "cost": 20, "unlocks": "Rakennukset tasolle 2 ja uusia koristeita" },
-      { "cost": 40, "unlocks": "Uusi maailma: Lukujen laakso (tulossa)" }
+      { "cost": 0, "unlocks": "Vaatekaappi" },
+      { "cost": 300, "unlocks": "Rakennukset tasolle 2 ja uusia koristeita" },
+      { "cost": 700, "unlocks": "Rakennukset tasolle 3 ja ilmapallot" }
     ]
   },
   "robot_stable": {
-    "name": "Robottitalli",
-    "emoji": "🛁",
-    "description": "Robottisi koti. Hoida, harjaa ja hehkuta.",
+    "name": "Pettikoti",
+    "emoji": "🏡",
+    "description": "BoxPetien koti. Valitse tiimi, vaihda iskuja ja varusteita.",
     "footprint": [3, 3],
-    "action": "care",
+    "action": "pethome",
     "levels": [
-      { "cost": 0, "unlocks": "Hoito tasolle 5" },
-      { "cost": 15, "unlocks": "Hoito tasolle 10" }
+      { "cost": 0, "unlocks": "Tiimissä 3 kaveria" },
+      { "cost": 250, "unlocks": "Tiimissä 4 kaveria" },
+      { "cost": 600, "unlocks": "Tiimissä 6 kaveria" }
     ]
   },
   "dress_shop": {
-    "name": "Pukimo",
-    "emoji": "👗",
-    "description": "Asusteita robotille. Uusia aukeaa, kun autat metsässä.",
+    "name": "Kauppakoju",
+    "emoji": "🛍️",
+    "description": "Ruokaa, kapseleita, iskukortteja ja vaatteita kolikoilla.",
     "footprint": [3, 3],
-    "action": "dress",
-    "levels": [
-      { "cost": 0, "unlocks": "Huivi, hattu ja viitta" },
-      { "cost": 15, "unlocks": "Kruunu" }
-    ]
+    "action": "shop",
+    "levels": [{ "cost": 0, "unlocks": "Kauppa auki" }]
   },
   "museum": {
-    "name": "Kokoelmamuseo",
-    "emoji": "⭐",
-    "description": "Robotin osat, merkit ja löydetyt aarteet.",
+    "name": "Kaverikirja",
+    "emoji": "📖",
+    "description": "Kaikki kohtaamasi ja nappaamasi BoxPetit.",
     "footprint": [3, 3],
-    "action": "collection",
-    "levels": [
-      { "cost": 0, "unlocks": "Kokoelma" },
-      { "cost": 15, "unlocks": "Juhlaliput ja aarrelaskuri" }
-    ]
+    "action": "dex",
+    "levels": [{ "cost": 0, "unlocks": "Kaverikirja" }]
   },
   "portal": {
     "name": "Seikkailuportti",
     "emoji": "🌀",
-    "description": "Portti Elämän metsään. Auta olentoja ja ansaitse energiaa.",
+    "description": "Matkaa Elämän metsän alueille.",
     "footprint": [3, 3],
-    "action": "travel",
+    "action": "worldmap",
     "levels": [{ "cost": 0, "unlocks": "Elämän metsä" }]
   },
   "energy_well": {
-    "name": "Energiakaivo",
-    "emoji": "💎",
-    "description": "Oppimisesta saatu energia kertyy tänne. Napauta kerätäksesi.",
+    "name": "Kolikkosuihkulähde",
+    "emoji": "⛲",
+    "description": "Osa otteluiden kolikoista valuu tänne. Napauta kerätäksesi.",
     "footprint": [2, 2],
     "action": "collect",
     "levels": [
-      { "cost": 0, "unlocks": "Energian keräys" },
-      { "cost": 20, "unlocks": "Isompi kristalli" }
+      { "cost": 0, "unlocks": "15 % otteluiden kolikoista" },
+      { "cost": 400, "unlocks": "25 % otteluiden kolikoista" }
     ]
   }
 }

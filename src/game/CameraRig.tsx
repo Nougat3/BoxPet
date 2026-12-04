@@ -1,10 +1,9 @@
 "use client";
 
 import { useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import * as THREE from "three";
-import { GRID } from "./content";
-import { worldToTile } from "./grid";
+import { VILLAGE_GRID, worldToTile, type GridSize } from "./grid";
 import type { Tile } from "./types";
 
 export const CAMERA_OFFSET = new THREE.Vector3(1, 1.15, 1).normalize().multiplyScalar(40);
@@ -15,13 +14,17 @@ type Props = {
   onTap: (hit: TapHit) => void;
   onGhostDrag?: (tile: Tile) => void;
   start: [number, number];
+  grid?: GridSize;
+  follow?: RefObject<THREE.Object3D | null>;
 };
 
 const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const TAP_SLOP = 8;
-const BOUNDS = GRID.w / 2;
 
-export function CameraRig({ onTap, onGhostDrag, start }: Props) {
+export function CameraRig({ onTap, onGhostDrag, start, grid = VILLAGE_GRID, follow }: Props) {
+  const bounds = grid.w / 2;
+  const lastFollow = useRef<THREE.Vector3 | null>(null);
+  const followUntil = useRef(0);
   const { camera, gl, scene, size } = useThree();
   const target = useRef(new THREE.Vector3(start[0], 0, start[1]));
   const velocity = useRef(new THREE.Vector2());
@@ -78,7 +81,7 @@ export function CameraRig({ onTap, onGhostDrag, start }: Props) {
       return null;
     };
     const applyCamera = () => {
-      clampTarget(target.current);
+      clampTarget(target.current, bounds);
       camera.position.copy(target.current).add(CAMERA_OFFSET);
       camera.updateMatrixWorld();
     };
@@ -122,7 +125,7 @@ export function CameraRig({ onTap, onGhostDrag, start }: Props) {
       }
       if (mode === "ghost") {
         const p = groundPoint(e.clientX, e.clientY);
-        if (p) handlers.current.onGhostDrag?.(worldToTile(p.x, p.z));
+        if (p) handlers.current.onGhostDrag?.(worldToTile(p.x, p.z, grid));
         return;
       }
       if (mode === "pan" && anchor && moved) {
@@ -150,7 +153,7 @@ export function CameraRig({ onTap, onGhostDrag, start }: Props) {
         if (!moved && mode !== "pinch" && downAt) {
           const hit = pick(e.clientX, e.clientY);
           const p = groundPoint(e.clientX, e.clientY);
-          const tile = p ? worldToTile(p.x, p.z) : { x: -1, y: -1 };
+          const tile = p ? worldToTile(p.x, p.z, grid) : { x: -1, y: -1 };
           handlers.current.onTap({ entityId: hit?.entityId ?? null, kind: hit?.kind ?? null, tile });
         }
         mode = null;
@@ -181,16 +184,31 @@ export function CameraRig({ onTap, onGhostDrag, start }: Props) {
       el.removeEventListener("pointercancel", onUp);
       el.removeEventListener("wheel", onWheel);
     };
-  }, [camera, gl, scene, baseZoom]);
+  }, [camera, gl, scene, baseZoom, grid, bounds]);
 
-  useFrame((_, delta) => {
+  useFrame(({ clock }, delta) => {
     const ortho = camera as THREE.OrthographicCamera;
+    const followed = follow?.current;
+    if (followed) {
+      const p = followed.position;
+      if (lastFollow.current && lastFollow.current.distanceToSquared(p) > 1e-6) {
+        followUntil.current = clock.elapsedTime + 0.6;
+      }
+      lastFollow.current = p.clone();
+      if (!dragging.current && clock.elapsedTime < followUntil.current) {
+        velocity.current.set(0, 0);
+        target.current.x = THREE.MathUtils.damp(target.current.x, p.x, 3, delta);
+        target.current.z = THREE.MathUtils.damp(target.current.z, p.z, 3, delta);
+        clampTarget(target.current, bounds);
+        camera.position.copy(target.current).add(CAMERA_OFFSET);
+      }
+    }
     if (!dragging.current && velocity.current.lengthSq() > 1e-8) {
       const ms = delta * 1000;
       target.current.x += velocity.current.x * ms;
       target.current.z += velocity.current.y * ms;
       velocity.current.multiplyScalar(Math.pow(0.9, ms / 16));
-      clampTarget(target.current);
+      clampTarget(target.current, bounds);
       camera.position.copy(target.current).add(CAMERA_OFFSET);
     }
     const z = THREE.MathUtils.damp(ortho.zoom, zoomGoal.current, 10, delta);
@@ -203,9 +221,9 @@ export function CameraRig({ onTap, onGhostDrag, start }: Props) {
   return null;
 }
 
-function clampTarget(v: THREE.Vector3) {
-  v.x = THREE.MathUtils.clamp(v.x, -BOUNDS, BOUNDS);
-  v.z = THREE.MathUtils.clamp(v.z, -BOUNDS, BOUNDS);
+function clampTarget(v: THREE.Vector3, bounds: number) {
+  v.x = THREE.MathUtils.clamp(v.x, -bounds, bounds);
+  v.z = THREE.MathUtils.clamp(v.z, -bounds, bounds);
 }
 
 function clampZoom(z: number, base: number) {

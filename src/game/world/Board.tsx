@@ -3,8 +3,7 @@
 import { RoundedBox } from "@react-three/drei";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { GRID } from "../content";
-import { tileToWorld } from "../grid";
+import { VILLAGE_GRID as GRID, tileToWorld } from "../grid";
 import type { Tile } from "../types";
 
 type Theme = "village" | "forest";

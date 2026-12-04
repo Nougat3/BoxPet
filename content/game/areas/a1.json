@@ -1,0 +1,55 @@
+{
+  "areaId": "a1",
+  "name": "Pehmeä polku",
+  "theme": "leaf",
+  "description": "Elämän metsän reunalla kulkeva sammaleinen polku. Täällä seikkailu alkaa!",
+  "size": [24, 24],
+  "spawn": [13, 20],
+  "home": [12, 21],
+  "paths": [
+    { "from": [13, 21], "to": [13, 4] },
+    { "from": [3, 12], "to": [20, 12] },
+    { "from": [6, 5], "to": [20, 5] }
+  ],
+  "grass": [
+    { "x": 2, "y": 14, "w": 6, "h": 5 },
+    { "x": 15, "y": 14, "w": 6, "h": 5 },
+    { "x": 3, "y": 7, "w": 5, "h": 4 },
+    { "x": 15, "y": 7, "w": 6, "h": 4 }
+  ],
+  "water": [{ "x": 8, "y": 1, "w": 3, "h": 3 }],
+  "rocks": [[9, 8], [17, 20], [6, 20]],
+  "decor": [
+    { "type": "tree_round", "at": [3, 20] },
+    { "type": "pine", "at": [21, 20] },
+    { "type": "tree_round", "at": [10, 7] },
+    { "type": "pine", "at": [17, 2] },
+    { "type": "tree_round", "at": [21, 9] },
+    { "type": "flowerbed", "at": [11, 18] },
+    { "type": "flowerbed", "at": [15, 3] },
+    { "type": "bush", "at": [9, 14] },
+    { "type": "mushroom", "at": [19, 21] }
+  ],
+  "wild": {
+    "maxOnMap": 6,
+    "table": [
+      { "species": "sammalsiili", "levels": [2, 4], "weight": 35 },
+      { "species": "pahvipupu", "levels": [2, 4], "weight": 35 },
+      { "species": "hehkumato", "levels": [3, 5], "weight": 25 },
+      { "species": "porriainen", "levels": [4, 5], "weight": 5 }
+    ]
+  },
+  "trainers": [
+    { "id": "ilona", "at": [10, 15], "facing": "right", "sight": 3 },
+    { "id": "otto", "at": [16, 11], "facing": "left", "sight": 3 }
+  ],
+  "master": { "id": "sammal", "at": [13, 3] },
+  "chests": [
+    { "id": "a1c1", "at": [2, 12], "coins": 40 },
+    { "id": "a1c2", "at": [21, 12], "item": "repair_kit" },
+    { "id": "a1c3", "at": [20, 18], "coins": 60, "cosmetic": "rusetti" }
+  ],
+  "secret": { "id": "a1s", "corner": "nw", "clearedBy": "nappi", "coins": 100, "cosmetic": "lehtihattu" },
+  "shop": { "at": [15, 20] },
+  "next": { "areaId": "a2", "at": [20, 4], "requires": "badge_a1" }
+}

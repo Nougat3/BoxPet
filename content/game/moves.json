@@ -1,0 +1,30 @@
+{
+  "kipinapomppu": { "id": "kipinapomppu", "name": "Kipinäpomppu", "type": "kipina", "category": "attack", "power": 40 },
+  "hehkuisku": { "id": "hehkuisku", "name": "Hehkuisku", "type": "kipina", "category": "attack", "power": 55, "card": { "price": 120, "badges": 0 } },
+  "liekkipyorre": { "id": "liekkipyorre", "name": "Liekkipyörre", "type": "kipina", "category": "attack", "power": 70, "card": { "price": 320, "badges": 2 } },
+  "lampohali": { "id": "lampohali", "name": "Lämpöhali", "type": "kipina", "category": "support", "uses": 3, "effect": { "kind": "buff", "stat": "atk", "stages": 1 }, "card": { "price": 150, "badges": 1 } },
+  "aurinkosade": { "id": "aurinkosade", "name": "Aurinkosade", "type": "kipina", "category": "super", "power": 100 },
+
+  "lehtiviuhka": { "id": "lehtiviuhka", "name": "Lehtiviuhka", "type": "lehti", "category": "attack", "power": 40 },
+  "siemenpommi": { "id": "siemenpommi", "name": "Siemenpommi", "type": "lehti", "category": "attack", "power": 55, "card": { "price": 120, "badges": 0 } },
+  "koynnospiiska": { "id": "koynnospiiska", "name": "Köynnöspiiska", "type": "lehti", "category": "attack", "power": 70, "card": { "price": 320, "badges": 2 } },
+  "lehtisuoja": { "id": "lehtisuoja", "name": "Lehtisuoja", "type": "lehti", "category": "support", "uses": 3, "effect": { "kind": "buff", "stat": "def", "stages": 1 }, "card": { "price": 150, "badges": 1 } },
+  "lehtiparannus": { "id": "lehtiparannus", "name": "Lehtiparannus", "type": "lehti", "category": "support", "uses": 3, "effect": { "kind": "heal", "pct": 0.35 } },
+  "metsamyrsky": { "id": "metsamyrsky", "name": "Metsämyrsky", "type": "lehti", "category": "super", "power": 100 },
+
+  "kuplasuihku": { "id": "kuplasuihku", "name": "Kuplasuihku", "type": "kide", "category": "attack", "power": 40 },
+  "jaapuikko": { "id": "jaapuikko", "name": "Jääpuikko", "type": "kide", "category": "attack", "power": 55, "card": { "price": 120, "badges": 0 } },
+  "aaltoloiskis": { "id": "aaltoloiskis", "name": "Aaltoloiskis", "type": "kide", "category": "attack", "power": 70, "card": { "price": 320, "badges": 2 } },
+  "huurrekuori": { "id": "huurrekuori", "name": "Huurrekuori", "type": "kide", "category": "support", "uses": 3, "effect": { "kind": "buff", "stat": "def", "stages": 1 }, "card": { "price": 150, "badges": 1 } },
+  "kidekaste": { "id": "kidekaste", "name": "Kidekaste", "type": "kide", "category": "support", "uses": 3, "effect": { "kind": "heal", "pct": 0.35 } },
+  "revontulivyory": { "id": "revontulivyory", "name": "Revontulivyöry", "type": "kide", "category": "super", "power": 100 },
+
+  "nappinapsu": { "id": "nappinapsu", "name": "Nappinapsu", "type": "nappi", "category": "attack", "power": 35 },
+  "pomppuhyppy": { "id": "pomppuhyppy", "name": "Pomppuhyppy", "type": "nappi", "category": "attack", "power": 50, "card": { "price": 100, "badges": 0 } },
+  "vieteripotku": { "id": "vieteripotku", "name": "Vieteripotku", "type": "nappi", "category": "attack", "power": 65, "card": { "price": 280, "badges": 2 } },
+  "tahtisade": { "id": "tahtisade", "name": "Tähtisade", "type": "nappi", "category": "attack", "power": 80, "card": { "price": 600, "badges": 4 } },
+  "korjaushali": { "id": "korjaushali", "name": "Korjaushali", "type": "nappi", "category": "support", "uses": 3, "effect": { "kind": "heal", "pct": 0.3 }, "card": { "price": 220, "badges": 1 } },
+  "vauhtivieteri": { "id": "vauhtivieteri", "name": "Vauhtivieteri", "type": "nappi", "category": "support", "uses": 3, "effect": { "kind": "buff", "stat": "spd", "stages": 1 }, "card": { "price": 150, "badges": 0 } },
+  "hymyily": { "id": "hymyily", "name": "Hymyily", "type": "nappi", "category": "support", "uses": 3, "effect": { "kind": "debuff", "stat": "atk", "stages": 1 }, "card": { "price": 100, "badges": 0 } },
+  "nappimyrsky": { "id": "nappimyrsky", "name": "Nappimyrsky", "type": "nappi", "category": "super", "power": 95 }
+}

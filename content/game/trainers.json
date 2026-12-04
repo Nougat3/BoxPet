@@ -1,0 +1,136 @@
+{
+  "ilona": {
+    "id": "ilona", "name": "Ilona", "title": "Retkeilijä", "kind": "trainer", "ai": "basic",
+    "team": [{ "species": "pahvipupu", "level": 3 }], "coins": 40,
+    "intro": "Hei! Minun pupuni haluaa pomppia kilpaa. Otellaanko?",
+    "winLine": "Vau, olitte tosi hyviä!", "loseLine": "Jee! Harjoitellaan lisää ja tullaan uudestaan!",
+    "tip": "Vinkki: Kipinä voittaa Lehden, Lehti voittaa Kiteen ja Kide voittaa Kipinän!",
+    "look": { "skin": "#F6D2B5", "hair": "long", "hairColor": "#C9763A" },
+    "outfit": { "head": "olkihattu", "body": "raitapaita", "legs": "shortsit", "feet": "tennarit" }
+  },
+  "otto": {
+    "id": "otto", "name": "Otto", "title": "Hyönteistutkija", "kind": "trainer", "ai": "basic",
+    "team": [{ "species": "hehkumato", "level": 3 }, { "species": "sammalsiili", "level": 4 }], "coins": 55,
+    "intro": "Tutkin metsän pikkuötököitä. Haluatko nähdä, miten ne ottelevat?",
+    "winLine": "Kirjoitan tämän muistikirjaani: sinä olet taitava!", "loseLine": "Mielenkiintoista! Kokeile toisenlaista kaveria.",
+    "tip": "Vinkki: kun superpalkki täyttyy, kaverisi voi tehdä superliikkeen!",
+    "look": { "skin": "#E0A97E", "hair": "short", "hairColor": "#3B2F4A" },
+    "outfit": { "head": "lippis", "body": "tpaita", "legs": "farkut", "feet": "kumpparit", "acc": "reppu" }
+  },
+  "sammal": {
+    "id": "sammal", "name": "Sammal", "title": "Mestari", "kind": "master", "ai": "smart",
+    "team": [{ "species": "sammalsiili", "level": 5 }, { "species": "siemenpallero", "level": 6 }], "coins": 300,
+    "badge": "badge_a1",
+    "intro": "Pehmeän polun mestari tervehtii! Näytä, mitä olet oppinut kavereidesi kanssa.",
+    "winLine": "Upeaa! Ansaitsit Sammalmerkin. Kristallijärvi odottaa sinua!", "loseLine": "Hyvä yritys! Hoida kavereitasi ja palaa takaisin.",
+    "tip": "Lehti-kaverit väsähtävät helposti Kipinä-iskuista.",
+    "look": { "skin": "#C68C5E", "hair": "curly", "hairColor": "#6CCB5F" },
+    "outfit": { "head": "lehtihattu", "body": "mestaritakki", "legs": "farkut", "feet": "kumpparit" }
+  },
+  "niko": {
+    "id": "niko", "name": "Niko", "title": "Kalastaja", "kind": "trainer", "ai": "basic",
+    "team": [{ "species": "purosammakko", "level": 8 }], "coins": 60,
+    "intro": "Ssh, kalat säikähtävät! No, ehkä yksi ottelu…",
+    "winLine": "Huh, olipa iso saalis — sinä!", "loseLine": "Kärsivällisyys palkitaan!",
+    "tip": "Kultakapseli nappaa paremmin kuin tavallinen.",
+    "look": { "skin": "#F6D2B5", "hair": "short", "hairColor": "#E9B97E" },
+    "outfit": { "head": "pipo", "body": "sadetakki", "legs": "farkut", "feet": "kumpparit" }
+  },
+  "saga": {
+    "id": "saga", "name": "Saga", "title": "Uimari", "kind": "trainer", "ai": "basic",
+    "team": [{ "species": "kidekala", "level": 8 }, { "species": "pahvipupu", "level": 9 }], "coins": 75,
+    "intro": "Vesi on ihanaa! Mutta ensin — ottelu!",
+    "winLine": "Sinä uit voittoon!", "loseLine": "Loiskis! Me voitimme!",
+    "tip": "Kide-kaverit sammuttavat Kipinät.",
+    "look": { "skin": "#8D5A3B", "hair": "bun", "hairColor": "#3B2F4A" },
+    "outfit": { "body": "raitapaita", "legs": "shortsit", "feet": "tennarit" }
+  },
+  "aava": {
+    "id": "aava", "name": "Aava", "title": "Mestari", "kind": "master", "ai": "smart",
+    "team": [{ "species": "purosammakko", "level": 10 }, { "species": "kidekala", "level": 10 }, { "species": "karhunpentu", "level": 11 }], "coins": 400,
+    "badge": "badge_a2",
+    "intro": "Järvi on tyyni, mutta kaverini ovat kuohuvia. Oletko valmis?",
+    "winLine": "Kuin aalto rantaan — voitit! Tässä Aaltomerkki.", "loseLine": "Järvi opettaa kärsivällisyyttä. Tule uudelleen!",
+    "tip": "Lehti-iskut ovat tehokkaita Kide-kavereita vastaan.",
+    "look": { "skin": "#F1C7A5", "hair": "long", "hairColor": "#4BA9E8" },
+    "outfit": { "head": "pipo", "body": "mestaritakki", "legs": "hame", "feet": "tennarit", "acc": "viitta" }
+  },
+  "eemil": {
+    "id": "eemil", "name": "Eemil", "title": "Sienestäjä", "kind": "trainer", "ai": "basic",
+    "team": [{ "species": "hehkumato", "level": 12 }, { "species": "sumusieni", "level": 12 }], "coins": 70,
+    "intro": "Etsin hohtosieniä. Löysin sinut! Otellaanko?",
+    "winLine": "Voi sentään, olet kuin kuningassieni!", "loseLine": "Hihii, sienet voittivat!",
+    "look": { "skin": "#E0A97E", "hair": "spiky", "hairColor": "#8C5A33" },
+    "outfit": { "head": "olkihattu", "body": "huppari", "legs": "farkut", "feet": "kumpparit", "acc": "reppu" }
+  },
+  "mira": {
+    "id": "mira", "name": "Mira", "title": "Kiipeilijä", "kind": "trainer", "ai": "smart",
+    "team": [{ "species": "vieteriorava", "level": 13 }, { "species": "kipinakarpanen", "level": 12 }], "coins": 80,
+    "intro": "Hyppäsin juuri tuosta puusta! Ottelu vauhdilla?",
+    "winLine": "Olit nopeampi kuin vieteri!", "loseLine": "Jihuu! Vauhti voitti!",
+    "look": { "skin": "#F6D2B5", "hair": "bun", "hairColor": "#FF7F66" },
+    "outfit": { "head": "lippis", "body": "tpaita", "legs": "shortsit", "feet": "tennarit" }
+  },
+  "lyhty": {
+    "id": "lyhty", "name": "Lyhty", "title": "Mestari", "kind": "master", "ai": "smart",
+    "team": [{ "species": "lyhtymato", "level": 14 }, { "species": "sumusieni", "level": 14 }, { "species": "kipinakarpanen", "level": 15 }], "coins": 500,
+    "badge": "badge_a3",
+    "intro": "Sienilaakson valot syttyvät vain rohkeille. Näytä rohkeutesi!",
+    "winLine": "Sinä loistat kirkkaammin kuin lyhtyni! Ota Lyhtymerkki.", "loseLine": "Valo palaa vielä. Yritä uudelleen!",
+    "tip": "Kide sammuttaa liekit — mutta varo Lehti-sumua.",
+    "look": { "skin": "#8D5A3B", "hair": "curly", "hairColor": "#FFC93C" },
+    "outfit": { "head": "mestarihattu", "body": "mestaritakki", "legs": "farkut", "feet": "tahtikengat" }
+  },
+  "tuomas": {
+    "id": "tuomas", "name": "Tuomas", "title": "Leijanlennättäjä", "kind": "trainer", "ai": "smart",
+    "team": [{ "species": "paperilokki", "level": 16 }, { "species": "siemenpallero", "level": 16 }], "coins": 90,
+    "intro": "Tuuli on juuri sopiva otteluun!",
+    "winLine": "Leijani lähti lentoon ilman minua…", "loseLine": "Myötätuuli oli meidän puolella!",
+    "look": { "skin": "#F1C7A5", "hair": "spiky", "hairColor": "#E9B97E" },
+    "outfit": { "head": "pipo", "body": "huppari", "legs": "farkut", "feet": "tennarit" }
+  },
+  "sanni": {
+    "id": "sanni", "name": "Sanni", "title": "Tähtitieteilijä", "kind": "trainer", "ai": "smart",
+    "team": [{ "species": "huurrehiiri", "level": 17 }, { "species": "kipinakarpanen", "level": 16 }], "coins": 100,
+    "intro": "Tähdet sanoivat, että tapaan tänään vahvan kouluttajan!",
+    "winLine": "Tähdet olivat oikeassa!", "loseLine": "Tähdet ovat joskus väärässä. Tule uudestaan!",
+    "look": { "skin": "#C68C5E", "hair": "long", "hairColor": "#9D84F0" },
+    "outfit": { "body": "sadetakki", "legs": "hame", "feet": "tahtikengat" }
+  },
+  "viiri": {
+    "id": "viiri", "name": "Viiri", "title": "Mestari", "kind": "master", "ai": "smart",
+    "team": [{ "species": "paperilokki", "level": 18 }, { "species": "kipinakarpanen", "level": 18 }, { "species": "laatikkopupu", "level": 19 }], "coins": 650,
+    "badge": "badge_a4",
+    "intro": "Tuulikukkulalla vain nopeimmat pärjäävät. Mennään!",
+    "winLine": "Huh, tuulenpuuska! Viirimerkki on sinun.", "loseLine": "Tuuli kääntyy vielä. Treenaa ja palaa!",
+    "tip": "Nappi-kaverit ovat neutraaleja — ne eivät ole vahvoja eivätkä heikkoja kenellekään.",
+    "look": { "skin": "#F6D2B5", "hair": "spiky", "hairColor": "#FFFFFF" },
+    "outfit": { "head": "lippis", "body": "mestaritakki", "legs": "shortsit", "feet": "tahtikengat", "acc": "tuuliviitta" }
+  },
+  "juuri": {
+    "id": "juuri", "name": "Juuri", "title": "Puutarhuri", "kind": "trainer", "ai": "smart",
+    "team": [{ "species": "kuusisiili", "level": 20 }, { "species": "lammikkosammakko", "level": 20 }], "coins": 120,
+    "intro": "Sydänpuun juurilla kasvaa vahvoja kavereita. Testataanko?",
+    "winLine": "Kasvoit vahvaksi!", "loseLine": "Juuret pitävät!",
+    "look": { "skin": "#8D5A3B", "hair": "short", "hairColor": "#6CCB5F" },
+    "outfit": { "head": "olkihattu", "body": "huppari", "legs": "farkut", "feet": "kumpparit" }
+  },
+  "lehva": {
+    "id": "lehva", "name": "Lehvä", "title": "Metsänvartija", "kind": "trainer", "ai": "smart",
+    "team": [{ "species": "lyhtymato", "level": 21 }, { "species": "kidekarhu", "level": 21 }], "coins": 140,
+    "intro": "Vartioin Sydänpuuta. Vain parhaat pääsevät Suurmestarin luo!",
+    "winLine": "Olet valmis kohtaamaan Tammen.", "loseLine": "Harjoittele vielä hetki.",
+    "look": { "skin": "#F1C7A5", "hair": "bun", "hairColor": "#3FA34D" },
+    "outfit": { "head": "lehtihattu", "body": "sadetakki", "legs": "farkut", "feet": "kumpparit", "acc": "viitta" }
+  },
+  "tammi": {
+    "id": "tammi", "name": "Tammi", "title": "Suurmestari", "kind": "master", "ai": "smart",
+    "team": [{ "species": "kuusisiili", "level": 22 }, { "species": "lyhtymato", "level": 23 }, { "species": "kidekarhu", "level": 23 }], "coins": 800,
+    "badge": "badge_a5",
+    "intro": "Olen vartioinut Elämän metsää sata vuotta. Näytä, että olet ystävä kaikille BoxPeteille!",
+    "winLine": "Olet todellinen BoxPet-mestari! Tammimerkki on sinun — ja Metsän Ydin heräsi…", "loseLine": "Metsä uskoo sinuun. Palaa vahvempana!",
+    "tip": "Pidä kaverisi iloisina — iloinen kaveri ottelee paremmin.",
+    "look": { "skin": "#C68C5E", "hair": "long", "hairColor": "#FFFFFF" },
+    "outfit": { "head": "kruunu", "body": "mestaritakki", "legs": "farkut", "feet": "kumpparit", "acc": "viitta" }
+  }
+}

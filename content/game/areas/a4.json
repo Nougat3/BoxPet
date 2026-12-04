@@ -1,0 +1,58 @@
+{
+  "areaId": "a4",
+  "name": "Tuulikukkula",
+  "theme": "windy",
+  "description": "Korkea kukkula, jolla tuuli laulaa ja paperilokit liitävät.",
+  "size": [24, 24],
+  "spawn": [20, 20],
+  "home": [21, 21],
+  "paths": [
+    { "from": [20, 21], "to": [20, 14] },
+    { "from": [5, 14], "to": [20, 14] },
+    { "from": [5, 14], "to": [5, 8] },
+    { "from": [5, 8], "to": [18, 8] },
+    { "from": [12, 8], "to": [12, 4] },
+    { "from": [18, 8], "to": [18, 5] }
+  ],
+  "grass": [
+    { "x": 7, "y": 15, "w": 6, "h": 5 },
+    { "x": 14, "y": 16, "w": 4, "h": 4 },
+    { "x": 7, "y": 9, "w": 4, "h": 4 },
+    { "x": 14, "y": 9, "w": 4, "h": 4 }
+  ],
+  "water": [{ "x": 1, "y": 17, "w": 3, "h": 3 }],
+  "rocks": [[9, 3], [15, 3], [2, 12], [22, 11]],
+  "decor": [
+    { "type": "balloon", "at": [8, 6] },
+    { "type": "balloon", "at": [16, 6] },
+    { "type": "fence", "at": [6, 20] },
+    { "type": "fence", "at": [7, 20] },
+    { "type": "fence", "at": [8, 20] },
+    { "type": "flowerbed", "at": [11, 21] },
+    { "type": "pine", "at": [3, 21] },
+    { "type": "tree_round", "at": [21, 2] },
+    { "type": "bush", "at": [13, 12] }
+  ],
+  "wild": {
+    "maxOnMap": 7,
+    "table": [
+      { "species": "paperilokki", "levels": [14, 16], "weight": 35 },
+      { "species": "siemenpallero", "levels": [14, 16], "weight": 30 },
+      { "species": "huurrehiiri", "levels": [15, 17], "weight": 20 },
+      { "species": "kipinakarpanen", "levels": [15, 17], "weight": 15 }
+    ]
+  },
+  "trainers": [
+    { "id": "tuomas", "at": [11, 13], "facing": "down", "sight": 2 },
+    { "id": "sanni", "at": [6, 6], "facing": "down", "sight": 2 }
+  ],
+  "master": { "id": "viiri", "at": [12, 3] },
+  "chests": [
+    { "id": "a4c1", "at": [4, 14], "coins": 150 },
+    { "id": "a4c2", "at": [21, 8], "item": "super_kit" },
+    { "id": "a4c3", "at": [13, 18], "coins": 160, "cosmetic": "solmuke" }
+  ],
+  "secret": { "id": "a4s", "corner": "nw", "clearedBy": "kipina", "coins": 180, "cosmetic": "tuuliviitta" },
+  "shop": { "at": [19, 17] },
+  "next": { "areaId": "a5", "at": [18, 4], "requires": "badge_a4" }
+}

@@ -1,0 +1,58 @@
+{
+  "areaId": "a5",
+  "name": "Sydänpuu",
+  "theme": "heart",
+  "description": "Elämän metsän sydän. Ikivanha puu, jonka juurilla Suurmestari odottaa.",
+  "size": [24, 24],
+  "spawn": [12, 20],
+  "home": [11, 21],
+  "paths": [
+    { "from": [12, 21], "to": [12, 4] },
+    { "from": [4, 13], "to": [20, 13] },
+    { "from": [4, 13], "to": [4, 5] },
+    { "from": [20, 13], "to": [20, 6] }
+  ],
+  "grass": [
+    { "x": 6, "y": 15, "w": 5, "h": 5 },
+    { "x": 14, "y": 15, "w": 5, "h": 5 },
+    { "x": 6, "y": 7, "w": 4, "h": 4 },
+    { "x": 15, "y": 7, "w": 4, "h": 4 }
+  ],
+  "water": [{ "x": 1, "y": 16, "w": 3, "h": 4 }],
+  "rocks": [[8, 3], [16, 3], [22, 18]],
+  "decor": [
+    { "type": "tree_round", "at": [10, 2] },
+    { "type": "tree_round", "at": [14, 2] },
+    { "type": "pine", "at": [10, 5] },
+    { "type": "pine", "at": [14, 5] },
+    { "type": "lamp", "at": [11, 11] },
+    { "type": "lamp", "at": [13, 11] },
+    { "type": "flowerbed", "at": [9, 21] },
+    { "type": "flowerbed", "at": [15, 21] },
+    { "type": "mushroom", "at": [21, 21] }
+  ],
+  "wild": {
+    "maxOnMap": 8,
+    "table": [
+      { "species": "kuusisiili", "levels": [18, 20], "weight": 20 },
+      { "species": "lammikkosammakko", "levels": [18, 20], "weight": 20 },
+      { "species": "lyhtymato", "levels": [18, 20], "weight": 20 },
+      { "species": "laatikkopupu", "levels": [18, 20], "weight": 20 },
+      { "species": "kidekarhu", "levels": [19, 21], "weight": 8 },
+      { "species": "porriainen", "levels": [19, 21], "weight": 12 }
+    ]
+  },
+  "trainers": [
+    { "id": "juuri", "at": [9, 12], "facing": "down", "sight": 1 },
+    { "id": "lehva", "at": [13, 9], "facing": "left", "sight": 1 }
+  ],
+  "master": { "id": "tammi", "at": [12, 3] },
+  "chests": [
+    { "id": "a5c1", "at": [3, 13], "coins": 200 },
+    { "id": "a5c2", "at": [21, 13], "item": "voimahanska" },
+    { "id": "a5c3", "at": [19, 19], "coins": 220, "cosmetic": "petsiivet" }
+  ],
+  "secret": { "id": "a5s", "corner": "ne", "clearedBy": "lehti", "coins": 250, "cosmetic": "sydanmerkki", "item": "super_kit" },
+  "shop": { "at": [13, 20] },
+  "legend": { "species": "metsan_ydin", "level": 25, "at": [4, 4], "requires": "badge_a5" }
+}
