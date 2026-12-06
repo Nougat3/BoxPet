@@ -225,8 +225,17 @@ export function groundInfo(m: WorldMap): GroundInfo {
 }
 
 export const PLOT_MAX_PARTS = 150;
+export const CREATIVE_MAX_PARTS = 800;
 
-export function plotArea(m: WorldMap): BuildArea {
+export function plotArea(m: WorldMap, creative = false): BuildArea {
+  if (creative) {
+    return {
+      id: "plot",
+      rect: { x: 1, y: 1, w: Math.max(8, m.w - 2), h: Math.max(8, m.h - 2) },
+      level: null,
+      maxParts: CREATIVE_MAX_PARTS,
+    };
+  }
   return { id: "plot", rect: m.plot, level: null, maxParts: PLOT_MAX_PARTS };
 }
 

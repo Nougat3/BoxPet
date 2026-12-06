@@ -75,34 +75,42 @@ function ContextButton() {
 }
 
 function BuildButton() {
+  const creative = useMb((s) => s.creative);
   const [inPlot, setInPlot] = useState(false);
   useEffect(() => {
     const id = window.setInterval(() => {
+      if (useMb.getState().creative) {
+        setInPlot(true);
+        return;
+      }
       const P = WORLD.plot;
       setInPlot(inRect({ x: P.x - 1, y: P.y - 1, w: P.w + 2, h: P.h + 2 }, Math.floor(player.x), Math.floor(player.y)));
     }, 300);
     return () => window.clearInterval(id);
   }, []);
-  if (!inPlot) return null;
+  if (!inPlot && !creative) return null;
   return (
     <button type="button" onClick={() => useMb.getState().enterBuild("plot")} className="hud-btn pointer-events-auto bg-gradient-to-b from-[#FFE680] to-[#FFC93C]">
-      <span className="text-3xl">🔨</span>
-      Rakenna
+      <span className="text-3xl">🧊</span>
+      {creative ? "Kuutiot" : "Rakenna"}
     </button>
   );
 }
 
 function TopBar() {
-  const { cubes, coins, badges, muted } = useMb(useShallow((s) => ({ cubes: s.cubes, coins: s.coins, badges: s.badges, muted: s.settings.muted })));
+  const { cubes, coins, badges, muted, creative } = useMb(
+    useShallow((s) => ({ cubes: s.cubes, coins: s.coins, badges: s.badges, muted: s.settings.muted, creative: s.creative })),
+  );
   const s = useMb.getState();
   return (
     <div className="pointer-events-none flex items-start justify-between gap-2">
       <div className="pointer-events-auto flex items-center gap-2 rounded-full border-4 border-white bg-white/90 px-3 py-1.5 font-display text-lg font-black shadow-toy-sm">
         <span className="flex items-center gap-1.5">
-          <CubeIcon size={20} /> {cubes}
+          <CubeIcon size={20} /> {creative ? "∞" : cubes}
         </span>
-        <span>{coins} 🪙</span>
-        {badges.length > 0 && <span title="Merkit">🍃×{badges.length}</span>}
+        {!creative && <span>{coins} 🪙</span>}
+        {!creative && badges.length > 0 && <span title="Merkit">🍃×{badges.length}</span>}
+        {creative && <span className="text-soft">Oma satu</span>}
       </div>
       <div className="pointer-events-auto flex gap-2">
         <button type="button" aria-label={muted ? "Äänet päälle" : "Äänet pois"} onClick={() => s.setSetting("muted", !muted)} className="hud-round">
@@ -232,8 +240,8 @@ function JoystickRing() {
 }
 
 export function Hud() {
-  const { view, mode } = useMb(useShallow((s) => ({ view: s.view, mode: s.mode })));
-  if (view === "battle") {
+  const { view, mode, creative } = useMb(useShallow((s) => ({ view: s.view, mode: s.mode, creative: s.creative })));
+  if (view === "battle" && !creative) {
     return (
       <>
         <BattleHud />
@@ -248,7 +256,7 @@ export function Hud() {
       <div className="pointer-events-none fixed inset-0 z-20 flex flex-col justify-between p-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
         <div>
           <TopBar />
-          {mode === "play" && <QuestBubble />}
+          {mode === "play" && !creative && <QuestBubble />}
         </div>
         {mode === "play" && (
           <div className="flex flex-col gap-2 pb-[env(safe-area-inset-bottom)]">
@@ -256,7 +264,7 @@ export function Hud() {
             <div className="flex items-end justify-between gap-2">
               <TeamStrip />
               <div className="flex items-end gap-2">
-                <ContextButton />
+                {!creative && <ContextButton />}
                 <BuildButton />
               </div>
             </div>

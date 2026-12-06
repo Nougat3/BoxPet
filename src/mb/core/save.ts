@@ -25,6 +25,8 @@ export type Telemetry = {
 
 export type MbSave = {
   version: 1;
+  /** Imagination-first sandbox: free cubes, no story gate, no battles required. */
+  creative: boolean;
   avatar: AvatarLook | null;
   ftue: FtueStep;
   cubes: number;
@@ -53,10 +55,12 @@ export type MbSave = {
 
 export const START_CUBES = 30;
 export const START_COINS = 20;
+export const CREATIVE_CUBES = 9999;
 
 export function emptySave(now: number): MbSave {
   return {
     version: 1,
+    creative: false,
     avatar: null,
     ftue: "avatar",
     cubes: START_CUBES,

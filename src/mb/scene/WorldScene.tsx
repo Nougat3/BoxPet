@@ -4,7 +4,7 @@ import { useFrame } from "@react-three/fiber";
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { useShallow } from "zustand/react/shallow";
-import { canPlace, canPlacePrefab, expandPrefab, type NewPart, type PartRow, type Rect } from "../core/build";
+import { canPlace, canPlacePrefab, expandPrefab, nextStackLevel, type NewPart, type PartRow, type Rect } from "../core/build";
 import { fieldState } from "../core/buildings";
 import { PARTS, PREFABS, WORLD } from "../core/content";
 import type { Rot } from "../core/types";
@@ -92,7 +92,8 @@ function rectLines(r: Rect, level: number) {
 }
 
 function AreaGrid({ areaId }: { areaId: string }) {
-  const area = areaOf(areaId);
+  const creative = useMb((s) => s.creative);
+  const area = areaOf(areaId, creative);
   const geo = useMemo(() => rectLines(area.rect, area.level ?? 0), [area.rect, area.level]);
   const mat = useRef<THREE.LineBasicMaterial>(null);
   useFrame(({ clock }) => {
@@ -121,10 +122,12 @@ function AreaGrid({ areaId }: { areaId: string }) {
 }
 
 function HoverGhost() {
-  const { build, parts, cubes, unlocked } = useMb(useShallow((s) => ({ build: s.build, parts: s.parts, cubes: s.cubes, unlocked: s.unlocked })));
+  const { build, parts, cubes, unlocked, creative } = useMb(
+    useShallow((s) => ({ build: s.build, parts: s.parts, cubes: s.cubes, unlocked: s.unlocked, creative: s.creative })),
+  );
   if (!build?.hover || !build.tool) return null;
   const { x, y, edge } = build.hover;
-  const area = areaOf(build.area);
+  const area = areaOf(build.area, creative);
   switch (build.tool.k) {
     case "prefab":
       return null;
@@ -138,9 +141,10 @@ function HoverGhost() {
     case "part": {
       const def = PARTS[build.tool.part];
       const rot = def.slot === "wall" && edge ? (["N", "E", "S", "W"].indexOf(edge) as Rot) : build.tool.rot;
-      const level = area.level ?? GROUND.level(x, y);
+      const pool = allParts(parts);
+      const level = def.stack ? nextStackLevel(pool, PARTS, area, GROUND, x, y) : (area.level ?? GROUND.level(x, y));
       const row: NewPart = { part: def.id, x, y, level, rot, material: build.tool.material };
-      const ok = canPlace(allParts(parts), { defs: PARTS, area, ground: GROUND, cubes, unlocked }, row).ok;
+      const ok = canPlace(pool, { defs: PARTS, area, ground: GROUND, cubes, unlocked, free: creative }, row).ok;
       return (
         <group position={[x + 0.5 - HALF, level, y + 0.5 - HALF]}>
           <GhostPart row={row} ok={ok} pulse />
@@ -155,11 +159,18 @@ function HoverGhost() {
 }
 
 function PrefabGhost() {
-  const { build, parts, cubes, unlocked, throwing } = useMb(
-    useShallow((s) => ({ build: s.build, parts: s.parts, cubes: s.cubes, unlocked: s.unlocked, throwing: s.throwAnim !== null })),
+  const { build, parts, cubes, unlocked, throwing, creative } = useMb(
+    useShallow((s) => ({
+      build: s.build,
+      parts: s.parts,
+      cubes: s.cubes,
+      unlocked: s.unlocked,
+      throwing: s.throwAnim !== null,
+      creative: s.creative,
+    })),
   );
   if (!build || build.tool?.k !== "prefab" || !build.prefabAt || throwing) return null;
-  const area = areaOf(build.area);
+  const area = areaOf(build.area, creative);
   const prefab = PREFABS[build.tool.prefab];
   const level = area.level ?? GROUND.level(build.prefabAt.x, build.prefabAt.y);
   const rows = expandPrefab(prefab, PARTS, build.prefabAt, build.tool.rot, level);
@@ -177,7 +188,10 @@ function PrefabGhost() {
 }
 
 function SiteMarkers() {
-  const { sites, mode, buildArea } = useMb(useShallow((s) => ({ sites: s.sites, mode: s.mode, buildArea: s.build?.area })));
+  const { sites, mode, buildArea, creative } = useMb(
+    useShallow((s) => ({ sites: s.sites, mode: s.mode, buildArea: s.build?.area, creative: s.creative })),
+  );
+  if (creative) return null;
   return (
     <>
       {WORLD.def.sites

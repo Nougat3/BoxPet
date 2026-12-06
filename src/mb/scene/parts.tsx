@@ -73,6 +73,12 @@ export function PartModel({ row, field, lit, fadeRoof }: ModelProps) {
   if (!def) return null;
   const c = MATERIAL_COLOR[row.material] ?? PALETTE.wood;
   switch (row.part) {
+    case "kuutio":
+      return (
+        <RoundedBox args={[0.92, 0.92, 0.92]} radius={0.12} position={[0, 0.46, 0]} castShadow receiveShadow>
+          <Toy color={c} />
+        </RoundedBox>
+      );
     case "lattia":
       return (
         <group>

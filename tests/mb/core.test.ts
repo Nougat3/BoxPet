@@ -4,6 +4,7 @@ import {
   canPlace,
   canPlacePrefab,
   expandPrefab,
+  nextStackLevel,
   occupancy,
   pickPart,
   prefabCost,
@@ -99,6 +100,20 @@ function add(rows: PartRow[], p: Omit<PartRow, "uid">) {
 }
 
 const P = WORLD.plot;
+
+describe("kuutiopino", () => {
+  it("pinoutuu korkeammalle Plus-Plus-tyyliin", () => {
+    const x = P.x + 3;
+    const y = P.y + 3;
+    let rows: PartRow[] = [];
+    const l0 = nextStackLevel(rows, PARTS, plotArea(WORLD), ground, x, y);
+    expect(canPlace(rows, ctx(), { part: "kuutio", x, y, level: l0, rot: 0, material: "punainen" })).toEqual({ ok: true });
+    rows = add(rows, { part: "kuutio", x, y, level: l0, rot: 0, material: "punainen" });
+    const l1 = nextStackLevel(rows, PARTS, plotArea(WORLD), ground, x, y);
+    expect(l1).toBe(l0 + 1);
+    expect(canPlace(rows, ctx(), { part: "kuutio", x, y, level: l1, rot: 0, material: "sininen" })).toEqual({ ok: true });
+  });
+});
 
 describe("rakentaminen", () => {
   it("lattia, seinä ja katto samaan ruutuun", () => {

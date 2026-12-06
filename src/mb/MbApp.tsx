@@ -217,8 +217,10 @@ function NameStep({ species }: { species: string }) {
 }
 
 function Title({ onPlay }: { onPlay: () => void }) {
-  const { ftue, pets } = useMb(useShallow((s) => ({ ftue: s.ftue, pets: s.pets.length })));
-  const returning = ftue !== "avatar" || pets > 0;
+  const { ftue, pets, creative, parts } = useMb(
+    useShallow((s) => ({ ftue: s.ftue, pets: s.pets.length, creative: s.creative, parts: s.parts.length })),
+  );
+  const hasWorld = creative || ftue === "done" || pets > 0 || parts > 0;
   return (
     <Screen>
       <BrandLogo />
@@ -229,17 +231,32 @@ function Title({ onPlay }: { onPlay: () => void }) {
           </span>
         ))}
       </div>
-      <p className="max-w-sm text-center font-display text-lg font-bold text-ink/80">Rakenna, tutki ja ystävysty BoxPet-kavereiden kanssa Lehtilaaksossa!</p>
+      <p className="max-w-sm text-center font-display text-lg font-bold text-ink/80">
+        Kultainen MiniBox vapauttaa mielikuvituksen — rakenna oma maailma ja satu!
+      </p>
       <button
         type="button"
         onClick={() => {
           unlockAudio();
+          useMb.getState().startCreative();
           onPlay();
         }}
-        className="toy-btn-primary px-12 text-3xl"
+        className="toy-btn-primary px-10 text-2xl sm:text-3xl"
       >
-        {returning ? "▶ Jatka" : "▶ Pelaa"}
+        ✨ Luo oma maailma
       </button>
+      {hasWorld && (
+        <button
+          type="button"
+          onClick={() => {
+            unlockAudio();
+            onPlay();
+          }}
+          className="toy-btn-soft px-8 text-xl"
+        >
+          ▶ Jatka
+        </button>
+      )}
     </Screen>
   );
 }
@@ -259,7 +276,8 @@ export function MbApp() {
     });
   }, []);
 
-  const playing = hydrated && started && inWorld(ftue);
+  const creative = useMb((s) => s.creative);
+  const playing = hydrated && started && (creative || inWorld(ftue));
   useEffect(() => {
     if (!playing) return;
     let last = performance.now();
@@ -274,6 +292,15 @@ export function MbApp() {
 
   if (!hydrated) return <Loading />;
   if (!started) return <Title onPlay={() => setStarted(true)} />;
+
+  if (creative || inWorld(ftue)) {
+    return (
+      <div className="game-root select-none" onPointerDown={unlockAudio} data-view={view}>
+        <MbCanvas />
+        <Hud />
+      </div>
+    );
+  }
 
   switch (ftue) {
     case "avatar":

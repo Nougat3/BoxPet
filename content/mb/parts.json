@@ -1,4 +1,5 @@
 [
+  { "id": "kuutio", "name": "Kuutio", "icon": "🧊", "cost": 0, "slot": "floor", "tab": "palat", "walkable": true, "stack": true, "materials": ["punainen", "sininen", "villa", "kirkas", "tiili", "lankku", "olki", "kivi"] },
   { "id": "lattia", "name": "Lattia", "icon": "🟫", "cost": 1, "slot": "floor", "tab": "palat", "walkable": true, "materials": ["lankku", "kivi", "villa"] },
   { "id": "seina", "name": "Seinä", "icon": "🧱", "cost": 1, "slot": "wall", "tab": "palat", "materials": ["lankku", "kivi", "tiili", "villa"] },
   { "id": "ovi", "name": "Ovi", "icon": "🚪", "cost": 2, "slot": "wall", "tab": "palat", "passable": true, "materials": ["lankku", "kivi", "tiili", "villa"] },

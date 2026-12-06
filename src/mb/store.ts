@@ -11,6 +11,7 @@ import {
   canPlace,
   canPlacePrefab,
   expandPrefab,
+  nextStackLevel,
   pickPart,
   refundOf,
   type BuildArea,
@@ -39,6 +40,7 @@ import { care, tickNeeds, tire, type CareKind } from "./core/needs";
 import { addXp, canEvolve, evolve, newPet, TEAM_MAX, xpForWin } from "./core/progression";
 import { activeQuest, isDone, type QuestFacts } from "./core/quests";
 import {
+  CREATIVE_CUBES,
   CUBE_PACK,
   dayKey,
   emptySave,
@@ -130,6 +132,8 @@ type Transient = {
 type Actions = {
   afterLoad: () => void;
   newGame: () => void;
+  /** Imagination sandbox: free build, soft guide, no story gate. */
+  startCreative: () => void;
   ftueEvent: (e: FtueEvent) => void;
   chooseAvatar: (look: AvatarLook) => void;
   hatch: (species: string, nickname: string) => void;
@@ -207,10 +211,10 @@ export function navOf(parts: PartRow[]): Nav {
   return navCache.nav;
 }
 
-export function areaOf(id: string): BuildArea {
-  if (id === "plot") return plotArea(WORLD);
+export function areaOf(id: string, creative = false): BuildArea {
+  if (id === "plot") return plotArea(WORLD, creative);
   const site = WORLD.def.sites.find((s) => s.id === id);
-  return site ? siteArea(site) : plotArea(WORLD);
+  return site ? siteArea(site) : plotArea(WORLD, creative);
 }
 
 export function surface(parts: PartRow[], x: number, y: number) {
@@ -296,6 +300,7 @@ const transient: Transient = {
 function saveOf(s: MbState): MbSave {
   return {
     version: 1,
+    creative: s.creative,
     avatar: s.avatar,
     ftue: s.ftue,
     cubes: s.cubes,
@@ -347,7 +352,7 @@ export const useMb = create<MbState>()(
         ground: GROUND,
         cubes: s.cubes,
         unlocked: s.unlocked,
-        free,
+        free: free || s.creative,
       });
 
       const checkSites = () => {
@@ -532,15 +537,44 @@ export const useMb = create<MbState>()(
           set({
             ...transient,
             hydrated: true,
+            creative: s.creative ?? false,
             playDay: s.playDay.day === day ? s.playDay : { day, ms: 0 },
             telemetry: { ...s.telemetry, sessions: s.telemetry.sessions + 1 },
           });
           setPlayer(WORLD.spawn);
-          if (s.ftue === "done" && s.pets.length > 0) {
+          if (s.creative) {
+            window.setTimeout(() => {
+              get().enterBuild("plot");
+              get().say("creativeWelcome");
+            }, 500);
+          } else if (s.ftue === "done" && s.pets.length > 0) {
             const leader = s.pets.find((p) => p.uid === s.team[0]);
             if (leader) window.setTimeout(() => get().say("welcomeBack", { pet: leader.nickname }), 1200);
           }
-          refillWilds();
+          if (!get().creative) refillWilds();
+        },
+
+        startCreative: () => {
+          const avatar: AvatarLook = { skin: "#F6D2B5", hair: "#5A3E2B", shirt: "#E85A4F", pack: "#3FA7E8", hairStyle: "short" };
+          const pet = { ...newPet(SPECIES.boksikoira, 3, uid("p"), Date.now(), "Kaveri"), friendship: 20 };
+          const fresh = emptySave(Date.now());
+          set({
+            ...fresh,
+            ...transient,
+            hydrated: true,
+            creative: true,
+            ftue: "done",
+            avatar,
+            cubes: CREATIVE_CUBES,
+            pets: [pet],
+            team: [pet.uid],
+            wilds: [],
+          });
+          setPlayer({ x: WORLD.plot.x + 4, y: WORLD.plot.y + 4 });
+          window.setTimeout(() => {
+            get().enterBuild("plot");
+            get().say("creativeWelcome");
+          }, 400);
         },
 
         newGame: () => {
@@ -1058,14 +1092,18 @@ export const useMb = create<MbState>()(
         enterBuild: (area) => {
           const s = get();
           const site = WORLD.def.sites.find((x) => x.id === area);
-          const tab: BuildTab = site ? "palat" : "heita";
+          const tab: BuildTab = site ? "palat" : s.creative ? "palat" : "heita";
           const tool: BuildTool | null = site
             ? { k: "part", part: site.hint[0].part, rot: site.hint[0].rot, material: PARTS[site.hint[0].part].materials[0] }
-            : null;
+            : s.creative
+              ? { k: "part", part: "kuutio", rot: 0, material: PARTS.kuutio.materials[0] }
+              : null;
           set({ mode: "build", build: { area, tab, tool, hover: null, prefabAt: null }, goal: null, modal: null });
           if (site) {
             const cost = site.hint.reduce((n, h) => n + PARTS[h.part].cost, 0);
             get().say("sitePrompt", { place: site.name, cubes: String(cost) });
+          } else if (s.creative) {
+            /* welcome line comes from startCreative / afterLoad */
           } else if (s.ftue === "done") {
             get().say("buildHere");
           }
@@ -1125,7 +1163,7 @@ export const useMb = create<MbState>()(
             if (b) set({ build: { ...b, hover: t } });
             return;
           }
-          const area = areaOf(b.area);
+          const area = areaOf(b.area, s.creative);
           switch (b.tool.k) {
             case "prefab":
               set({ build: { ...b, prefabAt: { x: t.x, y: t.y }, hover: t } });
@@ -1135,7 +1173,7 @@ export const useMb = create<MbState>()(
               if (!inRect(area.rect, t.x, t.y)) return;
               const row = pickPart(s.parts, PARTS, t.x, t.y, t.edge);
               if (!row) return;
-              const refund = refundOf(row, PARTS);
+              const refund = s.creative ? 0 : refundOf(row, PARTS);
               const nests = Object.fromEntries(Object.entries(s.nests).filter(([k]) => k !== row.uid));
               const fields = Object.fromEntries(Object.entries(s.fields).filter(([k]) => k !== row.uid));
               set({
@@ -1154,7 +1192,9 @@ export const useMb = create<MbState>()(
             case "part": {
               const def = PARTS[b.tool.part];
               const rot = def.slot === "wall" && t.edge ? (["N", "E", "S", "W"].indexOf(t.edge) as Rot) : b.tool.rot;
-              const level = area.level ?? GROUND.level(t.x, t.y);
+              const level = def.stack
+                ? nextStackLevel(allParts(s.parts), PARTS, area, GROUND, t.x, t.y)
+                : (area.level ?? GROUND.level(t.x, t.y));
               const row: NewPart = { part: def.id, x: t.x, y: t.y, level, rot, material: b.tool.material };
               const r = canPlace(allParts(s.parts), placeCtx(s, area), row);
               if (!r.ok) {
@@ -1167,7 +1207,7 @@ export const useMb = create<MbState>()(
               const newRow: PartRow = { ...row, uid: uid("r") };
               set({
                 parts: [...s.parts, newRow],
-                cubes: s.cubes - def.cost,
+                cubes: s.creative ? s.cubes : s.cubes - def.cost,
                 born: { ...s.born, [newRow.uid]: performance.now() },
                 build: { ...b, hover: t, tool: def.slot === "wall" ? { ...b.tool, rot } : b.tool },
                 telemetry: { ...s.telemetry, builds: s.telemetry.builds + 1 },
@@ -1175,7 +1215,7 @@ export const useMb = create<MbState>()(
               fx("dust", tileWorld(t, level + 0.1));
               playSfx("place");
               if (s.ftue === "addWindow") get().ftueEvent({ t: "partPlaced", part: def.id });
-              checkSites();
+              if (!s.creative) checkSites();
               return;
             }
             default: {
@@ -1189,7 +1229,7 @@ export const useMb = create<MbState>()(
           const s = get();
           const b = s.build;
           if (!b || b.tool?.k !== "prefab" || !b.prefabAt || s.throwAnim) return;
-          const area = areaOf(b.area);
+          const area = areaOf(b.area, s.creative);
           const prefab = PREFABS[b.tool.prefab];
           const level = area.level ?? GROUND.level(b.prefabAt.x, b.prefabAt.y);
           const rows = expandPrefab(prefab, PARTS, b.prefabAt, b.tool.rot, level);

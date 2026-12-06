@@ -16,6 +16,8 @@ export type PartDef = {
   climb?: boolean;
   needsFloor?: boolean;
   overGap?: boolean;
+  /** Soft cubes that stack on top of each other (Plus-Plus / LEGO feel). */
+  stack?: boolean;
   building?: BuildingKind;
   unlock?: string;
   materials: string[];
@@ -150,6 +152,22 @@ export function placeLevel(area: BuildArea, ground: GroundInfo, x: number, y: nu
   return area.level ?? ground.level(x, y);
 }
 
+/** Highest stack level at a tile, or -1 if empty. */
+export function stackTop(rows: PartRow[], defs: Record<string, PartDef>, x: number, y: number) {
+  let top = -1;
+  for (const r of rows) {
+    const def = defs[r.part];
+    if (!def?.stack) continue;
+    if (footprintTiles(def, r.x, r.y, r.rot).some((t) => t.x === x && t.y === y)) top = Math.max(top, r.level);
+  }
+  return top;
+}
+
+export function nextStackLevel(rows: PartRow[], defs: Record<string, PartDef>, area: BuildArea, ground: GroundInfo, x: number, y: number) {
+  const top = stackTop(rows, defs, x, y);
+  return top < 0 ? placeLevel(area, ground, x, y) : top + 1;
+}
+
 export function canPlace(rows: PartRow[], ctx: PlaceCtx, row: NewPart, occ?: Map<string, string>): PlaceResult {
   const def = ctx.defs[row.part];
   if (!def) return { ok: false, reason: "outside" };
@@ -159,6 +177,13 @@ export function canPlace(rows: PartRow[], ctx: PlaceCtx, row: NewPart, occ?: Map
   const tiles = footprintTiles(def, row.x, row.y, row.rot);
   if (!tiles.every((t) => inRect(area.rect, t.x, t.y))) return { ok: false, reason: "outside" };
   for (const t of tiles) {
+    if (def.stack) {
+      const expect = nextStackLevel(rows, ctx.defs, area, ground, t.x, t.y);
+      if (row.level !== expect) return { ok: false, reason: "ground" };
+      if (row.level > placeLevel(area, ground, t.x, t.y) + 12) return { ok: false, reason: "limit" };
+      if (!ground.solid(t.x, t.y) && !ground.gap(t.x, t.y)) return { ok: false, reason: "ground" };
+      continue;
+    }
     if (row.level !== placeLevel(area, ground, t.x, t.y)) return { ok: false, reason: "ground" };
     const gap = ground.gap(t.x, t.y) || ground.level(t.x, t.y) < row.level;
     if (def.overGap ? !gap : gap && def.slot !== "floor") return { ok: false, reason: "ground" };

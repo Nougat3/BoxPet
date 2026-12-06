@@ -37,7 +37,7 @@ export function MbControls() {
     let start: { x: number; y: number; id: number } | null = null;
     let last = { x: 0, y: 0 };
     let moved = false;
-    let mode: "joy" | "orbit" | "pan" | "pinch" | null = null;
+    let mode: "joy" | "orbit" | "pan" | "paint" | "pinch" | null = null;
     let pinchDist = 0;
     let pinchStart = 0;
 
@@ -50,7 +50,7 @@ export function MbControls() {
     const buildPoint = (cx: number, cy: number) => {
       const s = useMb.getState();
       if (!s.build) return null;
-      const area = areaOf(s.build.area);
+      const area = areaOf(s.build.area, s.creative);
       const level = area.level ?? 0;
       aim(cx, cy);
       const p = new THREE.Vector3();
@@ -129,7 +129,10 @@ export function MbControls() {
       if (!moved && Math.hypot(e.clientX - start.x, e.clientY - start.y) > TAP_SLOP) {
         moved = true;
         const r = el.getBoundingClientRect();
-        if (s.mode === "build") mode = "pan";
+        const paint =
+          s.mode === "build" && s.creative && s.build?.tool && (s.build.tool.k === "part" || s.build.tool.k === "remove");
+        if (paint) mode = "paint";
+        else if (s.mode === "build") mode = "pan";
         else if (start.x - r.left < r.width * 0.5) {
           mode = "joy";
           joy.active = true;
@@ -155,13 +158,18 @@ export function MbControls() {
           cameraYaw.value -= dx * 0.008;
           pitch.current = THREE.MathUtils.clamp(pitch.current + dy * 0.004, 0.55, 1.25);
           break;
+        case "paint": {
+          const t = buildPoint(e.clientX, e.clientY);
+          if (t) s.tapBuild(t);
+          break;
+        }
         case "pan": {
           const k = dist.current * 0.0022;
           const fx = camBasis.fx;
           const fz = camBasis.fz;
           buildFocus.x += (fz * dx + fx * dy) * k;
           buildFocus.z += (-fx * dx + fz * dy) * k;
-          const area = s.build ? areaOf(s.build.area).rect : WORLD.plot;
+          const area = s.build ? areaOf(s.build.area, s.creative).rect : WORLD.plot;
           buildFocus.x = THREE.MathUtils.clamp(buildFocus.x, area.x - HALF - 2, area.x + area.w - HALF + 2);
           buildFocus.z = THREE.MathUtils.clamp(buildFocus.z, area.y - HALF - 2, area.y + area.h - HALF + 2);
           break;

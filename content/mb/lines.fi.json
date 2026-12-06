@@ -19,6 +19,8 @@
   "evolve": "{pet} kasvoi isommaksi!",
   "noCubes": "Kuutiot loppuivat. Kerää keltaisia kuutioita!",
   "buildHere": "Tähän voi rakentaa!",
+  "creativeWelcome": "Tämä on sinun maailmasi! Napauta maata – kuutio ilmestyy. Vedä sormea, niin syntyy seinä!",
+  "creativeHint": "Kultainen MiniBox vapauttaa mielikuvituksen. Rakenna ihan mitä vain!",
   "rest": "Nyt on hyvä hetki levätä!",
   "field": "Pelto kasvaa. Tule pian takaisin!",
   "harvest": "Sato valmis! Kolme omenaa!",

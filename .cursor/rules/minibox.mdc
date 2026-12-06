@@ -1,0 +1,49 @@
+---
+description: MiniBox – turvallisuus, arkkitehtuuri, suorituskyky ja työtapa (julkaisusuunnitelma 6.12.2026)
+alwaysApply: true
+---
+
+# MiniBox – projektisäännöt
+
+Projekti: lapsille (6–9 v) suunnattu 3D-peli. Kohdejulkaisu App Store ja Google Play (tabletti ensin). Pelin kieli on suomi; lokalisointi fi / en / sv.
+
+**Moottori:** Unity 6 (LTS) on julkaisupolun oletus. Selainprototyyppi (`src/mb`, Next.js) on vain testaukseen ja toissijainen. Kun työskennellään selainprototyypin kanssa, älä lisää verkkoa, tilejä, mainoksia tai kolmannen osapuolen seurantaa.
+
+## Turvallisuus ja tietosuoja (ehdottomat)
+
+- Älä lisää kolmannen osapuolen SDK:ita, mainoksia tai analytiikkaa ilman nimenomaista lupaa.
+- Ei verkkopyyntöjä, jotka lähettävät lapsen tietoja. Ei vapaata tekstiä eikä chattia.
+- Ei tekoälyn ajonaikaista käyttöä pelin sisällä.
+- Ostot ja ulkoiset linkit ovat aina vanhempien portin takana.
+- Kotiversio ensin offline, ilman tilejä (lukittu linja, kunnes Toni avaa erikseen).
+
+## Arkkitehtuuri
+
+- Sisältö on dataa: BoxPetit, iskut, kauppa ja tehtävät ovat data-/ScriptableObject-tiedostoja, ei kovakoodattuja.
+- Pelitila ja tallennus ovat erillään näkymistä. Tallennus on versioitua JSONia.
+- Rakennusosa on prefab ja dataolio; sijainti, kierto ja materiaali tallennetaan yhdelle riville.
+- Kaikki käyttöliittymäteksti tulee lokalisointitiedostoista (fi, en, sv).
+- Selainprototyypissä: puhdas logiikka `src/mb/core` (tai `src/core`), UI erillään.
+
+## Suorituskyky
+
+- Tavoite 60 kuvaa sekunnissa keskitason tabletilla.
+- Älä luo objekteja Update-metodissa; käytä oliopoolia.
+- Vältä roskankeruuta (GC) kuvan päivityksessä.
+- Selainprototyypissä: älä allokoi uusia taulukoita/objekteja Zustand-selektoreissa joka framella.
+
+## Työtapa
+
+1. Esitä suunnitelma ennen koodia.
+2. Tee yksi pieni muutos kerrallaan.
+3. Kirjoita testi pelilogiikalle.
+4. Lue konsoli kompiloinnin jälkeen ja korjaa virheet.
+5. Älä muokkaa `.meta`-tiedostoja tai Unityn projektiasetuksia ilman lupaa.
+6. Tarkista jokainen diff, erityisesti uudet paketit ja verkkopyynnöt.
+7. Commit vain kun Toni pyytää.
+
+## Visuaaliset lukot (v2.2)
+
+- Keltainen `#FFC933` vain MiniBox-kuutiolle.
+- Ei Minecraft-tunnisteita: ei rakeista ruohoa, Steveä, creeperiä, pikselifonttia, ruudukkoinventaariota eikä Nether-portaalia.
+- Pehmeät viisteet, sileät pinnat, sävytetyt varjot.

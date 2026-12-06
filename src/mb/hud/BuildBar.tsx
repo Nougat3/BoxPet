@@ -20,8 +20,16 @@ function prefabPrice(id: string) {
 }
 
 export function BuildBar() {
-  const { build, cubes, unlocked, shake, throwing, ftue } = useMb(
-    useShallow((s) => ({ build: s.build, cubes: s.cubes, unlocked: s.unlocked, shake: s.shake, throwing: s.throwAnim !== null, ftue: s.ftue })),
+  const { build, cubes, unlocked, shake, throwing, ftue, creative } = useMb(
+    useShallow((s) => ({
+      build: s.build,
+      cubes: s.cubes,
+      unlocked: s.unlocked,
+      shake: s.shake,
+      throwing: s.throwAnim !== null,
+      ftue: s.ftue,
+      creative: s.creative,
+    })),
   );
   const [shaking, setShaking] = useState(false);
   useEffect(() => {
@@ -32,16 +40,24 @@ export function BuildBar() {
   }, [shake]);
   if (!build) return null;
   const s = useMb.getState();
-  const area = areaOf(build.area);
+  const area = areaOf(build.area, creative);
   const isSite = build.area !== "plot";
-  const tabs = isSite ? TABS.filter((t) => t.id === "palat") : TABS;
-  const parts: PartDef[] = PART_LIST.filter((p) => (isSite ? area.allowed?.includes(p.id) : p.tab === build.tab));
+  const tabs = creative ? TABS.filter((t) => t.id === "palat") : isSite ? TABS.filter((t) => t.id === "palat") : TABS;
+  const parts: PartDef[] = creative
+    ? PART_LIST.filter((p) => p.id === "kuutio" || (p.tab === "palat" && !p.building && p.id !== "majakka"))
+    : PART_LIST.filter((p) => (isSite ? area.allowed?.includes(p.id) : p.tab === build.tab));
   const tool = build.tool;
   const partDef = tool?.k === "part" ? PARTS[tool.part] : null;
-  const ftueLock = ftue === "throwHouse" || ftue === "addWindow";
+  const ftueLock = !creative && (ftue === "throwHouse" || ftue === "addWindow");
 
   const hint = (() => {
     if (throwing) return "Wheee! 🧊";
+    if (creative) {
+      if (!tool) return "Valitse kuutio ja napauta maata!";
+      if (tool.k === "remove") return "Napauta kuutiota, jonka haluat ottaa pois.";
+      if (tool.k === "part" && partDef?.stack) return "Napauta tai vedä – kuutiot pinoutuvat!";
+      return "Napauta tai vedä sormea – rakenna oma satusi!";
+    }
     if (!tool) return build.tab === "heita" ? "Valitse talo ja heitä se tontille!" : "Valitse pala alhaalta.";
     switch (tool.k) {
       case "prefab":
@@ -98,7 +114,7 @@ export function BuildBar() {
             </button>
           ))}
           <span className="ml-auto flex items-center gap-1 rounded-full bg-white px-3 py-1 font-display font-black">
-            <CubeIcon size={16} /> {cubes}
+            <CubeIcon size={16} /> {creative ? "∞" : cubes}
           </span>
           <button type="button" aria-label="Käännä" onClick={() => s.rotateTool()} disabled={!tool || tool.k === "remove"} className="hud-round disabled:opacity-40">
             ↻
@@ -118,7 +134,7 @@ export function BuildBar() {
             onClick={() => s.exitBuild()}
             className="flex min-h-11 items-center rounded-2xl border-4 border-white bg-mintDark px-3 font-display text-base font-black text-white shadow-toy-sm disabled:opacity-40"
           >
-            ✓ Valmis
+            {creative ? "👀 Katso" : "✓ Valmis"}
           </button>
         </div>
 
