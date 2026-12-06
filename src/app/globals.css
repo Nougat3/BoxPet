@@ -5,16 +5,22 @@
 @tailwind utilities;
 
 :root {
-  --cream: #fff6e8;
+  --cream: #fff8ec;
   --blush: #ffd6e0;
   --mint: #b8f0d4;
-  --sky: #b8d9ff;
-  --lemon: #ffe566;
-  --coral: #ff8b6a;
-  --lilac: #d4c4ff;
-  --ink: #3d2c5c;
-  --soft: #6b5a80;
-  --font-display: "Fredoka", "Trebuchet MS", sans-serif;
+  --sky: #4fb3ff;
+  --sky-warm: #ffe3a3;
+  --lemon: #ffe680;
+  --minibox: #ffc933;
+  --minibox-deep: #e69a00;
+  --coral: #ff7a3d;
+  --lilac: #c9b6ff;
+  --ink: #2b2540;
+  --soft: #5a5fa8;
+  --paper: #fff8ec;
+  --grass: #7bd35b;
+  --wood: #b9753f;
+  --font-display: "Fredoka", "Nunito", "Trebuchet MS", sans-serif;
   --font-body: "Nunito", "Trebuchet MS", sans-serif;
 }
 
@@ -26,16 +32,16 @@ body {
 body {
   color: var(--ink);
   background:
-    radial-gradient(ellipse 80% 50% at 20% 10%, #ffd6e0 0%, transparent 50%),
-    radial-gradient(ellipse 70% 45% at 90% 20%, #b8d9ff 0%, transparent 45%),
+    radial-gradient(ellipse 90% 55% at 15% 0%, #ffe3a3 0%, transparent 55%),
+    radial-gradient(ellipse 70% 50% at 85% 10%, #8fd3ff 0%, transparent 50%),
     radial-gradient(ellipse 60% 40% at 50% 100%, #b8f0d4 0%, transparent 50%),
-    linear-gradient(165deg, #fff6e8 0%, #ffe8f0 40%, #e8f4ff 100%);
+    linear-gradient(180deg, #4fb3ff 0%, #9ed8ff 28%, #ffe3a3 72%, #fff8ec 100%);
   background-attachment: fixed;
 }
 
 @layer components {
   .toy-card {
-    @apply rounded-[2rem] border-4 border-white/80 bg-white/70 shadow-toy backdrop-blur-sm;
+    @apply rounded-[2rem] border-4 border-white/90 bg-paper/90 shadow-toy backdrop-blur-sm;
   }
 
   .toy-btn {
@@ -47,7 +53,7 @@ body {
   }
 
   .toy-btn-soft {
-    @apply toy-btn bg-white/90 text-ink;
+    @apply toy-btn bg-paper/95 text-ink;
   }
 
   .hud-btn {
@@ -55,7 +61,13 @@ body {
   }
 
   .hud-round {
-    @apply flex h-11 w-11 items-center justify-center rounded-full border-4 border-white bg-white/85 text-xl shadow-toy-sm transition active:translate-y-0.5;
+    @apply flex h-11 w-11 items-center justify-center rounded-full border-4 border-white bg-paper/90 text-xl shadow-toy-sm transition active:translate-y-0.5;
+  }
+
+  .wood-sign {
+    background: linear-gradient(180deg, #d4a06a 0%, #b9753f 55%, #8c5530 100%);
+    border: 4px solid #fff8ec;
+    box-shadow: 0 6px 0 rgba(43, 37, 64, 0.18), inset 0 2px 0 rgba(255, 248, 236, 0.35);
   }
 }
 
@@ -168,4 +180,18 @@ body {
 
 .mb-ring {
   animation: mb-ring 1.2s linear infinite;
+}
+
+@keyframes float-cube {
+  0%,
+  100% {
+    transform: translateY(0) rotate(12deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(18deg);
+  }
+}
+
+.float-cube {
+  animation: float-cube 3s ease-in-out infinite;
 }

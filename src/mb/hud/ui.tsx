@@ -12,7 +12,7 @@ export function Sheet({ title, children, wide, onClose }: { title: ReactNode; ch
   const close = onClose ?? (() => useMb.getState().openModal(null));
   return (
     <div className="pointer-events-auto fixed inset-0 z-40 flex items-end justify-center bg-ink/30 p-3 sm:items-center" onPointerDown={(e) => e.target === e.currentTarget && close()}>
-      <div className={`animate-pop max-h-[88dvh] w-full overflow-y-auto rounded-[2rem] border-4 border-white bg-cream p-4 shadow-toy sm:p-5 ${wide ? "max-w-2xl" : "max-w-md"}`}>
+      <div className={`animate-pop max-h-[88dvh] w-full overflow-y-auto rounded-[2rem] border-4 border-white bg-paper p-4 shadow-toy sm:p-5 ${wide ? "max-w-2xl" : "max-w-md"}`}>
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="font-display text-2xl font-black text-ink">{title}</h2>
           <button
@@ -88,12 +88,26 @@ export function Bar({ value, max, color, height = "h-3" }: { value: number; max:
   );
 }
 
+/** MiniBox brand mark — yellow only here, slit eyes like key-art logo “o”. */
 export function CubeIcon({ size = 20 }: { size?: number }) {
+  const eyeW = Math.max(2, size * 0.12);
+  const eyeH = Math.max(4, size * 0.28);
   return (
     <span
-      className="inline-block rotate-12 rounded-[4px] border-2 border-white/80 shadow-[0_0_8px_#FFD84D]"
-      style={{ width: size, height: size, background: "linear-gradient(135deg,#FFF0A0,#FFD84D 50%,#F5B800)" }}
-    />
+      className="relative inline-flex rotate-12 items-center justify-center rounded-[22%] border-2 border-[#2B2540]/70 shadow-glow"
+      style={{
+        width: size,
+        height: size,
+        background: "linear-gradient(145deg,#FFE680 0%,#FFC933 48%,#E69A00 100%)",
+        boxShadow: `0 0 ${size * 0.35}px rgba(255,201,51,0.55), 0 ${size * 0.08}px 0 rgba(43,37,64,0.2)`,
+      }}
+      aria-hidden
+    >
+      <span className="absolute flex gap-[18%]" style={{ top: "32%" }}>
+        <span className="rounded-sm bg-ink" style={{ width: eyeW, height: eyeH }} />
+        <span className="rounded-sm bg-ink" style={{ width: eyeW, height: eyeH }} />
+      </span>
+    </span>
   );
 }
 

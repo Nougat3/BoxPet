@@ -9,13 +9,15 @@ import { player } from "../input";
 import { HALF } from "../store";
 import { Balloon, Windmill } from "./models";
 
-const SKY_TOP = new THREE.Color("#5BB8F5");
-const SKY_BOTTOM = new THREE.Color("#FFE6C7");
+const SKY_TOP = new THREE.Color(PALETTE.sky);
+const SKY_MID = new THREE.Color("#9ED8FF");
+const SKY_BOTTOM = new THREE.Color(PALETTE.skyWarm);
 
 export function Sky() {
   const { scene } = useThree();
   useEffect(() => {
-    scene.fog = new THREE.Fog("#CFE8F7", 38, 85);
+    scene.fog = new THREE.Fog("#B8DFF8", 42, 95);
+    scene.background = null;
     return () => {
       scene.fog = null;
     };
@@ -26,10 +28,10 @@ export function Sky() {
         side: THREE.BackSide,
         depthWrite: false,
         fog: false,
-        uniforms: { top: { value: SKY_TOP }, bottom: { value: SKY_BOTTOM } },
+        uniforms: { top: { value: SKY_TOP }, mid: { value: SKY_MID }, bottom: { value: SKY_BOTTOM } },
         vertexShader: "varying vec3 vPos; void main(){ vPos = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }",
         fragmentShader:
-          "uniform vec3 top; uniform vec3 bottom; varying vec3 vPos; void main(){ float h = normalize(vPos).y; float t = smoothstep(-0.15, 0.55, h); gl_FragColor = vec4(mix(bottom, top, t), 1.0); }",
+          "uniform vec3 top; uniform vec3 mid; uniform vec3 bottom; varying vec3 vPos; void main(){ float h = normalize(vPos).y; float lo = smoothstep(-0.2, 0.12, h); float hi = smoothstep(0.12, 0.65, h); vec3 c = mix(bottom, mid, lo); c = mix(c, top, hi); gl_FragColor = vec4(c, 1.0); }",
       }),
     [],
   );
@@ -37,44 +39,48 @@ export function Sky() {
   useFrame(({ camera }) => ref.current?.position.copy(camera.position));
   return (
     <mesh ref={ref} material={material} renderOrder={-1}>
-      <sphereGeometry args={[200, 24, 16]} />
+      <sphereGeometry args={[200, 28, 18]} />
     </mesh>
   );
 }
 
 export function WorldLights() {
   const light = useRef<THREE.DirectionalLight>(null);
+  const fill = useRef<THREE.DirectionalLight>(null);
   const target = useMemo(() => new THREE.Object3D(), []);
   useFrame(() => {
     const l = light.current;
     if (!l) return;
     const x = player.x - HALF;
     const z = player.y - HALF;
-    l.position.set(x + 10, player.h + 18, z + 7);
+    // Golden-hour key light from the left, matching key art
+    l.position.set(x - 14, player.h + 16, z + 8);
     target.position.set(x, player.h, z);
     target.updateMatrixWorld();
+    if (fill.current) fill.current.position.set(x + 8, player.h + 10, z - 10);
   });
   return (
     <>
-      <hemisphereLight args={["#DFF3FF", "#9BC97A", 0.9]} />
-      <ambientLight intensity={0.25} />
+      <hemisphereLight args={[PALETTE.sky, PALETTE.grassDark, 0.75]} />
+      <ambientLight intensity={0.35} color={PALETTE.skyWarm} />
       <primitive object={target} />
       <directionalLight
         ref={light}
         target={target}
-        color="#FFF1D6"
-        intensity={2.1}
+        color={PALETTE.skyWarm}
+        intensity={2.35}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-16}
-        shadow-camera-right={16}
-        shadow-camera-top={16}
-        shadow-camera-bottom={-16}
+        shadow-camera-left={-18}
+        shadow-camera-right={18}
+        shadow-camera-top={18}
+        shadow-camera-bottom={-18}
         shadow-camera-near={1}
-        shadow-camera-far={60}
-        shadow-bias={-0.0006}
-        shadow-normalBias={0.03}
+        shadow-camera-far={70}
+        shadow-bias={-0.0005}
+        shadow-normalBias={0.035}
       />
+      <directionalLight ref={fill} color={PALETTE.shadowTint} intensity={0.45} />
     </>
   );
 }
@@ -82,15 +88,15 @@ export function WorldLights() {
 function Cloud({ seed }: { seed: number }) {
   const rng = useMemo(() => new Rng(seed), [seed]);
   const puffs = useMemo(
-    () => Array.from({ length: 5 }, (_, i) => ({ x: (i - 2) * 1.3 + rng.next() * 0.6, y: rng.next() * 0.7, z: rng.next() * 1.2 - 0.6, s: 1 + rng.next() * 1.1 })),
+    () => Array.from({ length: 5 }, (_, i) => ({ x: (i - 2) * 1.35 + rng.next() * 0.5, y: rng.next() * 0.6, z: rng.next() * 1.1 - 0.55, s: 1.05 + rng.next() * 1.0 })),
     [rng],
   );
   return (
     <group>
       {puffs.map((p, i) => (
         <mesh key={i} position={[p.x, p.y, p.z]} scale={p.s}>
-          <boxGeometry args={[1.4, 0.9, 1.2]} />
-          <meshStandardMaterial color="#FFFFFF" roughness={1} transparent opacity={0.92} />
+          <boxGeometry args={[1.5, 0.85, 1.25]} />
+          <meshStandardMaterial color="#FFFFFF" roughness={0.95} transparent opacity={0.94} />
         </mesh>
       ))}
     </group>
@@ -101,11 +107,11 @@ function Clouds() {
   const ref = useRef<THREE.Group>(null);
   const clouds = useMemo(() => {
     const rng = new Rng(4);
-    return Array.from({ length: 10 }, (_, i) => ({ seed: i + 1, x: rng.next() * 90 - 45, y: 26 + rng.next() * 8, z: rng.next() * 110 - 55, s: 0.8 + rng.next() * 0.9 }));
+    return Array.from({ length: 11 }, (_, i) => ({ seed: i + 1, x: rng.next() * 90 - 45, y: 24 + rng.next() * 9, z: rng.next() * 110 - 55, s: 0.85 + rng.next() * 0.95 }));
   }, []);
   useFrame((_, d) => {
     ref.current?.children.forEach((c) => {
-      c.position.x += d * 0.5;
+      c.position.x += d * 0.45;
       if (c.position.x > 50) c.position.x = -50;
     });
   });
@@ -148,30 +154,29 @@ function DistantIsland({ position, scale, top }: { position: [number, number, nu
 }
 
 function Waterfall({ x, z, top, bottom }: { x: number; z: number; top: number; bottom: number }) {
-  const ref = useRef<THREE.MeshStandardMaterial>(null);
   const tex = useMemo(() => {
     const c = document.createElement("canvas");
     c.width = 8;
     c.height = 32;
     const ctx = c.getContext("2d")!;
     for (let y = 0; y < 32; y += 1) {
-      ctx.fillStyle = y % 4 < 2 ? "#BFE9FF" : "#7FD0FA";
+      ctx.fillStyle = y % 4 < 2 ? "#D6F2FF" : "#8FD3FA";
       ctx.fillRect(0, y, 8, 1);
     }
     const t = new THREE.CanvasTexture(c);
     t.wrapT = THREE.RepeatWrapping;
-    t.magFilter = THREE.NearestFilter;
+    t.magFilter = THREE.LinearFilter;
     t.repeat.set(1, 3);
     return t;
   }, []);
   useFrame((_, d) => {
-    tex.offset.y += d * 1.2;
+    tex.offset.y += d * 1.15;
   });
   const h = top - bottom;
   return (
     <mesh position={[x, bottom + h / 2, z]}>
-      <boxGeometry args={[0.9, h, 0.25]} />
-      <meshStandardMaterial ref={ref} map={tex} transparent opacity={0.85} emissive="#5FC3F5" emissiveIntensity={0.25} />
+      <boxGeometry args={[0.95, h, 0.28]} />
+      <meshStandardMaterial map={tex} transparent opacity={0.82} emissive="#5FC3F5" emissiveIntensity={0.3} />
     </mesh>
   );
 }

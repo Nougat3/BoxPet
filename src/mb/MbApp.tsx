@@ -20,9 +20,9 @@ const NAMES = ["Nappi", "Pörrö", "Tähti", "Muru", "Pipo", "Hippu"];
 
 function Loading() {
   return (
-    <div className="fixed inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-[#BDE6FF] to-[#FFE6C7]">
+    <div className="fixed inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-b from-[#4FB3FF] via-[#9ED8FF] to-[#FFE3A3]">
       <span className="animate-bob">
-        <CubeIcon size={64} />
+        <CubeIcon size={72} />
       </span>
       <p className="font-display text-2xl font-black text-ink">Ladataan maailmaa…</p>
     </div>
@@ -31,8 +31,40 @@ function Loading() {
 
 function Screen({ children }: { children: ReactNode }) {
   return (
-    <div className="fixed inset-0 overflow-y-auto bg-gradient-to-b from-[#9ED8FF] via-[#CFEFFF] to-[#FFE6C7]">
-      <div className="mx-auto flex min-h-full max-w-2xl flex-col items-center justify-center gap-5 px-4 py-8">{children}</div>
+    <div className="fixed inset-0 overflow-y-auto bg-gradient-to-b from-[#4FB3FF] via-[#9ED8FF] to-[#FFE3A3]">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        {[
+          { t: "12%", l: "8%", c: "#5CBF4A", d: "0s" },
+          { t: "18%", l: "88%", c: "#FF7A3D", d: "0.4s" },
+          { t: "72%", l: "12%", c: "#3FA7E8", d: "0.8s" },
+          { t: "78%", l: "82%", c: "#FF9EC7", d: "1.2s" },
+        ].map((p) => (
+          <span
+            key={p.l + p.t}
+            className="float-cube absolute h-5 w-5 rounded-md border-2 border-white/70 opacity-80"
+            style={{ top: p.t, left: p.l, background: p.c, animationDelay: p.d }}
+          />
+        ))}
+      </div>
+      <div className="relative mx-auto flex min-h-full max-w-2xl flex-col items-center justify-center gap-5 px-4 py-8">{children}</div>
+    </div>
+  );
+}
+
+function BrandLogo() {
+  const outline = "[text-shadow:-3px_-3px_0_#2B2540,3px_-3px_0_#2B2540,-3px_3px_0_#2B2540,3px_3px_0_#2B2540,0_4px_0_#2B2540]";
+  return (
+    <div className="relative flex flex-col items-center drop-shadow-lg">
+      <div className="relative flex flex-nowrap items-end justify-center whitespace-nowrap">
+        <span className={`font-display text-[3.25rem] font-black leading-none tracking-tight text-white sm:text-7xl ${outline}`}>MiniB</span>
+        <span className="relative z-10 -mx-0.5 mb-1 shrink-0 animate-bob sm:mb-2">
+          <CubeIcon size={52} />
+        </span>
+        <span className={`font-display text-[3.25rem] font-black leading-none tracking-tight text-white sm:text-7xl ${outline}`}>x</span>
+      </div>
+      <div className="wood-sign -mt-1 rounded-xl px-8 py-1.5 sm:py-2">
+        <span className="font-display text-3xl font-black tracking-wide text-white [text-shadow:0_2px_0_rgba(43,37,64,0.4)]">Maailma</span>
+      </div>
     </div>
   );
 }
@@ -72,7 +104,9 @@ function AvatarCard({ look, onPick }: { look: AvatarLook; onPick: () => void }) 
           <span className="absolute right-4 top-8 h-2.5 w-2 rounded-full bg-ink" />
         </span>
         <span className="absolute bottom-2 left-1/2 h-12 w-14 -translate-x-1/2 rounded-xl" style={{ background: look.shirt }} />
-        <span className="absolute bottom-4 right-0 h-4 w-4 rotate-12 rounded-sm bg-[#FFD84D] shadow-[0_0_8px_#FFD84D]" />
+        <span className="absolute bottom-4 right-0">
+          <CubeIcon size={16} />
+        </span>
         <span className="absolute bottom-5 left-0 h-9 w-3 rounded" style={{ background: look.pack }} />
       </span>
     </button>
@@ -106,10 +140,8 @@ function CubeStep() {
         }}
         className={`relative my-6 transition duration-700 ${tapped ? "scale-150 rotate-[360deg]" : "animate-bob"}`}
       >
-        <span className="absolute inset-0 -m-10 rounded-full bg-[#FFE680]/60 blur-2xl" />
-        <span className="relative block h-36 w-36 rotate-12 rounded-[1.5rem] border-8 border-white/80 bg-gradient-to-br from-[#FFF3A0] via-[#FFD84D] to-[#F5B800] shadow-[0_0_60px_#FFD84D]">
-          <span className="absolute inset-6 rounded-xl border-4 border-white/70" />
-        </span>
+        <span className="absolute inset-0 -m-14 rounded-full bg-[#FFE680]/55 blur-3xl" />
+        <CubeIcon size={148} />
       </button>
       <p className="font-display text-xl font-black text-ink">Napauta kuutiota! ✨</p>
     </Screen>
@@ -189,23 +221,15 @@ function Title({ onPlay }: { onPlay: () => void }) {
   const returning = ftue !== "avatar" || pets > 0;
   return (
     <Screen>
-      <div className="flex items-center gap-3">
-        <span className="animate-bob">
-          <CubeIcon size={56} />
-        </span>
-        <h1 className="font-display text-5xl font-black leading-none text-ink [text-shadow:0_4px_0_#fff]">
-          MiniBox
-          <span className="block text-4xl text-coral">Maailma</span>
-        </h1>
-      </div>
-      <div className="flex gap-2">
-        {["boksikoira", "lehtinorsu", "roiskuri", "kipinapupu"].map((id, i) => (
-          <span key={id} className="animate-bob" style={{ animationDelay: `${i * 0.3}s` }}>
+      <BrandLogo />
+      <div className="flex gap-3">
+        {["boksikoira", "lehtinorsu", "roiskuri"].map((id, i) => (
+          <span key={id} className="animate-bob rounded-full border-4 border-white shadow-toy-sm" style={{ animationDelay: `${i * 0.25}s` }}>
             <Portrait species={id} size="lg" />
           </span>
         ))}
       </div>
-      <p className="max-w-sm text-center font-display text-lg font-bold text-soft">Rakenna, tutki ja ystävysty BoxPet-kavereiden kanssa Lehtilaaksossa!</p>
+      <p className="max-w-sm text-center font-display text-lg font-bold text-ink/80">Rakenna, tutki ja ystävysty BoxPet-kavereiden kanssa Lehtilaaksossa!</p>
       <button
         type="button"
         onClick={() => {

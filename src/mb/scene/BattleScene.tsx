@@ -12,7 +12,7 @@ import { TYPE_INFO } from "../core/elements";
 import { useMb } from "../store";
 import { Sky } from "./environment";
 import { MbEffects } from "./fx";
-import { MbPet } from "./models";
+import { MbPet, MiniBoxMesh } from "./models";
 import { pixelMap } from "./terrain";
 
 const POS: Record<Side, [number, number, number]> = { player: [-1.9, 0, 1.2], foe: [1.9, 0, -1.2] };
@@ -159,14 +159,7 @@ function ThrowCube() {
   if (ev?.t !== "throw") return null;
   return (
     <group ref={ref} position={[-3, 1.6, 2.4]}>
-      <mesh castShadow>
-        <boxGeometry args={[0.5, 0.5, 0.5]} />
-        <meshStandardMaterial color="#FFD84D" emissive="#FFC93C" emissiveIntensity={1} roughness={0.3} />
-      </mesh>
-      <mesh position={[0, 0, 0.26]}>
-        <boxGeometry args={[0.2, 0.2, 0.02]} />
-        <meshStandardMaterial color="#FFFFFF" emissive="#FFFFFF" emissiveIntensity={0.6} />
-      </mesh>
+      <MiniBoxMesh size={0.48} />
     </group>
   );
 }

@@ -25,8 +25,9 @@ function edgeOf(fx: number, fy: number, always: boolean): Dir | null {
 export function MbControls() {
   const { camera, gl, scene } = useThree();
   const target = useRef(new THREE.Vector3(player.x - HALF, 0, player.y - HALF));
-  const dist = useRef(15);
-  const pitch = useRef(0.92);
+  const dist = useRef(16);
+  // Tilted 3/4 — still “from above”, matches key art / v2.2 camera proposal
+  const pitch = useRef(0.78);
 
   useEffect(() => {
     const el = gl.domElement;

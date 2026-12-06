@@ -14,7 +14,7 @@ import { Followers, HomePets, Npcs, PlayerActor, WildPets } from "./actors";
 import { MbControls } from "./controls";
 import { Scenery, Sky, WorldLights } from "./environment";
 import { MbEffects } from "./fx";
-import { CubePickup, Chest, Portal } from "./models";
+import { CubePickup, Chest, MiniBoxMesh, Portal } from "./models";
 import { footprintCenter, GhostPart, PartModel } from "./parts";
 import { Terrain } from "./terrain";
 
@@ -113,7 +113,7 @@ function AreaGrid({ areaId }: { areaId: string }) {
       ].map(([x, y, w, h, v], i) => (
         <mesh key={i} position={[x - HALF + (v ? 0 : w / 2), level + 0.08, y - HALF + (v ? h / 2 : 0)]}>
           <boxGeometry args={[v ? 0.12 : w + 0.12, 0.06, v ? h + 0.12 : 0.12]} />
-          <meshBasicMaterial color="#FFD84D" />
+          <meshBasicMaterial color="#8CF5E6" />
         </mesh>
       ))}
     </group>
@@ -211,13 +211,12 @@ function SiteBeacon({ x, y, level }: { x: number; y: number; level: number }) {
   });
   return (
     <group ref={ref} position={[x - HALF, level + 2, y - HALF]}>
-      <mesh rotation={[0.6, 0, 0.6]}>
-        <boxGeometry args={[0.45, 0.45, 0.45]} />
-        <meshStandardMaterial color="#FFD84D" emissive="#FFC93C" emissiveIntensity={1.1} />
-      </mesh>
-      <mesh position={[0, -0.6, 0]} rotation={[Math.PI, 0, 0]}>
-        <coneGeometry args={[0.18, 0.35, 4]} />
-        <meshStandardMaterial color="#FFFFFF" emissive="#FFFFFF" emissiveIntensity={0.5} />
+      <group rotation={[0.5, 0.4, 0.3]}>
+        <MiniBoxMesh size={0.42} />
+      </group>
+      <mesh position={[0, -0.55, 0]} rotation={[Math.PI, 0, 0]}>
+        <coneGeometry args={[0.16, 0.32, 4]} />
+        <meshStandardMaterial color="#FFFFFF" emissive="#FFE680" emissiveIntensity={0.45} />
       </mesh>
     </group>
   );
@@ -282,10 +281,7 @@ function ThrowCube() {
   if (!anim) return null;
   return (
     <group ref={ref} position={anim.from}>
-      <mesh castShadow>
-        <boxGeometry args={[0.4, 0.4, 0.4]} />
-        <meshStandardMaterial color="#FFD84D" emissive="#FFC93C" emissiveIntensity={1.2} />
-      </mesh>
+      <MiniBoxMesh size={0.38} />
     </group>
   );
 }

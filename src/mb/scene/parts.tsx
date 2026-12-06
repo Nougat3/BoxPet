@@ -12,16 +12,17 @@ import type { Rot } from "../core/types";
 
 export const WALL_H = 1.5;
 
+/** Build colours — no MiniBox yellow (reserved). Copper stands in for “rare”. */
 export const MATERIAL_COLOR: Record<string, string> = {
   lankku: "#C68B59",
   kivi: "#A9AEB8",
   tiili: "#C8644B",
-  villa: "#F4EBDD",
+  villa: "#FFF8EC",
   punainen: "#E0604A",
-  sininen: "#4BA9E8",
-  olki: "#E9C46A",
-  kulta: PALETTE.gold,
-  keltainen: "#FFD84D",
+  sininen: "#3FA7E8",
+  olki: "#E0B86A",
+  kulta: PALETTE.copper,
+  keltainen: "#E8C89A",
   multa: "#7A5233",
   kirkas: "#FF8FB1",
 };
@@ -34,8 +35,8 @@ export const MATERIAL_NAME: Record<string, string> = {
   punainen: "Punainen",
   sininen: "Sininen",
   olki: "Olki",
-  kulta: "Kulta",
-  keltainen: "Keltainen",
+  kulta: "Kupari",
+  keltainen: "Kerma",
   multa: "Multa",
   kirkas: "Kirkas",
 };
@@ -127,7 +128,7 @@ export function PartModel({ row, field, lit, fadeRoof }: ModelProps) {
             </mesh>
             <mesh position={[0.48, 0.62, 0.05]}>
               <sphereGeometry args={[0.04, 8, 8]} />
-              <meshStandardMaterial color={PALETTE.gold} metalness={0.6} roughness={0.3} />
+              <meshStandardMaterial color={PALETTE.copper} metalness={0.45} roughness={0.35} />
             </mesh>
           </group>
         </Edge>
@@ -151,7 +152,7 @@ export function PartModel({ row, field, lit, fadeRoof }: ModelProps) {
           ))}
           <mesh position={[0, 0.8, 0]}>
             <boxGeometry args={[0.66, 0.6, 0.04]} />
-            <meshStandardMaterial color="#FFF1B8" emissive="#FFD27A" emissiveIntensity={0.8} transparent opacity={0.85} />
+            <meshStandardMaterial color="#FFF8EC" emissive="#FFE3A3" emissiveIntensity={0.55} transparent opacity={0.88} />
           </mesh>
           <mesh position={[0, 0.8, 0.03]}>
             <boxGeometry args={[0.04, 0.6, 0.02]} />
@@ -242,7 +243,7 @@ export function PartModel({ row, field, lit, fadeRoof }: ModelProps) {
           </mesh>
           <mesh position={[0, 1.1, 0]}>
             <boxGeometry args={[0.26, 0.26, 0.26]} />
-            <meshStandardMaterial color="#FFE9A8" emissive={PALETTE.gold} emissiveIntensity={1.4} />
+            <meshStandardMaterial color="#FFF8EC" emissive="#FFE3A3" emissiveIntensity={0.9} />
           </mesh>
           <mesh position={[0, 1.27, 0]}>
             <boxGeometry args={[0.32, 0.06, 0.32]} />
@@ -410,7 +411,7 @@ export function PartModel({ row, field, lit, fadeRoof }: ModelProps) {
           </mesh>
           <mesh position={[0, 0.78, 0]}>
             <coneGeometry args={[0.22, 0.26, 8, 1, true]} />
-            <meshStandardMaterial color="#FFE9A8" emissive={PALETTE.gold} emissiveIntensity={1.1} side={2} />
+            <meshStandardMaterial color="#FFF8EC" emissive="#FFE3A3" emissiveIntensity={0.75} side={2} />
           </mesh>
         </group>
       );
@@ -479,7 +480,7 @@ function Beacon({ lit }: { lit: boolean }) {
       <group ref={ring} position={[0, 2.35, 0]}>
         <mesh>
           <boxGeometry args={[0.42, 0.42, 0.42]} />
-          <meshStandardMaterial ref={light} color={PALETTE.gold} emissive={PALETTE.gold} emissiveIntensity={1} />
+          <meshStandardMaterial ref={light} color={PALETTE.minibox} emissive={PALETTE.miniboxGlow} emissiveIntensity={1} />
         </mesh>
         {lit &&
           [0, 1, 2, 3].map((i) => (
