@@ -1,0 +1,193 @@
+[
+  {
+    "id": "boksikoira", "name": "Boksikoira", "line": "boksikoira", "stage": 1, "type": "pilvi", "rarity": "common",
+    "base": { "hp": 30, "atk": 10, "def": 10, "spd": 10 },
+    "evolvesTo": { "species": "boksivahti", "level": 6 },
+    "look": { "body": "bean", "ears": "round", "tail": "fluffy", "back": "none", "eyes": "big", "colors": ["#F2C27B", "#FFF1D6", "#5A3E2B"], "scale": 0.95, "extra": "snout" },
+    "dex": "Iloinen pahvikoira, joka heiluttaa häntää aina kun näkee keltaisen kuution.",
+    "special": "Haistaa kätketyt kuutiot"
+  },
+  {
+    "id": "boksivahti", "name": "Boksivahti", "line": "boksikoira", "stage": 2, "type": "pilvi", "rarity": "common",
+    "base": { "hp": 40, "atk": 13, "def": 13, "spd": 13 },
+    "evolvesTo": { "species": "boksisankari", "level": 12 },
+    "look": { "body": "bean", "ears": "cap", "tail": "fluffy", "back": "shell", "eyes": "big", "colors": ["#E9A95E", "#FFF1D6", "#4A2F1E"], "scale": 1.1, "extra": "snout" },
+    "dex": "Vahtii kotitonttia ja haukahtaa iloisesti, kun kaveri tulee kotiin.",
+    "special": "Haistaa kätketyt kuutiot"
+  },
+  {
+    "id": "boksisankari", "name": "Boksisankari", "line": "boksikoira", "stage": 3, "type": "pilvi", "rarity": "common",
+    "base": { "hp": 50, "atk": 16, "def": 16, "spd": 16 },
+    "look": { "body": "bean", "ears": "cap", "tail": "fluffy", "back": "wings", "eyes": "big", "colors": ["#FFC93C", "#FFF6E6", "#4A2F1E"], "scale": 1.25, "extra": "snout" },
+    "dex": "Kultainen sankarikoira, jonka siivet ovat taiteltua pahvia.",
+    "special": "Haistaa kätketyt kuutiot"
+  },
+
+  {
+    "id": "lehtinorsu", "name": "Lehtinorsu", "line": "lehtinorsu", "stage": 1, "type": "metsa", "rarity": "common",
+    "base": { "hp": 34, "atk": 9, "def": 12, "spd": 7 },
+    "evolvesTo": { "species": "lehtiruhtinas", "level": 6 },
+    "look": { "body": "round", "ears": "round", "tail": "thin", "back": "leaf", "eyes": "dot", "colors": ["#7BC96F", "#D8F5C4", "#2F5D34"], "scale": 0.95, "extra": "trunk" },
+    "dex": "Kastelee kukkia kärsällään ja nukkuu mielellään sammaleella.",
+    "special": "Kasvattaa ruohoa tontille"
+  },
+  {
+    "id": "lehtiruhtinas", "name": "Lehtinorsu-Ruhtinas", "line": "lehtinorsu", "stage": 2, "type": "metsa", "rarity": "common",
+    "base": { "hp": 45, "atk": 12, "def": 15, "spd": 9 },
+    "evolvesTo": { "species": "lehtimammutti", "level": 12 },
+    "look": { "body": "round", "ears": "tuft", "tail": "thin", "back": "leaf", "eyes": "dot", "colors": ["#5DB85A", "#E3F7C9", "#24502A"], "scale": 1.15, "extra": "trunk" },
+    "dex": "Kantaa päässään lehtikruunua, joka kukkii keväällä.",
+    "special": "Kasvattaa ruohoa tontille"
+  },
+  {
+    "id": "lehtimammutti", "name": "Lehtimammutti", "line": "lehtinorsu", "stage": 3, "type": "metsa", "rarity": "common",
+    "base": { "hp": 56, "atk": 15, "def": 19, "spd": 11 },
+    "look": { "body": "round", "ears": "tuft", "tail": "fluffy", "back": "spikes", "eyes": "dot", "colors": ["#3FA34D", "#F0FFD9", "#1D3F22"], "scale": 1.3, "extra": "trunk" },
+    "dex": "Iso ja lempeä. Sen selässä kasvaa kokonainen pieni metsä.",
+    "special": "Kasvattaa ruohoa tontille"
+  },
+
+  {
+    "id": "roiskuri", "name": "Roiskuri", "line": "roiskuri", "stage": 1, "type": "vesi", "rarity": "common",
+    "base": { "hp": 30, "atk": 10, "def": 9, "spd": 12 },
+    "evolvesTo": { "species": "latakkoroiskuri", "level": 6 },
+    "look": { "body": "blob", "ears": "none", "tail": "none", "back": "none", "eyes": "big", "colors": ["#5EC8F2", "#D6F3FF", "#1E4D6B"], "scale": 0.9 },
+    "dex": "Hyppii lätäköstä toiseen ja roiskii kaikki märiksi – vahingossa.",
+    "special": "Täyttää lammikon"
+  },
+  {
+    "id": "latakkoroiskuri", "name": "Lätäkköroiskuri", "line": "roiskuri", "stage": 2, "type": "vesi", "rarity": "common",
+    "base": { "hp": 40, "atk": 13, "def": 12, "spd": 15 },
+    "evolvesTo": { "species": "aaltoroiskuri", "level": 12 },
+    "look": { "body": "blob", "ears": "none", "tail": "fin", "back": "none", "eyes": "big", "colors": ["#3FA9F5", "#DDF5FF", "#173F5C"], "scale": 1.08 },
+    "dex": "Osaa tehdä vesipalloja ja heittää ne korkealle ilmaan.",
+    "special": "Täyttää lammikon"
+  },
+  {
+    "id": "aaltoroiskuri", "name": "Aaltoroiskuri", "line": "roiskuri", "stage": 3, "type": "vesi", "rarity": "common",
+    "base": { "hp": 50, "atk": 16, "def": 15, "spd": 19 },
+    "look": { "body": "blob", "ears": "antenna", "tail": "fin", "back": "glow", "eyes": "big", "colors": ["#2E8FE0", "#E6F8FF", "#102E47"], "scale": 1.25 },
+    "dex": "Ratsastaa omalla aallollaan ja laulaa sadelauluja.",
+    "special": "Täyttää lammikon"
+  },
+
+  {
+    "id": "kipinapupu", "name": "Kipinäpupu", "line": "kipinapupu", "stage": 1, "type": "aurinko", "rarity": "common",
+    "base": { "hp": 27, "atk": 12, "def": 8, "spd": 13 },
+    "evolvesTo": { "species": "liekkipupu", "level": 6 },
+    "look": { "body": "bean", "ears": "long", "tail": "fluffy", "back": "none", "eyes": "big", "colors": ["#FFB347", "#FFF0C9", "#7A3B12"], "scale": 0.9 },
+    "dex": "Sen korvat kipinöivät, kun se innostuu. Rakastaa auringonpaistetta.",
+    "special": "Kypsentää peltoruoan"
+  },
+  {
+    "id": "liekkipupu", "name": "Liekkipupu", "line": "kipinapupu", "stage": 2, "type": "aurinko", "rarity": "common",
+    "base": { "hp": 36, "atk": 15, "def": 11, "spd": 16 },
+    "evolvesTo": { "species": "aurinkopupu", "level": 12 },
+    "look": { "body": "bean", "ears": "long", "tail": "fluffy", "back": "glow", "eyes": "big", "colors": ["#FF9433", "#FFF0C9", "#6B2E0C"], "scale": 1.08 },
+    "dex": "Hyppää niin korkealle, että koskettaa pilviä.",
+    "special": "Kypsentää peltoruoan"
+  },
+  {
+    "id": "aurinkopupu", "name": "Aurinkopupu", "line": "kipinapupu", "stage": 3, "type": "aurinko", "rarity": "common",
+    "base": { "hp": 45, "atk": 19, "def": 14, "spd": 20 },
+    "look": { "body": "bean", "ears": "long", "tail": "fluffy", "back": "wings", "eyes": "big", "colors": ["#FFC93C", "#FFF8DC", "#6B2E0C"], "scale": 1.22 },
+    "dex": "Hehkuu kuin pieni aurinko ja lämmittää kylmät illat.",
+    "special": "Kypsentää peltoruoan"
+  },
+
+  {
+    "id": "mokky", "name": "Möykky", "line": "mokky", "stage": 1, "type": "kivi", "rarity": "common",
+    "base": { "hp": 36, "atk": 11, "def": 14, "spd": 5 },
+    "evolvesTo": { "species": "kivimokky", "level": 6 },
+    "look": { "body": "blob", "ears": "none", "tail": "stub", "back": "spikes", "eyes": "dot", "colors": ["#A88B6E", "#E6D6C3", "#3E2F22"], "scale": 0.92 },
+    "dex": "Näyttää kivelta, kunnes se aivastaa. Asuu kukkuloilla.",
+    "special": "Antaa kiviseinän ilmaiseksi"
+  },
+  {
+    "id": "kivimokky", "name": "Kivimöykky", "line": "mokky", "stage": 2, "type": "kivi", "rarity": "common",
+    "base": { "hp": 47, "atk": 14, "def": 18, "spd": 7 },
+    "evolvesTo": { "species": "kalliomokky", "level": 12 },
+    "look": { "body": "blob", "ears": "round", "tail": "stub", "back": "shell", "eyes": "dot", "colors": ["#94785C", "#E6D6C3", "#33261B"], "scale": 1.12 },
+    "dex": "Kerää kiiltäviä kiviä ja järjestää ne riviin.",
+    "special": "Antaa kiviseinän ilmaiseksi"
+  },
+  {
+    "id": "kalliomokky", "name": "Kalliomöykky", "line": "mokky", "stage": 3, "type": "kivi", "rarity": "common",
+    "base": { "hp": 58, "atk": 17, "def": 22, "spd": 9 },
+    "look": { "body": "blob", "ears": "round", "tail": "stub", "back": "spikes", "eyes": "dot", "colors": ["#7E6650", "#F0E4D4", "#2A1F16"], "scale": 1.32 },
+    "dex": "Vahva kuin vuori, mutta pelkää perhosia.",
+    "special": "Antaa kiviseinän ilmaiseksi"
+  },
+
+  {
+    "id": "voltkettu", "name": "VoltKettu", "line": "voltkettu", "stage": 1, "type": "ukkonen", "rarity": "common",
+    "base": { "hp": 28, "atk": 13, "def": 8, "spd": 14 },
+    "evolvesTo": { "species": "salamakettu", "level": 6 },
+    "look": { "body": "long", "ears": "fox", "tail": "fluffy", "back": "none", "eyes": "big", "colors": ["#9B6BFF", "#EADFFF", "#2E1A5C"], "scale": 0.95 },
+    "dex": "Sen häntä rätisee, kun sitä silittää. Juoksee salamannopeasti.",
+    "special": "Valaisee yöllä"
+  },
+  {
+    "id": "salamakettu", "name": "Salamakettu", "line": "voltkettu", "stage": 2, "type": "ukkonen", "rarity": "common",
+    "base": { "hp": 37, "atk": 16, "def": 11, "spd": 17 },
+    "evolvesTo": { "species": "myrskykettu", "level": 12 },
+    "look": { "body": "long", "ears": "fox", "tail": "fluffy", "back": "glow", "eyes": "big", "colors": ["#8455F0", "#F0E8FF", "#24134D"], "scale": 1.1 },
+    "dex": "Piirtää taivaalle valoviivoja juostessaan.",
+    "special": "Valaisee yöllä"
+  },
+  {
+    "id": "myrskykettu", "name": "Myrskykettu", "line": "voltkettu", "stage": 3, "type": "ukkonen", "rarity": "common",
+    "base": { "hp": 46, "atk": 20, "def": 14, "spd": 21 },
+    "look": { "body": "long", "ears": "fox", "tail": "fluffy", "back": "wings", "eyes": "big", "colors": ["#6C3FE0", "#F5F0FF", "#1C0F3D"], "scale": 1.25 },
+    "dex": "Lentää ukkospilvien yllä ja tuo sateen jälkeen sateenkaaren.",
+    "special": "Valaisee yöllä"
+  },
+
+  {
+    "id": "mechamiu", "name": "MechaMiu", "line": "mechamiu", "stage": 1, "type": "ukkonen", "rarity": "rare",
+    "base": { "hp": 30, "atk": 12, "def": 11, "spd": 11 },
+    "evolvesTo": { "species": "mechamauku", "level": 6 },
+    "look": { "body": "round", "ears": "fox", "tail": "thin", "back": "none", "eyes": "visor", "colors": ["#BFC3CF", "#F3F5FA", "#3B3F4A"], "scale": 0.92, "extra": "whiskers" },
+    "dex": "Pieni robottikissa, joka kehrää kuin moottori.",
+    "special": "Kerää kuutioita nopeammin"
+  },
+  {
+    "id": "mechamauku", "name": "MechaMauku", "line": "mechamiu", "stage": 2, "type": "ukkonen", "rarity": "rare",
+    "base": { "hp": 40, "atk": 15, "def": 14, "spd": 14 },
+    "evolvesTo": { "species": "mechakolli", "level": 12 },
+    "look": { "body": "round", "ears": "antenna", "tail": "thin", "back": "glow", "eyes": "visor", "colors": ["#A8AEBD", "#F3F5FA", "#30343E"], "scale": 1.1, "extra": "whiskers" },
+    "dex": "Osaa korjata rikkinäiset lelut tassuillaan.",
+    "special": "Kerää kuutioita nopeammin"
+  },
+  {
+    "id": "mechakolli", "name": "MechaKolli", "line": "mechamiu", "stage": 3, "type": "ukkonen", "rarity": "rare",
+    "base": { "hp": 50, "atk": 18, "def": 17, "spd": 17 },
+    "look": { "body": "round", "ears": "antenna", "tail": "fluffy", "back": "wings", "eyes": "visor", "colors": ["#9298A8", "#FFFFFF", "#262A33"], "scale": 1.25, "extra": "whiskers" },
+    "dex": "Kiiltävä robottikolli, joka lentää rakettitassuilla.",
+    "special": "Kerää kuutioita nopeammin"
+  },
+
+  {
+    "id": "pilvikki", "name": "Pilvikki", "line": "pilvikki", "stage": 1, "type": "pilvi", "rarity": "rare",
+    "base": { "hp": 32, "atk": 10, "def": 11, "spd": 11 },
+    "evolvesTo": { "species": "hattaravilla", "level": 6 },
+    "look": { "body": "blob", "ears": "tuft", "tail": "fluffy", "back": "wings", "eyes": "dot", "colors": ["#FFFFFF", "#E3F1FF", "#5B6B8C"], "scale": 0.9, "extra": "fluff" },
+    "dex": "Pörröinen pilvilammas, joka asuu vain kelluvilla saarilla.",
+    "special": "Nostaa pelaajan korkealle"
+  },
+  {
+    "id": "hattaravilla", "name": "Hattaravilla", "line": "pilvikki", "stage": 2, "type": "pilvi", "rarity": "rare",
+    "base": { "hp": 42, "atk": 13, "def": 14, "spd": 14 },
+    "evolvesTo": { "species": "taivaslammas", "level": 12 },
+    "look": { "body": "blob", "ears": "tuft", "tail": "fluffy", "back": "wings", "eyes": "dot", "colors": ["#FFE3F1", "#FFFFFF", "#6B5A80"], "scale": 1.08, "extra": "fluff" },
+    "dex": "Tuoksuu hattaralta ja jättää jälkeensä vaaleanpunaisia pilvenhattaroita.",
+    "special": "Nostaa pelaajan korkealle"
+  },
+  {
+    "id": "taivaslammas", "name": "Taivaslammas", "line": "pilvikki", "stage": 3, "type": "pilvi", "rarity": "rare",
+    "base": { "hp": 52, "atk": 16, "def": 17, "spd": 17 },
+    "look": { "body": "blob", "ears": "tuft", "tail": "fluffy", "back": "glow", "eyes": "dot", "colors": ["#F4F9FF", "#FFE07A", "#4A5A7A"], "scale": 1.25, "extra": "fluff" },
+    "dex": "Kantaa selässään pientä sateenkaarta.",
+    "special": "Nostaa pelaajan korkealle"
+  }
+]

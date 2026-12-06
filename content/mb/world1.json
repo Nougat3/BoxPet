@@ -1,0 +1,154 @@
+{
+  "id": "lehtilaakso",
+  "name": "Lehtilaakso",
+  "size": [40, 40],
+  "spawn": [10, 19],
+  "plot": [2, 22, 16, 16],
+  "paint": [
+    { "kind": "grass", "level": 0, "rect": [0, 0, 40, 40] },
+    { "kind": "tree", "level": 0, "rect": [0, 0, 40, 1] },
+    { "kind": "tree", "level": 0, "rect": [0, 39, 40, 1] },
+    { "kind": "tree", "level": 0, "rect": [0, 0, 1, 40] },
+    { "kind": "tree", "level": 0, "rect": [39, 0, 1, 40] },
+    { "kind": "void", "level": 0, "rect": [28, 0, 12, 10] },
+    { "kind": "grass", "level": 3, "rect": [31, 1, 7, 7] },
+    { "kind": "tall", "level": 3, "rect": [33, 2, 4, 4] },
+    { "kind": "grass", "level": 1, "rect": [16, 2, 12, 12] },
+    { "kind": "grass", "level": 2, "rect": [22, 3, 6, 6] },
+    { "kind": "tall", "level": 1, "rect": [17, 4, 5, 8] },
+    { "kind": "sand", "level": 0, "rect": [31, 10, 1, 29] },
+    { "kind": "sand", "level": 0, "rect": [35, 10, 1, 29] },
+    { "kind": "water", "level": 0, "rect": [32, 10, 3, 29] },
+    { "kind": "tall", "level": 0, "rect": [36, 30, 3, 7] },
+    { "kind": "tall", "level": 0, "rect": [20, 28, 10, 8] },
+    { "kind": "tall", "level": 0, "rect": [30, 30, 1, 6] },
+    { "kind": "tall", "level": 0, "rect": [19, 23, 3, 3] },
+    { "kind": "sand", "level": 0, "rect": [4, 13, 5, 5] },
+    { "kind": "water", "level": 0, "rect": [5, 14, 3, 3] },
+    { "kind": "path", "level": 0, "rect": [10, 19, 21, 1] },
+    { "kind": "path", "level": 0, "rect": [10, 20, 1, 2] },
+    { "kind": "path", "level": 0, "rect": [21, 15, 1, 4] },
+    { "kind": "path", "level": 0, "rect": [30, 20, 1, 8] },
+    { "kind": "path", "level": 0, "rect": [31, 27, 1, 1] }
+  ],
+  "scatter": [
+    { "kind": "tree", "rect": [1, 1, 15, 12], "density": 0.32, "seed": 11 },
+    { "kind": "tree", "rect": [19, 36, 12, 3], "density": 0.3, "seed": 12 },
+    { "kind": "tree", "rect": [36, 10, 3, 19], "density": 0.22, "seed": 13 },
+    { "kind": "tree", "rect": [22, 10, 6, 4], "density": 0.3, "seed": 14 },
+    { "kind": "tree", "rect": [31, 6, 7, 2], "density": 0.3, "seed": 15 },
+    { "kind": "tree", "rect": [1, 13, 2, 26], "density": 0.4, "seed": 16 },
+    { "kind": "tree", "rect": [18, 20, 2, 18], "density": 0.12, "seed": 17 },
+    { "kind": "rock", "rect": [22, 24, 8, 3], "density": 0.12, "seed": 21 },
+    { "kind": "rock", "rect": [16, 2, 6, 2], "density": 0.2, "seed": 22 },
+    { "kind": "flower", "rect": [1, 13, 18, 8], "density": 0.12, "seed": 31 },
+    { "kind": "flower", "rect": [20, 20, 10, 7], "density": 0.1, "seed": 32 },
+    { "kind": "flower", "rect": [22, 3, 6, 6], "density": 0.12, "seed": 33 },
+    { "kind": "flower", "rect": [31, 1, 7, 7], "density": 0.15, "seed": 34 }
+  ],
+  "sites": [
+    {
+      "id": "silta", "name": "Joen silta", "emoji": "🌉",
+      "rect": [32, 27, 3, 1], "level": 0, "allowed": ["silta"],
+      "hint": [
+        { "part": "silta", "x": 32, "y": 27, "rot": 1 },
+        { "part": "silta", "x": 33, "y": 27, "rot": 1 },
+        { "part": "silta", "x": 34, "y": 27, "rot": 1 }
+      ],
+      "from": [31, 27], "to": [35, 27],
+      "opens": "Mestari Lehvän portaali"
+    },
+    {
+      "id": "portaat", "name": "Kukkulan portaat", "emoji": "🪜",
+      "rect": [20, 14, 3, 1], "level": 0, "allowed": ["portaat", "lattia"],
+      "hint": [{ "part": "portaat", "x": 21, "y": 14, "rot": 0 }],
+      "from": [21, 15], "to": [21, 13],
+      "opens": "Kukkula"
+    },
+    {
+      "id": "pilvisilta", "name": "Pilvisilta", "emoji": "☁️",
+      "rect": [28, 5, 3, 1], "level": 2, "allowed": ["lattia", "portaat", "silta"],
+      "hint": [
+        { "part": "lattia", "x": 28, "y": 5, "rot": 0 },
+        { "part": "lattia", "x": 29, "y": 5, "rot": 0 },
+        { "part": "portaat", "x": 30, "y": 5, "rot": 1 }
+      ],
+      "from": [27, 5], "to": [31, 5],
+      "opens": "Kelluva saari"
+    }
+  ],
+  "worldParts": [
+    { "part": "portaat", "x": 24, "y": 9, "level": 1, "rot": 0 },
+    { "prefab": "pikkutalo", "x": 23, "y": 15, "rot": 0, "material": "tiili" },
+    { "prefab": "pikkutalo", "x": 27, "y": 15, "rot": 0, "material": "lankku" },
+    { "part": "lyhty", "x": 22, "y": 18, "level": 0, "rot": 0 },
+    { "part": "lyhty", "x": 29, "y": 21, "level": 0, "rot": 0 },
+    { "part": "pelto", "x": 24, "y": 21, "level": 0, "rot": 0 }
+  ],
+  "npcs": [
+    { "id": "mummo", "name": "Mummo Kuutio", "role": "guide", "at": [13, 18], "facing": "down" },
+    { "id": "kauppias", "name": "Kauppias Kalle", "role": "shop", "at": [27, 20], "facing": "down" },
+    { "id": "lehva", "name": "Mestari Lehvä", "role": "master", "at": [37, 25], "facing": "left" }
+  ],
+  "portal": [37, 28],
+  "chests": [
+    { "id": "arkku_kukkula", "at": [26, 4], "cubes": 10, "coins": 30 },
+    { "id": "arkku_saari", "at": [36, 3], "cubes": 12, "coins": 20 },
+    { "id": "arkku_metsa", "at": [5, 5], "cubes": 5, "coins": 10 },
+    { "id": "arkku_ranta", "at": [37, 37], "cubes": 8, "coins": 20 }
+  ],
+  "wildZones": [
+    {
+      "id": "alku", "rect": [19, 23, 3, 3], "max": 1,
+      "table": [{ "species": "kipinapupu", "levels": [2, 2], "weight": 1 }]
+    },
+    {
+      "id": "niitty", "rect": [20, 28, 10, 8], "max": 4,
+      "table": [
+        { "species": "kipinapupu", "levels": [2, 4], "weight": 3 },
+        { "species": "lehtinorsu", "levels": [2, 4], "weight": 2 },
+        { "species": "roiskuri", "levels": [2, 4], "weight": 2 },
+        { "species": "boksikoira", "levels": [2, 3], "weight": 1 }
+      ]
+    },
+    {
+      "id": "ranta", "rect": [30, 30, 1, 6], "max": 1,
+      "table": [{ "species": "roiskuri", "levels": [3, 5], "weight": 1 }]
+    },
+    {
+      "id": "kukkula", "rect": [17, 4, 5, 8], "max": 3,
+      "table": [
+        { "species": "mokky", "levels": [4, 6], "weight": 3 },
+        { "species": "lehtinorsu", "levels": [4, 5], "weight": 1 }
+      ]
+    },
+    {
+      "id": "saari", "rect": [33, 2, 4, 4], "max": 2,
+      "table": [
+        { "species": "pilvikki", "levels": [5, 7], "weight": 2 },
+        { "species": "boksikoira", "levels": [5, 6], "weight": 1 }
+      ]
+    },
+    {
+      "id": "itaranta", "rect": [36, 30, 3, 7], "max": 2,
+      "table": [
+        { "species": "kipinapupu", "levels": [5, 7], "weight": 1 },
+        { "species": "roiskuri", "levels": [5, 7], "weight": 1 },
+        { "species": "lehtinorsu", "levels": [5, 7], "weight": 1 }
+      ]
+    }
+  ],
+  "master": {
+    "id": "lehva",
+    "name": "Mestari Lehvä",
+    "badge": "Lehtimerkki",
+    "badgeEmoji": "🍃",
+    "team": [
+      { "species": "lehtinorsu", "level": 4 },
+      { "species": "kipinapupu", "level": 5 },
+      { "species": "roiskuri", "level": 6 }
+    ],
+    "reward": { "coins": 300, "cubes": 20 }
+  },
+  "cubes": { "count": 30, "seed": 41 }
+}

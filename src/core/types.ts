@@ -27,6 +27,7 @@ export type PetEars = "fox" | "round" | "tuft" | "long" | "antenna" | "cap" | "n
 export type PetTail = "fluffy" | "thin" | "stub" | "fin" | "none";
 export type PetBack = "none" | "spikes" | "wings" | "shell" | "leaf" | "glow";
 export type PetEyes = "dot" | "big" | "visor";
+export type PetExtra = "trunk" | "snout" | "fluff" | "whiskers";
 
 export type PetLook = {
   body: PetBody;
@@ -36,6 +37,7 @@ export type PetLook = {
   eyes: PetEyes;
   colors: [string, string, string];
   scale: number;
+  extra?: PetExtra;
 };
 
 export type SpeciesDef = {

@@ -1,5 +1,5 @@
-import { GameApp } from "@/components/game/GameApp";
+import { MbApp } from "@/mb/MbApp";
 
 export default function Home() {
-  return <GameApp />;
+  return <MbApp />;
 }

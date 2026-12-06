@@ -45,7 +45,7 @@ function FxView({ fx }: { fx: Fx }) {
 const CONFETTI_COLORS = [PALETTE.coral, PALETTE.lemon, PALETTE.mint, PALETTE.lilac, PALETTE.sky, PALETTE.pink];
 const N_CONFETTI = 36;
 
-function Confetti({ pos }: { pos: [number, number, number] }) {
+export function Confetti({ pos }: { pos: [number, number, number] }) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const parts = useMemo(
     () =>
@@ -70,8 +70,8 @@ function Confetti({ pos }: { pos: [number, number, number] }) {
       c.v.y -= 9 * delta;
       c.v.multiplyScalar(0.985);
       c.p.addScaledVector(c.v, delta);
-      if (c.p.y < 0.05) {
-        c.p.y = 0.05;
+      if (c.p.y < pos[1] + 0.05) {
+        c.p.y = pos[1] + 0.05;
         c.v.set(0, 0, 0);
       }
       c.r.x += delta * 6;
@@ -91,7 +91,7 @@ function Confetti({ pos }: { pos: [number, number, number] }) {
   );
 }
 
-function Dust({ pos }: { pos: [number, number, number] }) {
+export function Dust({ pos }: { pos: [number, number, number] }) {
   const group = useRef<THREE.Group>(null);
   const t = useRef(0);
   useFrame((_, delta) => {
@@ -120,7 +120,7 @@ function Dust({ pos }: { pos: [number, number, number] }) {
   );
 }
 
-function Sparkle({ pos }: { pos: [number, number, number] }) {
+export function Sparkle({ pos }: { pos: [number, number, number] }) {
   const group = useRef<THREE.Group>(null);
   const t = useRef(0);
   const seeds = useMemo(() => Array.from({ length: 12 }, () => Math.random()), []);

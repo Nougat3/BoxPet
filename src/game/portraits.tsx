@@ -1,7 +1,8 @@
 "use client";
 
-import { createRoot, useThree, type ReconcilerRoot } from "@react-three/fiber";
-import { useEffect, useRef, useState } from "react";
+import { createRoot, extend, useThree, type ReconcilerRoot } from "@react-three/fiber";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import * as THREE from "three";
 import { Box3, MathUtils, Vector3, type Group, type PerspectiveCamera } from "three";
 import type { PetCosmetics } from "@/core/types";
 import { PetModel } from "./models/pet";
@@ -15,6 +16,8 @@ const pending = new Map<string, Promise<string>>();
 let root: ReconcilerRoot<HTMLCanvasElement> | null = null;
 let queue: Promise<unknown> = Promise.resolve();
 
+extend(THREE as unknown as Parameters<typeof extend>[0]);
+
 function keyOf(species: string, cosmetics?: PetCosmetics) {
   if (!cosmetics) return species;
   const parts = Object.entries(cosmetics)
@@ -24,7 +27,7 @@ function keyOf(species: string, cosmetics?: PetCosmetics) {
   return parts.length ? `${species}|${parts.join(",")}` : species;
 }
 
-function Snap({ species, cosmetics, onDone }: { species: string; cosmetics?: PetCosmetics; onDone: (url: string) => void }) {
+function Snap({ children, onDone }: { children: ReactNode; onDone: (url: string) => void }) {
   const gl = useThree((s) => s.gl);
   const scene = useThree((s) => s.scene);
   const camera = useThree((s) => s.camera) as PerspectiveCamera;
@@ -35,7 +38,7 @@ function Snap({ species, cosmetics, onDone }: { species: string; cosmetics?: Pet
     const center = box.getCenter(new Vector3());
     const size = box.getSize(new Vector3());
     center.y += size.y * 0.08;
-    const radius = Math.max(size.x, size.y) * 0.46;
+    const radius = Math.max(size.x, size.y) * 0.58;
     const dist = radius / Math.tan(MathUtils.degToRad(FOV / 2));
     camera.fov = FOV;
     camera.position.copy(center).addScaledVector(VIEW_DIR, dist);
@@ -51,13 +54,13 @@ function Snap({ species, cosmetics, onDone }: { species: string; cosmetics?: Pet
       <directionalLight position={[2.5, 4, 3]} intensity={2.2} />
       <directionalLight position={[-3, 1.5, -1]} intensity={0.6} color="#cfe3ff" />
       <group ref={model}>
-        <PetModel species={species} cosmetics={cosmetics} still />
+        {children}
       </group>
     </>
   );
 }
 
-async function renderPortrait(species: string, cosmetics: PetCosmetics | undefined, key: string) {
+async function renderPortrait(node: ReactNode, key: string) {
   if (!root) {
     const canvas = document.createElement("canvas");
     canvas.width = SIZE;
@@ -72,15 +75,18 @@ async function renderPortrait(species: string, cosmetics: PetCosmetics | undefin
   }
   const target = root;
   return new Promise<string>((resolve) => {
-    target.render(<Snap key={key} species={species} cosmetics={cosmetics} onDone={resolve} />);
+    target.render(
+      <Snap key={key} onDone={resolve}>
+        {node}
+      </Snap>,
+    );
   });
 }
 
-function requestPortrait(species: string, cosmetics?: PetCosmetics) {
-  const key = keyOf(species, cosmetics);
+function requestPortrait(key: string, node: () => ReactNode) {
   const known = pending.get(key);
   if (known) return known;
-  const job = queue.then(() => renderPortrait(species, cosmetics, key));
+  const job = queue.then(() => renderPortrait(node(), key));
   queue = job.catch(() => undefined);
   const result = job.then((url) => {
     cache.set(key, url);
@@ -92,22 +98,26 @@ function requestPortrait(species: string, cosmetics?: PetCosmetics) {
 }
 
 export function usePetPortrait(species: string, cosmetics?: PetCosmetics) {
-  const key = keyOf(species, cosmetics);
+  return usePortrait(keyOf(species, cosmetics), () => <PetModel species={species} cosmetics={cosmetics} still />);
+}
+
+/** Snapshot of any 3D node, cached by `key`; the node factory is only called on a cache miss. */
+export function usePortrait(key: string, node: () => ReactNode) {
   const [loaded, setLoaded] = useState<{ key: string; url: string } | null>(null);
   const cached = cache.get(key);
 
   useEffect(() => {
     if (cached) return;
     let live = true;
-    requestPortrait(species, cosmetics).then(
+    requestPortrait(key, node).then(
       (url) => live && setLoaded({ key, url }),
       () => undefined,
     );
     return () => {
       live = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- key covers cosmetics contents
-  }, [key, cached, species]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- key identifies the node
+  }, [key, cached]);
 
   return cached ?? (loaded?.key === key ? loaded.url : null);
 }

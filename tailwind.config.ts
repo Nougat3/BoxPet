@@ -7,6 +7,7 @@ const config: Config = {
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/game/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/hud/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/mb/**/*.{js,ts,jsx,tsx,mdx}",
   ],
   theme: {
     extend: {

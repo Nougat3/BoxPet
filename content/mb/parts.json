@@ -1,0 +1,23 @@
+[
+  { "id": "lattia", "name": "Lattia", "icon": "🟫", "cost": 1, "slot": "floor", "tab": "palat", "walkable": true, "materials": ["lankku", "kivi", "villa"] },
+  { "id": "seina", "name": "Seinä", "icon": "🧱", "cost": 1, "slot": "wall", "tab": "palat", "materials": ["lankku", "kivi", "tiili", "villa"] },
+  { "id": "ovi", "name": "Ovi", "icon": "🚪", "cost": 2, "slot": "wall", "tab": "palat", "passable": true, "materials": ["lankku", "kivi", "tiili", "villa"] },
+  { "id": "ikkuna", "name": "Ikkuna", "icon": "🪟", "cost": 2, "slot": "wall", "tab": "palat", "materials": ["lankku", "kivi", "tiili", "villa"] },
+  { "id": "katto", "name": "Katto", "icon": "🔺", "cost": 2, "slot": "roof", "tab": "palat", "materials": ["punainen", "sininen", "olki"] },
+  { "id": "portaat", "name": "Portaat", "icon": "🪜", "cost": 2, "slot": "floor", "tab": "palat", "walkable": true, "climb": true, "materials": ["lankku", "kivi"] },
+  { "id": "silta", "name": "Silta", "icon": "🌉", "cost": 2, "slot": "floor", "tab": "palat", "walkable": true, "overGap": true, "materials": ["lankku"] },
+  { "id": "aita", "name": "Aita", "icon": "🚧", "cost": 1, "slot": "wall", "tab": "palat", "materials": ["lankku"] },
+  { "id": "lyhty", "name": "Lyhty", "icon": "🏮", "cost": 1, "slot": "object", "tab": "palat", "materials": ["kulta"] },
+  { "id": "kukka", "name": "Kukka", "icon": "🌷", "cost": 1, "slot": "object", "tab": "palat", "walkable": true, "materials": ["punainen", "keltainen", "sininen"] },
+  { "id": "pesa", "name": "Pesä", "icon": "🪺", "cost": 3, "slot": "object", "tab": "palat", "building": "nest", "materials": ["olki"] },
+  { "id": "pelto", "name": "Pelto", "icon": "🌾", "cost": 4, "slot": "object", "footprint": [2, 2], "tab": "palat", "building": "field", "materials": ["multa"] },
+  { "id": "leikkipaikka", "name": "Leikkipaikka", "icon": "🛝", "cost": 4, "slot": "object", "footprint": [2, 2], "tab": "palat", "building": "play", "materials": ["kirkas"] },
+  { "id": "verstas", "name": "Verstas", "icon": "🛠️", "cost": 6, "slot": "object", "footprint": [2, 2], "tab": "palat", "building": "workshop", "unlock": "verstas", "materials": ["lankku"] },
+  { "id": "majakka", "name": "Majakka", "icon": "🗼", "cost": 6, "slot": "object", "tab": "palat", "building": "beacon", "unlock": "majakka", "materials": ["kulta"] },
+
+  { "id": "sanky", "name": "Sänky", "icon": "🛏️", "cost": 2, "slot": "object", "tab": "sisusta", "needsFloor": true, "materials": ["punainen", "sininen", "keltainen"] },
+  { "id": "matto", "name": "Matto", "icon": "🟪", "cost": 1, "slot": "object", "tab": "sisusta", "needsFloor": true, "walkable": true, "materials": ["punainen", "sininen", "keltainen"] },
+  { "id": "poyta", "name": "Pöytä", "icon": "🪑", "cost": 2, "slot": "object", "tab": "sisusta", "needsFloor": true, "materials": ["lankku"] },
+  { "id": "ruokakuppi", "name": "Ruokakuppi", "icon": "🥣", "cost": 1, "slot": "object", "tab": "sisusta", "needsFloor": true, "materials": ["punainen", "sininen", "keltainen"] },
+  { "id": "lamppu", "name": "Lamppu", "icon": "💡", "cost": 1, "slot": "object", "tab": "sisusta", "needsFloor": true, "materials": ["kulta"] }
+]

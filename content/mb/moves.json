@@ -1,0 +1,27 @@
+[
+  { "id": "toytaisy", "name": "Töytäisy", "emoji": "💨", "type": "pilvi", "kind": "attack", "power": 35 },
+
+  { "id": "roiske", "name": "Roiske", "emoji": "💧", "type": "vesi", "kind": "attack", "power": 40 },
+  { "id": "aalto", "name": "Aalto", "emoji": "🌊", "type": "vesi", "kind": "attack", "power": 62, "uses": 2 },
+  { "id": "virkistys", "name": "Virkistys", "emoji": "🫧", "type": "vesi", "kind": "support", "effect": "heal", "uses": 2 },
+
+  { "id": "kipina", "name": "Kipinä", "emoji": "✨", "type": "aurinko", "kind": "attack", "power": 40 },
+  { "id": "auringonsade", "name": "Auringonsäde", "emoji": "☀️", "type": "aurinko", "kind": "attack", "power": 62, "uses": 2 },
+  { "id": "lampo", "name": "Lämpö", "emoji": "🔥", "type": "aurinko", "kind": "support", "effect": "power", "uses": 2 },
+
+  { "id": "lehtiveto", "name": "Lehtiveto", "emoji": "🍃", "type": "metsa", "kind": "attack", "power": 40 },
+  { "id": "koynnos", "name": "Köynnös", "emoji": "🌿", "type": "metsa", "kind": "attack", "power": 62, "uses": 2 },
+  { "id": "juurtuminen", "name": "Juurtuminen", "emoji": "🌱", "type": "metsa", "kind": "support", "effect": "heal", "uses": 2 },
+
+  { "id": "kivitoks", "name": "Kivitöks", "emoji": "🪨", "type": "kivi", "kind": "attack", "power": 40 },
+  { "id": "vyory", "name": "Vyöry", "emoji": "⛰️", "type": "kivi", "kind": "attack", "power": 62, "uses": 2 },
+  { "id": "kivikuori", "name": "Kivikuori", "emoji": "🛡️", "type": "kivi", "kind": "support", "effect": "shield", "uses": 2 },
+
+  { "id": "sahko", "name": "Sähkö", "emoji": "⚡", "type": "ukkonen", "kind": "attack", "power": 40 },
+  { "id": "salama", "name": "Salama", "emoji": "🌩️", "type": "ukkonen", "kind": "attack", "power": 62, "uses": 2 },
+  { "id": "sapina", "name": "Säpinä", "emoji": "💫", "type": "ukkonen", "kind": "support", "effect": "power", "uses": 2 },
+
+  { "id": "pilvipuuska", "name": "Pilvipuuska", "emoji": "☁️", "type": "pilvi", "kind": "attack", "power": 40 },
+  { "id": "sadekuuro", "name": "Sadekuuro", "emoji": "🌧️", "type": "pilvi", "kind": "attack", "power": 62, "uses": 2 },
+  { "id": "pilviverho", "name": "Pilviverho", "emoji": "🌫️", "type": "pilvi", "kind": "support", "effect": "shield", "uses": 2 }
+]

@@ -1,0 +1,63 @@
+[
+  {
+    "id": "pesamaja", "name": "Pesämaja", "icon": "🛖", "size": [2, 2],
+    "rows": [
+      { "part": "lattia", "x": 0, "y": 0, "rot": 0 },
+      { "part": "lattia", "x": 1, "y": 0, "rot": 0 },
+      { "part": "lattia", "x": 0, "y": 1, "rot": 0 },
+      { "part": "lattia", "x": 1, "y": 1, "rot": 0 },
+      { "part": "seina", "x": 0, "y": 0, "rot": 0 },
+      { "part": "seina", "x": 1, "y": 0, "rot": 0 },
+      { "part": "seina", "x": 0, "y": 0, "rot": 3 },
+      { "part": "seina", "x": 0, "y": 1, "rot": 3 },
+      { "part": "seina", "x": 1, "y": 0, "rot": 1 },
+      { "part": "seina", "x": 1, "y": 1, "rot": 1 },
+      { "part": "ovi", "x": 0, "y": 1, "rot": 2 },
+      { "part": "katto", "x": 0, "y": 0, "rot": 0 },
+      { "part": "katto", "x": 1, "y": 0, "rot": 0 },
+      { "part": "katto", "x": 0, "y": 1, "rot": 0 },
+      { "part": "katto", "x": 1, "y": 1, "rot": 0 },
+      { "part": "pesa", "x": 1, "y": 0, "rot": 0 }
+    ],
+    "missing": { "part": "ikkuna", "x": 1, "y": 1, "rot": 2 }
+  },
+  {
+    "id": "pikkutalo", "name": "Pikkutalo", "icon": "🏠", "size": [3, 3],
+    "rows": [
+      { "part": "lattia", "x": 0, "y": 0, "rot": 0 }, { "part": "lattia", "x": 1, "y": 0, "rot": 0 }, { "part": "lattia", "x": 2, "y": 0, "rot": 0 },
+      { "part": "lattia", "x": 0, "y": 1, "rot": 0 }, { "part": "lattia", "x": 1, "y": 1, "rot": 0 }, { "part": "lattia", "x": 2, "y": 1, "rot": 0 },
+      { "part": "lattia", "x": 0, "y": 2, "rot": 0 }, { "part": "lattia", "x": 1, "y": 2, "rot": 0 }, { "part": "lattia", "x": 2, "y": 2, "rot": 0 },
+      { "part": "seina", "x": 0, "y": 0, "rot": 0 }, { "part": "ikkuna", "x": 1, "y": 0, "rot": 0 }, { "part": "seina", "x": 2, "y": 0, "rot": 0 },
+      { "part": "seina", "x": 0, "y": 0, "rot": 3 }, { "part": "ikkuna", "x": 0, "y": 1, "rot": 3 }, { "part": "seina", "x": 0, "y": 2, "rot": 3 },
+      { "part": "seina", "x": 2, "y": 0, "rot": 1 }, { "part": "ikkuna", "x": 2, "y": 1, "rot": 1 }, { "part": "seina", "x": 2, "y": 2, "rot": 1 },
+      { "part": "seina", "x": 0, "y": 2, "rot": 2 }, { "part": "ovi", "x": 1, "y": 2, "rot": 2 }, { "part": "seina", "x": 2, "y": 2, "rot": 2 },
+      { "part": "katto", "x": 0, "y": 0, "rot": 0 }, { "part": "katto", "x": 1, "y": 0, "rot": 0 }, { "part": "katto", "x": 2, "y": 0, "rot": 0 },
+      { "part": "katto", "x": 0, "y": 1, "rot": 0 }, { "part": "katto", "x": 1, "y": 1, "rot": 0 }, { "part": "katto", "x": 2, "y": 1, "rot": 0 },
+      { "part": "katto", "x": 0, "y": 2, "rot": 0 }, { "part": "katto", "x": 1, "y": 2, "rot": 0 }, { "part": "katto", "x": 2, "y": 2, "rot": 0 }
+    ]
+  },
+  {
+    "id": "leikkipiha", "name": "Leikkipiha", "icon": "🎠", "size": [3, 3],
+    "rows": [
+      { "part": "leikkipaikka", "x": 0, "y": 0, "rot": 0 },
+      { "part": "lyhty", "x": 2, "y": 0, "rot": 0 },
+      { "part": "kukka", "x": 2, "y": 1, "rot": 0 },
+      { "part": "kukka", "x": 0, "y": 2, "rot": 0 },
+      { "part": "kukka", "x": 1, "y": 2, "rot": 0 },
+      { "part": "lyhty", "x": 2, "y": 2, "rot": 0 }
+    ]
+  },
+  {
+    "id": "kukkatarha", "name": "Kukkatarha", "icon": "🌻", "size": [2, 2],
+    "rows": [
+      { "part": "kukka", "x": 0, "y": 0, "rot": 0 },
+      { "part": "kukka", "x": 1, "y": 0, "rot": 0 },
+      { "part": "kukka", "x": 0, "y": 1, "rot": 0 },
+      { "part": "lyhty", "x": 1, "y": 1, "rot": 0 },
+      { "part": "aita", "x": 0, "y": 0, "rot": 0 },
+      { "part": "aita", "x": 1, "y": 0, "rot": 0 },
+      { "part": "aita", "x": 0, "y": 0, "rot": 3 },
+      { "part": "aita", "x": 0, "y": 1, "rot": 3 }
+    ]
+  }
+]

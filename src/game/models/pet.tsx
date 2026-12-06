@@ -6,7 +6,7 @@ import { useMemo, useRef } from "react";
 import type { Group, MeshStandardMaterial } from "three";
 import { CONTENT } from "@/core/content";
 import { TYPE_LABEL } from "@/core/stats";
-import type { PetBack, PetBody, PetCosmetics, PetEars, PetEyes, PetLook, PetTail } from "@/core/types";
+import type { PetBack, PetBody, PetCosmetics, PetEars, PetExtra, PetEyes, PetLook, PetTail } from "@/core/types";
 import { PALETTE, Toy } from "./materials";
 
 type V3 = [number, number, number];
@@ -120,12 +120,16 @@ type Props = {
   still?: boolean;
 };
 
-export function PetModel({ species, cosmetics, legPhase = 0, glow = 0, expression = "open", still }: Props) {
+export function PetModel({ species, ...rest }: Props) {
   const def = CONTENT.species[species];
-  const look = def.look;
+  return <PetFigure look={def.look} coreColor={TYPE_LABEL[def.type].color} {...rest} />;
+}
+
+type FigureProps = Omit<Props, "species"> & { look: PetLook; coreColor: string };
+
+export function PetFigure({ look, coreColor, cosmetics, legPhase = 0, glow = 0, expression = "open", still }: FigureProps) {
   const a = ANATOMY[look.body];
   const [main, accent, dark] = look.colors;
-  const coreColor = TYPE_LABEL[def.type].color;
   const swing = Math.sin(legPhase) * 0.5;
 
   const body = useRef<Group>(null);
@@ -246,9 +250,11 @@ export function PetModel({ species, cosmetics, legPhase = 0, glow = 0, expressio
               <Toy color={PALETTE.gold} />
             </mesh>
           )}
+          {look.extra && <Extra extra={look.extra} r={a.headR} main={main} accent={accent} dark={dark} />}
           {cosmetics?.head && <PetCosmetic id={cosmetics.head} r={a.headR} />}
         </group>
       </group>
+      {look.extra === "fluff" && <Fluff r={a.bodyR} y={a.head[1] - (a.separateHead ? a.headR : 0.05)} color={main} />}
       <Tail tail={look.tail} at={a.tail} main={main} accent={accent} />
       <Back back={look.back} at={a.back} main={main} accent={accent} glow={glow} />
       {cosmetics?.neck && (
@@ -498,6 +504,83 @@ function Mouth({ r, dark, expression }: { r: number; dark: string; expression: P
       <torusGeometry args={[r * 0.09, r * 0.022, 6, 12, Math.PI]} />
       <Toy color={dark} />
     </mesh>
+  );
+}
+
+function Extra({ extra, r, main, accent, dark }: { extra: PetExtra; r: number; main: string; accent: string; dark: string }) {
+  switch (extra) {
+    case "trunk":
+      return (
+        <group position={[0, -r * 0.12, r * 0.86]}>
+          {[0, 1, 2, 3].map((i) => (
+            <mesh key={i} position={[0, -i * r * 0.17, i * r * 0.07 + (i > 2 ? r * 0.06 : 0)]} castShadow>
+              <sphereGeometry args={[r * (0.2 - i * 0.025), 12, 10]} />
+              <Toy color={main} />
+            </mesh>
+          ))}
+          <mesh position={[0, -r * 0.56, r * 0.3]} rotation={[Math.PI / 2.4, 0, 0]}>
+            <torusGeometry args={[r * 0.1, r * 0.035, 6, 12]} />
+            <Toy color={accent} />
+          </mesh>
+        </group>
+      );
+    case "snout":
+      return (
+        <group position={[0, -r * 0.22, r * 0.84]}>
+          <mesh scale={[1.15, 0.8, 0.9]} castShadow>
+            <sphereGeometry args={[r * 0.3, 16, 12]} />
+            <Toy color={accent} />
+          </mesh>
+          <mesh position={[0, r * 0.1, r * 0.25]} scale={[1.3, 0.9, 1]}>
+            <sphereGeometry args={[r * 0.09, 10, 8]} />
+            <Toy color={dark} />
+          </mesh>
+        </group>
+      );
+    case "whiskers":
+      return (
+        <group position={[0, -r * 0.25, r * 0.88]}>
+          {[-1, 1].flatMap((s) =>
+            [-0.12, 0.08].map((tilt) => (
+              <mesh key={`${s}${tilt}`} position={[s * r * 0.42, 0, 0]} rotation={[0, 0, Math.PI / 2 + s * tilt]}>
+                <cylinderGeometry args={[0.008, 0.008, r * 0.55, 4]} />
+                <Toy color={dark} />
+              </mesh>
+            )),
+          )}
+        </group>
+      );
+    case "fluff":
+      return (
+        <group position={[0, r * 0.72, -0.02]}>
+          {[-1, 0, 1].map((s) => (
+            <mesh key={s} position={[s * r * 0.32, s === 0 ? r * 0.08 : 0, 0]} castShadow>
+              <sphereGeometry args={[r * 0.26, 12, 10]} />
+              <Toy color={main} />
+            </mesh>
+          ))}
+        </group>
+      );
+    default: {
+      const _exhaustive: never = extra;
+      return _exhaustive;
+    }
+  }
+}
+
+function Fluff({ r, y, color }: { r: number; y: number; color: string }) {
+  return (
+    <group position={[0, y * 0.55, 0]}>
+      {Array.from({ length: 9 }, (_, i) => {
+        const a = (i / 9) * Math.PI * 2;
+        return (
+          <mesh key={i} position={[Math.cos(a) * r * 0.95, Math.sin(i * 1.7) * r * 0.15, Math.sin(a) * r * 0.95]} castShadow>
+            <sphereGeometry args={[r * 0.36, 10, 8]} />
+            <Toy color={color} />
+          </mesh>
+        );
+      })}
+    </group>
   );
 }
 

@@ -1,0 +1,12 @@
+[
+  { "id": "q_pesa", "title": "Rakenna pesä", "icon": "🪺", "goal": { "t": "part", "part": "pesa", "count": 1 }, "reward": { "cubes": 5 } },
+  { "id": "q_talo", "title": "Tee pesästä talo", "icon": "🏠", "goal": { "t": "room" }, "reward": { "cubes": 8 } },
+  { "id": "q_silta", "title": "Rakenna silta joen yli", "icon": "🌉", "goal": { "t": "site", "id": "silta" }, "reward": { "cubes": 5, "coins": 30 } },
+  { "id": "q_kaverit", "title": "Ystävysty kolmen kaverin kanssa", "icon": "🧊", "goal": { "t": "caught", "count": 3 }, "reward": { "cubes": 8 } },
+  { "id": "q_pelto", "title": "Kylvä ja korjaa pelto", "icon": "🌾", "goal": { "t": "harvest", "count": 1 }, "reward": { "cubes": 6, "unlock": "majakka" } },
+  { "id": "q_majakka", "title": "Rakenna majakka", "icon": "🗼", "goal": { "t": "part", "part": "majakka", "count": 1 }, "reward": { "cubes": 8, "unlock": "verstas" } },
+  { "id": "q_verstas", "title": "Rakenna verstas", "icon": "🛠️", "goal": { "t": "part", "part": "verstas", "count": 1 }, "reward": { "coins": 50 } },
+  { "id": "q_kukkula", "title": "Pääse kukkulalle", "icon": "⛰️", "goal": { "t": "site", "id": "portaat" }, "reward": { "cubes": 6 } },
+  { "id": "q_saari", "title": "Pääse kelluvalle saarelle", "icon": "☁️", "goal": { "t": "site", "id": "pilvisilta" }, "reward": { "cubes": 10 } },
+  { "id": "q_mestari", "title": "Voita Mestari Lehvä", "icon": "🏅", "goal": { "t": "master" }, "reward": { "cubes": 20, "coins": 100 } }
+]
