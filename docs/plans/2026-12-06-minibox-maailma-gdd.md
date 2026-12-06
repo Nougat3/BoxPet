@@ -1,5 +1,7 @@
 # MiniBox Maailma – pelisuunnitteludokumentti (GDD)
 
+> **HUOM 6.12.2026:** Pääsuunnitelma on nyt `2026-12-06-boxpet-pelisuunnitelma-luonnos-2.md`. Tämä dokumentti on **ideapankki**. Ristiriitatilanteissa luonnos 2.0 voittaa: maailmaa ei muokata kuutio kerrallaan, rakentaminen tapahtuu valmiilla osilla, tyyppejä on 6 ja tarpeita 3.
+
 **Päiväys:** 2026-12-06
 **Tila:** Luonnos v1 (kattava)
 **Visuaalinen referenssi:** `docs/reference/minibox-maailma-key-art.jpg`

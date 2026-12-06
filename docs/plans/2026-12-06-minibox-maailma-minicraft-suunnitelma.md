@@ -1,5 +1,7 @@
 # MiniBox Maailma – "Minicraft lapsille" -toteutussuunnitelma
 
+> **KORVATTU 6.12.2026:** Vapaa kuutiomuokkaus hylättiin luonnoksessa 2.0. Voimassa oleva toteutussuunnitelma on `2026-12-06-vaihe-0-prototyyppi-toteutus.md`. Tästä dokumentista voi käyttää valaistus-, taivas-, atlas- ja laatutasotehtäviä (V2) sekä hahmotehtäviä (V6).
+
 > **Agentille:** Toteuta tehtävä kerrallaan (superpowers:executing-plans). Jokainen vaihe päättyy vihreisiin testeihin, buildiin, committiin ja esikatseludeployhin.
 
 **Suunnittelun lähde:** `docs/plans/2026-12-06-minibox-maailma-gdd.md` (GDD). Jos tämä dokumentti ja GDD ovat ristiriidassa, GDD voittaa. Tämä dokumentti kertoo, *miten* ja *missä järjestyksessä* asiat toteutetaan.
